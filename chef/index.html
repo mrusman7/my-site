@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Professional Chef – Learning Platform</title>
+<meta name="description" content="Professional Chef course: bilingual Urdu and English interactive study app with mind maps, flashcards, quizzes and a full exam.">
+<meta name="theme-color" content="#1f7a6d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231f7a6d'/%3E%3Cpath d='M20 43h24v6H20z M19 43a9 9 0 0 1-2-17.5A10 10 0 0 1 32 15a10 10 0 0 1 15 9.5A9 9 0 0 1 45 43z' fill='white'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ec;--card:#fffdf8;--tx:#1d2328;--mu:#5c6168;--bd:#ddd6c8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10181b;--card:#192327;--tx:#e9f0ef;--mu:#a5b5ba;--bd:#2b3b40;--k:1.5}}
+:root[data-theme="dark"]{--bg:#10181b;--card:#192327;--tx:#e9f0ef;--mu:#a5b5ba;--bd:#2b3b40;--k:1.5}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/2.3 "Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",serif}
+.ic{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.e{direction:ltr;text-align:right;font-family:system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--mu);margin:2px 0}
+.u{line-height:2.3}
+header{text-align:center;padding:14px 12px 0}
+h1{font-size:23px;margin:0;line-height:2}
+#bar{display:flex;gap:8px;overflow-x:auto;padding:8px 12px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.pill{flex:0 0 auto;border:2px solid var(--c,#264653);background:var(--card);color:var(--tx);font:inherit;font-size:14px;padding:0 14px;border-radius:999px;cursor:pointer}
+.pill[aria-pressed=true],.pill[aria-selected=true]{background:var(--c,#264653);color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--c,#264653);outline-offset:2px}
+main{max-width:840px;margin:0 auto;padding:4px 12px 40px}
+.box{background:color-mix(in srgb,var(--c,#264653) 13%,var(--card));border-radius:12px;padding:4px 16px;margin:10px 0}
+.gold{background:#fff6d6;color:#5c4400;border:1px solid #e8c04a;border-radius:12px;padding:2px 14px;margin:10px 0;font-size:14px}
+.warn{background:#fff3cd;color:#5c4400;border-radius:12px;padding:2px 14px;margin:10px 0;font-size:14px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gold,:root:not([data-theme="light"]) .warn{background:#4a3b0c;color:#ffe9a8}}
+:root[data-theme="dark"] .gold,:root[data-theme="dark"] .warn{background:#4a3b0c;color:#ffe9a8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ch{border:0;border-radius:20px;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));color:#fff;font:inherit;padding:10px;text-align:center;cursor:pointer;position:relative;min-height:150px}
+.ch .ic{width:42px;height:42px;stroke-width:1.5}
+.ch .e{color:#fff;opacity:.9;text-align:center}
+.ch.off{opacity:.45;cursor:default}
+.ch{transition:transform .25s,box-shadow .25s;box-shadow:0 6px 0 color-mix(in srgb,var(--c) 40%,#000),0 12px 22px rgba(0,0,0,.25)}
+@media (hover:hover){.ch:hover{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px)}}
+.ch:active{transform:translateY(5px);box-shadow:0 1px 0 color-mix(in srgb,var(--c) 40%,#000)}
+.fcs{perspective:900px}
+.fc{transition:transform .2s;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 40%,#000)}
+.fc.fl{transform:rotateY(90deg)}
+.pill{box-shadow:0 3px 0 color-mix(in srgb,var(--c,#264653) 45%,#000)}
+@media (prefers-reduced-motion:reduce){.ch,.fc{transition:none}.ch:hover{transform:none}}
+.ch i{position:absolute;top:2px;inset-inline-start:8px;font-style:normal}
+#pf{height:100%;width:0;background:linear-gradient(90deg,#e8a317,#1f8a4c);transition:width .4s}
+.pb{height:10px;background:var(--bd);border-radius:8px;overflow:hidden;margin:6px 0}
+.hero{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));color:#fff;border-radius:18px;padding:8px 18px;margin:6px 0 10px;display:flex;gap:12px;align-items:center}
+.hero .ic{width:46px;height:46px;flex:none}
+.hero h2{margin:0;font-size:20px;line-height:2.1}.hero .e{color:#fff}
+.card{background:var(--card);border:1px solid var(--bd);border-inline-start:6px solid var(--bc,var(--c));border-radius:10px;padding:2px 14px;margin:8px 0}
+.card.s{border-color:#e8a317;background:color-mix(in srgb,#e8a317 9%,var(--card))}
+.gt{margin:14px 0 2px;font-size:17px;font-weight:700;color:var(--bc);filter:brightness(var(--k,1))}
+details{margin:6px 0}
+summary{cursor:pointer;font-weight:700;font-size:15px;line-height:2.1}
+.tag{display:inline-block;background:#e8a317;color:#3a2a00;border-radius:999px;padding:0 10px;font-size:12px;line-height:1.9;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:2}
+th{background:var(--c);color:#fff;padding:0 8px}
+td{border:1px solid var(--bd);padding:2px 8px;vertical-align:top}
+td.w{background:#fdeceb;color:#7a1c16;direction:ltr;text-align:left;font-family:system-ui}
+td.r{background:#e7f5ec;color:#14532d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) td.w{background:#3b1a18;color:#ffc9c4}:root:not([data-theme="light"]) td.r{background:#14301f;color:#b8f0cc}}
+:root[data-theme="dark"] td.w{background:#3b1a18;color:#ffc9c4}:root[data-theme="dark"] td.r{background:#14301f;color:#b8f0cc}
+.map{max-width:380px;margin:0 auto;display:block;width:100%}
+.map g{cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chips button{font:inherit;font-size:13px;direction:ltr;font-family:system-ui,sans-serif;border:2px solid var(--bc);border-radius:999px;background:var(--card);color:var(--tx);padding:0 12px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--bc);color:#fff}
+.rc .dt{filter:blur(7px);cursor:pointer}.rc .dt.sh{filter:none}
+.fcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.fc{border:2px solid var(--c);background:var(--card);color:var(--tx);border-radius:14px;min-height:96px;font:inherit;font-size:15px;line-height:2;padding:4px 12px;cursor:pointer}
+.fc.f{background:var(--c);color:#fff}.fc.f .e{color:#fff}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:2px 14px;margin:10px 0}
+.q p{margin:2px 0;font-weight:700}
+.o{display:block;width:100%;text-align:start;font:inherit;font-size:14px;color:var(--tx);background:var(--bg);border:2px solid var(--bd);border-radius:10px;padding:0 12px;margin:6px 0;cursor:pointer;direction:ltr;font-family:system-ui,sans-serif}
+.o.ok{background:#1f8a4c;border-color:#1f8a4c;color:#fff}.o.no{background:#c23b3b;border-color:#c23b3b;color:#fff}
+.sc{direction:ltr;font-weight:700;text-align:center;color:var(--c,#264653);filter:brightness(var(--k,1))}
+.done{display:block;margin:14px auto 0;font:inherit;border:0;background:var(--c);color:#fff;padding:0 24px;border-radius:999px;cursor:pointer}
+.done[aria-pressed=true]{background:#1f8a4c}
+input[type=number]{font:inherit;width:100%;border:2px solid var(--bd);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--tx);direction:ltr;text-align:left}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.out{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:0 12px;margin:6px 0;font-weight:700}
+.th{display:flex;gap:14px;align-items:center}
+.res{border-radius:12px;padding:2px 14px;color:#fff;font-weight:700;flex:1}
+@media (prefers-reduced-motion:reduce){#pf{transition:none}}
+body{background:radial-gradient(circle at 8% 0%,color-mix(in srgb,#e9a93a 9%,var(--bg)),transparent 38%),radial-gradient(circle at 95% 8%,color-mix(in srgb,#1f7a6d 16%,var(--bg)),transparent 38%),var(--bg)}
+h1{background:linear-gradient(90deg,#b4620c,#1f7a6d,#264653);-webkit-background-clip:text;background-clip:text;color:transparent}
+#bar{backdrop-filter:blur(8px);background:color-mix(in srgb,var(--bg) 85%,transparent)}
+.hero{position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset-inline-end:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.14)}
+.card{box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.ch .ic{background:rgba(255,255,255,.2);border-radius:50%;padding:9px;width:58px;height:58px}
+main>*{animation:up .35s both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){main>*{animation:none}}
+html,body{overflow-x:hidden}html{-webkit-text-size-adjust:100%}
+h1 .ic{color:#6d4a8a}
+#bar{justify-content:center;justify-content:safe center;gap:6px;padding:6px 12px}#bar .pill{font-size:13px;padding:0 10px;min-width:44px}
+main{padding-bottom:96px;overflow-wrap:anywhere}
+#tab{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);z-index:9;box-shadow:0 -4px 14px rgba(0,0,0,.1)}
+#tab button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-size:11px;line-height:1.7;padding:6px 2px;cursor:pointer}
+#tab button[aria-selected=true]{color:#1f7a6d;font-weight:700}
+#tab .ic{width:24px;height:24px;display:block;margin:0 auto}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px}
+.foot{display:flex;gap:10px;justify-content:space-between;margin:16px 0}
+.pill.dn{opacity:.8}
+.ch i.no{inset-inline-start:auto;inset-inline-end:10px;top:6px;background:rgba(255,255,255,.28);border-radius:50%;width:26px;height:26px;line-height:26px;font-weight:700;font-size:13px}
+@media (max-width:480px){body{font-size:15px}h1{font-size:18px}.hero{padding:4px 12px;gap:8px}.hero h2{font-size:16px}.hero .ic{width:34px;height:34px}.grid{gap:10px}.ch{min-height:130px}.fcs{grid-template-columns:1fr}.card{padding:2px 10px}}
+@supports not (background:color-mix(in srgb,red,blue)){.hero,.ch{background:var(--c)}.box{background:var(--bd)}.card.s{background:#fff6d6}.ch{box-shadow:0 4px 0 rgba(0,0,0,.3)}.pill,.fc{box-shadow:none}}
+@supports not (-webkit-background-clip:text){h1{color:var(--tx);background:none}}
+.pill{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:4px;max-width:100%}
+.o,.done,.fc,.chips button{min-height:44px}
+.chips button{padding:0 14px}
+.foot .pill{flex:1 1 130px;white-space:normal;text-align:center}
+.steps .pill,#bar .pill{flex:0 0 auto;white-space:nowrap}
+input[type=number],input[type=range]{font-size:16px}input[type=range]{height:34px}
+#bar{-webkit-backdrop-filter:blur(8px)}
+.gt{unicode-bidi:plaintext}
+html[dir=ltr] .e{text-align:left}
+header{padding:10px 12px 0}h1{font-size:19px;line-height:1.8}.lg{width:34px;height:34px}
+#bar{position:static;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:2px 12px 8px}
+#bar .pill{min-height:40px;font-size:12px}
+#tab{max-width:560px;margin:0 auto}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;overflow:visible}
+.steps .pill{white-space:normal;flex-direction:column;gap:0;line-height:1.6;padding:2px 4px;font-size:12px;text-align:center}
+.steps .sn{font-size:15px;line-height:1.3}.steps .u{line-height:1.8}.steps .e{font-size:11px;color:inherit;opacity:.85;line-height:1.4}
+.sec{margin:20px 4px 8px;font:700 13px/1.6 system-ui,sans-serif;letter-spacing:.06em;color:var(--mu);text-transform:uppercase}
+.prog{display:flex;align-items:center;gap:12px;margin:14px 4px 4px}.prog .pb{flex:1;margin:0}
+.prog .pn{display:flex;gap:6px;align-items:baseline;font-size:13px;color:var(--mu)}.prog .pn b{font:700 15px system-ui,sans-serif;color:var(--tx);direction:ltr;unicode-bidi:isolate}.prog .pn span{unicode-bidi:isolate}
+.bside{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.bside .sub{font-size:13px;line-height:1.9}.bside .sub .e{color:rgba(255,255,255,.88);font-size:12px}
+.cta{--c:#a85a08;align-self:flex-start;white-space:normal;text-align:start;padding:2px 18px;background:#a85a08;color:#fff;border-color:#fff}
+.cta small{display:block;font-size:11px;font-weight:400;opacity:.9;line-height:1.5}
+.info{margin-top:14px}
+@media (min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}h1{font-size:22px}}
+@media (min-width:700px){#tab{bottom:12px;border-radius:20px;border:1px solid var(--bd)}}
+@media (min-width:900px){main{max-width:1000px}.grid{grid-template-columns:repeat(5,1fr)}h1{font-size:24px}}
+@media (max-width:480px){.banner{padding:10px 12px;gap:10px}.book{width:88px;height:114px;margin:0}.bk .pg{font-size:10px;line-height:1.5}.bk .pg span{font-size:9px}.bk .cv{font-size:10px}.bk .cv .lg{width:38px;height:38px}.bside .sub{display:none}.cta{align-self:stretch;text-align:center;padding:2px 10px}.banner h2{font-size:16px}}
+.lg{width:40px;height:40px;vertical-align:middle;flex:none}
+h1{filter:brightness(var(--k,1))}
+.book{perspective:800px;flex:none;width:124px;height:158px;margin:4px 6px}
+.bk{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateY(-24deg) rotateX(5deg);transition:transform .7s;cursor:pointer}
+.bk .pgs{position:absolute;inset:3px 0 3px 6px;background:repeating-linear-gradient(90deg,#fffaf0 0 3px,#e3d9c3 3px 4px);border-radius:2px 8px 8px 2px;transform:translateZ(-9px) translateX(4px)}
+.bk .pg{position:absolute;inset:3px 3px 3px 8px;background:#fffaf0;color:#264653;border-radius:2px 8px 8px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:600 12px/1.7 system-ui,sans-serif;transform:translateZ(-3px)}
+.bk .pg span{font-weight:400;font-size:11px;color:#5c6168}
+.bk .cv{position:absolute;inset:0;background:linear-gradient(135deg,#264653,#1f7a6d);border-radius:3px 10px 10px 3px;transform-origin:left center;transition:transform .9s;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;font:700 13px/1.4 system-ui,sans-serif;text-align:center;box-shadow:inset 6px 0 8px rgba(0,0,0,.35),0 10px 20px rgba(0,0,0,.35);border-inline-start:6px solid #17323c}
+.bk .cv .lg{width:54px;height:54px}
+.bk.open{transform:rotateY(-8deg) rotateX(3deg)}
+.bk.open .cv{transform:rotateY(-160deg)}
+:root[data-theme="dark"] .gt,:root[data-theme="dark"] summary{color:color-mix(in srgb,var(--bc,var(--c)) 50%,#fff);filter:none}
+:root[data-theme="dark"] #tab button[aria-selected=true]{color:#6fe0cc}
+:root[data-theme="dark"] h1{background-image:linear-gradient(90deg,#f0b45a,#5fd0be,#9ec9d9);filter:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gt,:root:not([data-theme="light"]) summary{color:color-mix(in srgb,var(--bc,var(--c)) 50%,#fff);filter:none}:root:not([data-theme="light"]) #tab button[aria-selected=true]{color:#6fe0cc}:root:not([data-theme="light"]) h1{background-image:linear-gradient(90deg,#f0b45a,#5fd0be,#9ec9d9);filter:none}}
+@media (prefers-reduced-motion:reduce){.bk,.bk .cv{transition:none}}
+.ic{fill:currentColor;fill-opacity:.18}.hero .ic,.ch .ic{fill-opacity:.32}
+.ch{position:relative;overflow:hidden;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.ch::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.38),transparent 48%);pointer-events:none}
+.ch::after{content:"";position:absolute;inset-inline-end:-26px;bottom:-26px;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.14)}
+.ch .ic{transform:translateZ(40px);filter:drop-shadow(0 8px 6px rgba(0,0,0,.35))}
+.hero{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:0 6px 0 rgba(0,0,0,.2),0 14px 24px rgba(0,0,0,.18)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.28),transparent 50%);pointer-events:none}
+.banner{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#264653,#1f7a6d 62%,#c98a1c);color:#fff;border-radius:22px;padding:10px 16px;margin:10px 0;box-shadow:0 8px 0 rgba(0,0,0,.2),0 18px 30px rgba(0,0,0,.25);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.banner .art{width:44%;max-width:190px;flex:none;filter:drop-shadow(0 10px 8px rgba(0,0,0,.35))}
+.banner h2{margin:0;font-size:19px;line-height:2}.banner .e{color:#fff}
+.steam{animation:st 2.4s ease-in-out infinite}@keyframes st{50%{transform:translateY(-4px);opacity:.4}}
+.map circle{filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+@media (prefers-reduced-motion:reduce){.steam{animation:none}.hero,.banner,.ch{transform:none}}
+button,input,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.map g:focus:not(:focus-visible){outline:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#264653"/><stop offset="1" stop-color="#1f7a6d"/></linearGradient>
+<symbol id="s-logo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="url(#lg)"/><circle cx="32" cy="32" r="27" fill="none" stroke="#e9c46a" stroke-width="2"/><path d="M20 43h24v6H20z" fill="#fff"/><path d="M19 43a9 9 0 0 1-2-17.5A10 10 0 0 1 32 15a10 10 0 0 1 15 9.5A9 9 0 0 1 45 43z" fill="#fff"/><path d="M26 31v8M32 29v10M38 31v8" stroke="#1f7a6d" stroke-width="2" stroke-linecap="round" opacity=".45"/><circle cx="48" cy="16" r="4" fill="#e9c46a"/></symbol>
+<symbol id="s-hat" viewBox="0 0 24 24"><path d="M7 18h10v3H7z M6 18a4 4 0 0 1-1-7.7A4 4 0 0 1 12 6a4 4 0 0 1 7 4.3A4 4 0 0 1 18 18"/></symbol>
+<symbol id="s-bldg" viewBox="0 0 24 24"><path d="M4 21V6l8-3 8 3v15 M9 21v-5h6v5 M8 9h2 M14 9h2 M8 12h2 M14 12h2"/></symbol>
+<symbol id="s-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4"/></symbol>
+<symbol id="s-clip" viewBox="0 0 24 24"><path d="M9 4h6v3H9z M7 5H5v16h14V5h-2 M9 12h6 M9 16h6"/></symbol>
+<symbol id="s-pot" viewBox="0 0 24 24"><path d="M4 11h16v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z M2 11h20 M9 3c0 2 2 2 0 4 M14 3c0 2 2 2 0 4"/></symbol>
+<symbol id="s-knife" viewBox="0 0 24 24"><path d="M3 21c6-1 12-7 18-18-1 6-7 12-18 18z M7 17l4-4"/></symbol>
+<symbol id="s-bowl" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z M8 7c0-2 2-2 2-4 M13 7c0-2 2-2 2-4"/></symbol>
+<symbol id="s-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 19V5 M8 7h7"/></symbol>
+<symbol id="s-crate" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z M3 8l9 5 9-5 M12 13v8"/></symbol>
+<symbol id="s-globe" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="s-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8 M5 10v10h14V10"/></symbol>
+<symbol id="s-temp" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/></symbol>
+<symbol id="s-sheet" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z M9 12h7 M9 16h7"/></symbol>
+<symbol id="s-game" viewBox="0 0 24 24"><path d="M6 8h12a4 4 0 0 1 4 4v3a3 3 0 0 1-5 2l-2-2h-6l-2 2a3 3 0 0 1-5-2v-3a4 4 0 0 1 4-4z M8 11v4 M6 13h4 M16 12h.01 M18 14h.01"/></symbol>
+<symbol id="s-cup" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z M7 6H4v2a3 3 0 0 0 3 3 M17 6h3v2a3 3 0 0 1-3 3 M12 14v4 M8 21h8"/></symbol>
+</defs></svg>
+<header><h1><svg class="lg" viewBox="0 0 64 64" aria-hidden="true"><use href="#s-logo"/></svg> Professional Chef · پروفیشنل شیف</h1></header>
+<div id="bar" role="group" aria-label="Language"></div>
+<main id="app"><noscript>Please enable JavaScript to use this app. / براہ کرم JavaScript آن کریں۔</noscript></main>
+<nav id="tab"></nav>
+<script>
+(function(){
+var M=[["کچن اور برگیڈ","Kitchen & Brigade","hat","#1f7a6d"],["ہاسپیٹیلیٹی اور ٹورزم","Hospitality & Tourism","bldg","#3d5a80"],["فوڈ سیفٹی","Food Safety","shield","#b8432f"],["HACCP اور RAVE","HACCP & RAVE","clip","#a85a08"],["پکانے کے طریقے","Cooking Methods","pot","#2e7d4f"],["کٹس اور ناپ","Cuts & Measures","knife","#6d4a8a"],["مدر ساسز","Mother Sauces","bowl","#8c6a12"],["کلنری اصطلاحات","Culinary Terms","book","#2b6a8f"],["انوینٹری اور اجناس","Inventory & Commodities","crate","#a6532e"],["دنیا کے کھانے","World Cuisines","globe","#a8456b"]];
+var D={
+0:{n:["کچن وہ جگہ ہے جہاں کھانا Safety اور Hygiene کے ساتھ تیار، پکایا اور پیش کیا جاتا ہے۔ بڑے کچن میں 20–50 لوگ ہوتے ہیں، اس لیے ہر ایک کا درجہ اور کام طے کیا گیا۔","A kitchen is where food is prepared, cooked and served with safety and hygiene. Big kitchens have 20–50 people, so every role and rank is defined."],
+g:[["🏛️",["نظام","The System"],[
+["Brigade System","برگیڈ سسٹم","کچن کے عملے کو درجہ بدرجہ بانٹنے کا نظام۔ فرانسیسی شیف Auguste Escoffier نے اسے منظم کیا۔","A system ranking kitchen staff in levels. Organised by the French chef Auguste Escoffier.",0],
+["Why we need it","ضرورت کیوں","نظام نہ ہو تو افراتفری، دیر اور حادثات ہوتے ہیں۔ فوج کی طرح ہر شخص جانتا ہے کہ وہ کس کو جواب دہ ہے۔","Without it: chaos, delays and accidents. Like an army, everyone knows who they report to.",1]]],
+["👑",["قیادت","Leaders"],[
+["Executive Chef","ایگزیکٹو شیف","کچن کا سربراہ (Chef de Cuisine)۔ Menu Planning، Cost Control، Inventory Management اور Staff Supervision۔","Head of the kitchen (Chef de Cuisine). Menu planning, cost control, inventory management, staff supervision.",0],
+["Sous Chef","ساؤس شیف","نمبر 2 (Second in Command)، Assistant Executive Chef۔ عملے کی نگرانی اور کچن کو ہموار چلانا۔","Second in command and assistant to the Executive Chef. Supervises staff and keeps the kitchen running smoothly.",0]]],
+["🔥",["سٹیشنز","Stations"],[
+["Chef de Partie","شیف ڈی پارٹی","Station Chef: اپنی مہارت کے مطابق ایک خاص Station کا ذمہ دار۔","Station chef: responsible for one station according to skill.",0],
+["Fry · Grill · Sauce · Bakery","فرائی، گرل، ساس، بیکری","Fry: سموسے، پکوڑے۔ Grill: تکہ، کباب۔ Sauce: ساسز۔ Bakery: بریڈ، کیک۔","Fry: samosa, pakora. Grill: tikka, kebab. Sauce: sauces. Bakery: bread, cakes.",0]]],
+["🌱",["معاون عملہ","Support"],[
+["Commis Chef","کمی شیف","Junior Chef جو سینئرز کے ماتحت کام کر کے کچن آپریشنز اور نئی تکنیکیں سیکھتا ہے۔","Junior chef who works under seniors and learns operations and new techniques.",0],
+["Steward","سٹیورڈ","Kitchen Helper: صفائی، برتن اور Equipment دھونا، عملے کی مدد۔","Kitchen helper: cleanliness, washing equipment and utensils, helping staff.",0]]],
+["🏭",["5 قسم کے کچن","5 Kitchens"],[
+["Commercial · Industrial","کمرشل، صنعتی","Commercial: ہوٹل، ریسٹورنٹ، Catering۔ Industrial: فیکٹریوں کے لیے بڑی مقدار۔","Commercial: hotels, restaurants, catering. Industrial: large quantities for factories.",0],
+["Institutional · Cloud · Home","ادارہ جاتی، کلاؤڈ، گھر","Institutional: سکول، کالج، ہسپتال۔ Cloud: صرف آن لائن ڈیلیوری۔ Home: گھر والوں کے لیے۔","Institutional: schools, colleges, hospitals. Cloud: online delivery only. Home: for the family.",0]]],
+["📚",["کلنری آرٹس اور حفاظت","Culinary Arts & Safety"],[
+["Culinary Arts","کلنری آرٹس","وہ پیشہ جس میں کھانا پیشہ ورانہ طریقے سے تیار، پکایا اور پیش کیا جاتا ہے۔ اہمیت: لذیذ کھانے سے گاہک کو مطمئن کرنا، Food Safety Standards قائم رکھنا، کھانے میں تخلیق، دنیا بھر میں کیریئر کے مواقع۔","A profession where food is prepared, cooked and served professionally. Importance: satisfy customers with tasty food, maintain food safety standards, bring creativity to food, worldwide career opportunities.",0],
+["7 Kitchen Safety Rules","کچن کے 7 حفاظتی اصول","1 Head Net پہنیں۔ 2 Gloves پہنیں۔ 3 کھانا چھونے سے پہلے ہاتھ اچھی طرح دھوئیں۔ 4 کھانا درست درجہ حرارت پر Store کریں۔ 5 درست درجہ حرارت پر پکائیں۔ 6 کچا اور پکا کھانا الگ رکھیں۔ 7 استعمال کے بعد برتن اور Equipment صاف کریں۔","1 Wear a head net. 2 Wear gloves. 3 Wash hands before handling food. 4 Store food at the correct temperature. 5 Cook at the right temperature. 6 Keep raw and cooked food apart. 7 Clean utensils and equipment after use.",0]]]],
+f:[["Birgade / Aguest Escoffier",["درست املا: Brigade / Auguste Escoffier","Correct spelling: Brigade / Auguste Escoffier"]]],
+k:[["Brigade System کس نے بنایا؟","Who organised the Brigade System?","Auguste Escoffier (فرانس)","Auguste Escoffier (France)"],["Second in Command؟","Second in Command?","Sous Chef","Sous Chef"],["Cloud Kitchen؟","Cloud Kitchen?","صرف آن لائن ڈیلیوری","Prepares food for online delivery only"]],
+q:[["Fry، Grill، Sauce Chef کس کیٹیگری میں؟","Fry, Grill and Sauce chefs belong to which group?",["Commis","Chef de Partie","Steward"],1],["Cost Control کس کا کام ہے؟","Who handles cost control?",["Executive Chef","Steward","Commis"],0],["ہسپتال کا کچن؟","A hospital kitchen is?",["Cloud","Institutional","Home"],1]]},
+2:{n:["Bacteria آنکھ سے نظر نہیں آتے مگر کھانا خراب کرتے ہیں۔ Food Safety کا مطلب ہے خریداری سے پلیٹ تک کھانے کو محفوظ رکھنا۔","Bacteria are invisible but spoil food. Food safety means keeping food safe from buying to the plate."],
+g:[["🌡️",["درجہ حرارت","Temperatures"],[
+["Danger Zone","ڈینجر زون","5–60°C: Bacteria سب سے تیز بڑھتے ہیں۔ کمرے کا 20–25°C بھی اسی میں آتا ہے۔","5–60°C: bacteria multiply fastest. Room temperature (20–25°C) is inside it.",0],
+["Hot & Cold Holding","گرم اور ٹھنڈا رکھنا","Hot Food: 63°C سے اوپر۔ Cold Food: 5°C یا کم۔ یوں کھانا Danger Zone سے باہر رہتا ہے۔","Hot food above 63°C; cold food 5°C or below. This keeps food out of the Danger Zone.",0],
+["Fridge vs Freezer","فریج بمقابلہ فریزر","Fridge: 0–5°C۔ Freezer: −18°C یا کم۔ نوٹس میں فریج کے ساتھ −18°C لکھنا غلط ہے۔","Fridge: 0–5°C. Freezer: −18°C or below. Writing −18°C for the fridge in the notes is wrong.",0],
+["Chicken 75°C","چکن 75°C","چکن کا اندرونی درجہ کم از کم 75°C ہو۔ Thermometer موٹے حصے کے مرکز میں ڈالیں۔","Chicken core temperature must reach at least 75°C. Put the probe in the thickest part.",1]]],
+["🦠",["آلودگی","Contamination"],[
+["Biological","بائیولوجیکل","جراثیم سے: Virus، Bacteria، Fungi، Parasites۔ اسہال، متلی اور Food Poisoning کر سکتے ہیں۔","From microbes: virus, bacteria, fungi, parasites. Can cause diarrhoea, nausea, food poisoning.",0],
+["Chemical","کیمیکل","Sanitizer، Dishwasher مواد، کیڑے مار سپرے یا صفائی کے مواد کھانے میں چلے جائیں۔","Sanitizers, dishwasher chemicals, insect sprays or cleaners get into food.",0],
+["Physical","فزیکل","اجنبی چیز: بال، ناخن، دستانے کا ٹکڑا، شیشہ، زیور، پتھر۔","A foreign object: hair, nail, glove piece, glass, jewellery, stone.",0],
+["Cross Contamination","کراس کنٹیمینیشن","جراثیم کا ایک کھانے یا سطح سے دوسرے پر جانا: ایک چھری سے کچی مرغی اور سلاد کاٹنا، یا بغیر ہاتھ دھوئے کام۔","Bacteria moving from one food or surface to another: one knife for raw chicken and salad, or unwashed hands.",0]]],
+["🎨",["بورڈز","Boards"],[
+["Colour Code","رنگوں کا نظام","White دودھ، Blue Seafood، Green سبزیاں، Yellow مرغی، Red گوشت، Brown پکا کھانا، Purple Allergen۔","White dairy, Blue seafood, Green vegetables, Yellow poultry, Red meat, Brown cooked food, Purple allergens.",0]]],
+["📋",["6 مراحل","6 Steps"],[
+["Buy · Receive · Store","خریدنا، وصول کرنا، رکھنا","قابل اعتماد سپلائر؛ درجہ حرارت، Expiry، Packaging، کیڑے چیک۔ FIFO، ڈھانپیں اور Label کریں، فریج نہ بھریں۔","Reliable supplier; check temperature, expiry, packaging, pests. FIFO, cover and label, don’t overload the fridge.",0],
+["Prepare · Cook · Cool","تیاری، پکانا، ٹھنڈا کرنا","ہاتھ، بورڈ، چھری، Workstation صاف؛ Thermometer سے پکائیں۔ پکا کھانا دیر کمرے میں نہ رکھیں؛ چھوٹے حصوں میں جمائیں۔","Clean hands, boards, knives, workstation; cook with a thermometer. Don’t leave cooked food out; freeze in small portions.",0],
+["Reheating","دوبارہ گرم کرنا","اندرونی درجہ 75°C تک، صرف ایک بار۔ نوٹس میں یہ خانہ خالی تھا۔","Reheat to a 75°C core, only once. This box was empty in the notes.",1]]],
+["🧼",["ہاتھ","Hands"],[
+["Hand Washing","ہاتھ دھونا","گیلا کریں، صابن لگائیں، 20 سیکنڈ رگڑیں، دھوئیں، صاف تولیے سے سکھائیں۔ بیمار ہوں تو کچن میں کام نہ کریں۔","Wet, soap, scrub 20 seconds, rinse, dry with a clean towel. Do not work in the kitchen if sick.",1]]],
+["🚑",["حادثات","Accidents"],[
+["Accident Reporting","حادثے کی رپورٹنگ","5 مراحل: 1 جگہ محفوظ بنانا اور First Aid۔ 2 حقائق اور گواہوں کے بیانات جمع کرنا۔ 3 سرکاری Incident Report مکمل کرنا۔ 4 اصل وجہ (Root Cause) کی تحقیق۔ 5 دوبارہ نہ ہونے کے لیے حفاظتی اقدامات کا جائزہ۔","5 steps: 1 secure the scene and give first aid. 2 gather facts and witness accounts. 3 complete the official incident report. 4 investigate the root cause. 5 review safety measures to prevent recurrence.",0],
+["Incident Report","انسیڈنٹ رپورٹ","خانے: Date، Time، Type of Incident، Place، Occurrence/Details (واقعہ کیسے ہوا)۔ Health and Safety Training میں Cutting Methods بھی شامل ہیں۔","Fields: date, time, type of incident, place, occurrence/details. Health and safety training also covers cutting methods.",0],
+["First Aid basics","فرسٹ ایڈ","کٹ: صاف کپڑے سے دبائیں اور ڈھانپیں۔ جلنا: 10–20 منٹ ٹھنڈا بہتا پانی، برف یا مکھن نہیں۔ تیل کی آگ: پانی نہیں، ڈھکن یا Fire Blanket۔ گیس کی بو: والو بند، کھڑکیاں کھولیں۔","Cut: press with a clean cloth and cover. Burn: cool running water for 10–20 minutes, no ice or butter. Oil fire: no water; use a lid or fire blanket. Gas smell: close the valve and open windows.",1]]],
+["⚖️",["سرونگ کنٹرول","Serving Control"],[
+["Serving Control Points","سرونگ کنٹرول پوائنٹس","Hot Food: 63°C سے اوپر۔ Cold Food: 5°C یا کم۔ ایک شخص کا Portion: 250g۔","Hot food above 63°C. Cold food 5°C or below. Portion for one person: 250 g.",0],
+["60°C vs 63°C","60 بمقابلہ 63","نوٹس میں Danger Zone 5–60°C ہے مگر Hot Food 63°C۔ کتابوں میں حد 60 یا 63 دونوں لکھی ہے۔ امتحان میں اپنے استاد کی دی ہوئی حد لکھیں۔","The notes give the Danger Zone as 5–60°C but hot food as 63°C. Books use 60 or 63. In the exam write the limit your teacher gave.",1]]]],
+f:[["Chicken must be cooked under 75°C",["کم از کم 75°C تک","At least 75°C"]],["Refrigerated food: −18°C",["Fridge 0–5°C، Freezer −18°C","Fridge 0–5°C, freezer −18°C"]]],
+k:[["Danger Zone؟","Danger Zone?","5–60°C","5–60°C"],["Red Board؟","Red board?","گوشت","Meat"],["Cross Contamination؟","Cross contamination?","ایک چھری سے کچی مرغی اور سلاد","One knife for raw chicken and salad"]],
+q:[["−18°C کس کا درجہ ہے؟","−18°C is the temperature of a?",["Fridge","Freezer","Oven"],1],["کھانے میں بال ملنا؟","Hair found in food is?",["Biological","Chemical","Physical"],2],["چکن کا اندرونی درجہ؟","Chicken core temperature?",["50°C","63°C","75°C"],2]]},
+6:{n:["5 بنیادی Mother Sauces میں تبدیلیاں کر کے سینکڑوں Derivative Sauces بنتی ہیں۔ Escoffier نے انہیں ترتیب دیا۔","Five base mother sauces create hundreds of derivative sauces. Escoffier organised them."],
+g:[["🥄",["بنیاد","Basics"],[
+["Roux","روکس","مکھن اور میدے کو پکانا۔ پکانے کی مدت کے لحاظ سے White، Blond یا Brown۔","Butter and flour cooked together. White, blond or brown depending on cooking time.",1],
+["Stock","سٹاک","ہڈیوں یا سبزیوں سے بنا ذائقہ دار مائع۔ Velouté میں White Stock، Espagnole میں Brown Stock۔","Flavoured liquid from bones or vegetables. White stock for velouté, brown stock for espagnole.",1]]],
+["⚪",["بیشامل","Béchamel"],[
+["Béchamel","بیشامل (White Sauce)","White Roux + دودھ۔ Butter، Flour، Milk، White Pepper، Salt، Herbs (اختیاری)۔ گاڑھی، کریمی ساخت۔","White roux + milk. Butter, flour, milk, white pepper, salt, optional herbs. Thick and creamy.",0],
+["Mornay","مورنے","Béchamel میں Cheese ڈال کر بنتی ہے۔ نوٹس میں Derivatives کا خانہ خالی تھا۔","Béchamel plus cheese. The derivatives box was empty in the notes.",1]]],
+["🟡",["ویلوٹے","Velouté"],[
+["Velouté","ویلوٹے","ہلکے رنگ کی ساس: Blond Roux + White Stock (چکن یا مچھلی)۔","Light sauce: blond roux + white stock (chicken or fish).",0],
+["Supreme","سپریم","Velouté میں عموماً Cream ڈالی جاتی ہے۔ نوٹس میں 'cheese' تھا، وہ غلط ہے۔","Velouté finished with cream. The notes said cheese; that is wrong.",0]]],
+["🟤",["اسپینیول","Espagnole"],[
+["Espagnole · Mirepoix","اسپینیول، میرپوا","گاڑھی براؤن ساس: Brown Roux + Brown Stock + Tomato Paste + Mirepoix (Onion 50%، Carrot 25%، Celery 25%) + Herbs۔","Rich brown sauce: brown roux + brown stock + tomato paste + mirepoix (onion 50%, carrot 25%, celery 25%) + herbs.",0],
+["Demi-glace","ڈیمی گلیس","Espagnole + Brown Stock (50/50)۔ نوٹس میں Velouté لکھا تھا؛ استاد سے تصدیق کریں۔","Espagnole + brown stock, 50/50. The notes said velouté; confirm with your teacher.",0]]],
+["🍅",["ٹماٹو","Tomato"],[
+["Tomato Sauce","ٹماٹو ساس","ٹماٹر، Olive Oil، Onion، Herbs، Stock، Garlic۔ نوٹس کی Derivatives: Marinara، Arrabbiata، Creole۔","Tomato, olive oil, onion, herbs, stock, garlic. Derivatives in the notes: marinara, arrabbiata, creole.",0],
+["Arrabbiata","ارابیاٹا","Arrabbiata کا مطلب 'غصیلی': سرخ مرچ کی تیزی والی ٹماٹو ساس۔ نوٹس میں paprika لکھا ہے، استاد سے پوچھیں۔","Arrabbiata means ‘angry’: tomato sauce hot with red chilli. The notes say paprika; confirm with your teacher.",1]]],
+["🧈",["ہالینڈیز","Hollandaise"],[
+["Hollandaise","ہالینڈیز","گرم Emulsified Sauce: انڈے کی زردی + مکھن + Lemon Juice + Seasonings۔","Warm emulsified sauce: egg yolk + butter + lemon juice + seasonings.",0],
+["Emulsion","ایملشن","دو نہ ملنے والی چیزیں (چکنائی اور پانی) ملانا۔ مثال: Mayonnaise، Hollandaise۔","Mixing two things that don’t mix (fat and water). e.g. mayonnaise, hollandaise.",0]]],
+["🧪",["ساس کے خاندان اور خرابیاں","Sauce Families & Fixes"],[
+["Velouté family","ویلوٹے خاندان","Supreme: Velouté + Cream۔ Normandy: Fish Stock والی Velouté میں Cream (نوٹس: Fish Stock یا مچھلی)۔ White Wine Sauce: Wine ڈال کر۔","Supreme: velouté + cream. Normandy: fish velouté with cream (notes: fish stock or fish). White wine sauce: add wine.",0],
+["Tomato family","ٹماٹو خاندان","Marinara (نوٹس: ہرا پیاز)، Arrabbiata (مرچ کی تیزی)، Creole (عموماً شملہ مرچ، پیاز، اجوائن)۔ استاد کی ترکیب بھی پوچھ لیں۔","Marinara (notes: spring onion), arrabbiata (chilli heat), creole (usually bell pepper, onion, celery). Check your teacher’s recipe too.",1],
+["Fixing sauces","ساس کی خرابیاں","گانٹھیں: پھینٹیں یا چھانیں (دودھ ہلکا گرم ڈالیں)۔ Roux میں مکھن اور میدہ برابر وزن۔ پھٹی Hollandaise: ایک چمچ گرم پانی یا نئی زردی میں آہستہ ملائیں۔","Lumps: whisk or strain (add warm milk). Roux: equal weights of butter and flour. Split hollandaise: whisk it slowly into a spoon of warm water or a fresh yolk.",1]]]],
+f:[["Supreme: Add cheese",["Supreme میں Cream","Supreme uses cream"]],["Demi-glace = Velouté + Espagnole",["Espagnole + Brown Stock (50/50)","Espagnole + brown stock (50/50)"]],["Halandaise / Tomatto",["Hollandaise / Tomato","Hollandaise / Tomato"]]],
+k:[["Béchamel؟","Béchamel?","White Roux + Milk","White roux + milk"],["Mirepoix Ratio؟","Mirepoix ratio?","Onion 50 : Carrot 25 : Celery 25","Onion 50 : carrot 25 : celery 25"],["Hollandaise؟","Hollandaise?","Egg yolk + Butter + Lemon","Egg yolk + butter + lemon"]],
+q:[["Velouté میں کون سا Stock؟","Which stock goes in velouté?",["White Stock","Brown Stock","Water"],0],["White Sauce؟","The white sauce is?",["Béchamel","Espagnole","Tomato"],0],["انڈا اور مکھن والی ساس؟","The egg and butter sauce?",["Tomato","Hollandaise","Velouté"],1]]},
+1:{n:["شیف Hospitality Industry کا حصہ ہے۔ سیاحوں کو رہائش، کھانا اور سفر چاہیے، اور یہ سب Hospitality دیتی ہے۔","A chef works inside the hospitality industry. Travellers need a place to stay, food and transport, and hospitality provides them."],
+g:[["✈️",["سفر","Travel"],[
+["Travel vs Tourism","ٹریول اور ٹورزم","Travel: اپنے منصوبے یا وجہ سے منزل تک جانا (بس، کار، جہاز، Cruise)۔ Tourism: شہروں کے اندر یا بیرون ملک سیر کے لیے جانا۔ اقسام: Education، Medical۔","Travel: going to a destination for any plan or reason (bus, car, plane, cruise). Tourism: trips within or outside the country for sightseeing. Types: education, medical.",0],
+["More Tourism types","ٹورزم کی مزید اقسام","Religious (زیارت)، Leisure (تفریح)، Adventure (مہم جوئی)۔","Religious, leisure and adventure tourism.",1]]],
+["🏨",["Hospitality","Hospitality"],[
+["Hospitality Sector","ہاسپیٹیلیٹی کا شعبہ","Customer Service کا بڑا شعبہ: Hotels، Motels، Lodges، Restaurants، Banquets، Cafes، Bars؛ ساتھ Airlines، Cruises، Buses، Trains، Ticket Centers۔","A large customer-service sector: hotels, motels, lodges, restaurants, banquets, cafes, bars, plus airlines, cruises, buses, trains and ticket centres.",0],
+["Hotel vs Restaurant","ہوٹل اور ریسٹورنٹ","Hotel: مسافروں کو کمرے اور سہولتیں (Reception، Housekeeping، Laundry، Restaurant، Pool)۔ Restaurant: کھانا اور مشروبات تیار کر کے پیش کرنا۔","Hotel: rooms and facilities (reception, housekeeping, laundry, restaurant, pool). Restaurant: prepares and serves food and drinks.",0],
+["Motel & Services","موٹل اور سروسز","Motel: موٹر ویز اور ہائی ویز کے قریب، سستا، Parking، مختصر قیام۔ سروسز: Room Service، Concierge، Bell Boys، Tour Guide، Reservations۔","Motel: near motorways and highways, budget, parking, short stay. Services: room service, concierge, bell boys, tour guide, reservations.",0],
+["Hospitality ↔ Tourism","رشتہ","Tourism بڑھے تو رہائش اور کھانے کی مانگ بڑھتی ہے، یوں Hospitality کا کاروبار بڑھتا ہے۔ نوٹس میں اس سوال کا جواب نہیں تھا۔","More tourism means more demand for rooms and food, so hospitality grows. The notes had no answer to this question.",1]]],
+["🛎️",["ہوٹل کے شعبے اور عملہ","Hotel Departments & Staff"],[
+["Hotel Departments","ہوٹل کے شعبے","Front Office (Reception، Reservations)، Housekeeping (کمروں کی صفائی)، Food & Beverage (ریسٹورنٹ، Room Service)، Kitchen، Laundry۔","Front office (reception, reservations), housekeeping (room cleaning), food and beverage (restaurant, room service), kitchen, laundry.",1],
+["Staff Roles","عملے کے کردار","Bell Boy: سامان اٹھاتا ہے۔ Concierge: مہمان کی مدد (ٹیکسی، ٹور، بکنگ)۔ Room Attendant: کمرے صاف کرتا ہے۔ Reception: Check-in اور Check-out۔ Reservations: بکنگ۔ Tour Guide: سیر کرواتا ہے۔","Bell boy: carries luggage. Concierge: helps guests (taxis, tours, bookings). Room attendant: cleans rooms. Reception: check-in and check-out. Reservations: bookings. Tour guide: leads tours.",1]]]],
+f:[["Resturant / Accomodation",["درست املا: Restaurant / Accommodation","Spelling: Restaurant / Accommodation"]]],
+k:[["Motel کی خصوصیات؟","Motel features?","موٹر وے کے قریب، سستا، Parking، مختصر قیام","Near motorway, budget, parking, short stay"],["Cuisine؟","Cuisine?","ملک، ثقافت، مذہب یا علاقے کے کھانوں کی قسم","Food style of a country, culture, religion or region"]],
+q:[["Budget، Parking، Short Stay؟","Budget, parking, short stay?",["Hotel","Motel","Banquet"],1],["مسافروں کو کمرے دینے والا کاروبار؟","Business giving travellers rooms?",["Hotel","Cafe","Bar"],0]]},
+3:{n:["HACCP: کھانا بنتے وقت خطرات پہلے پہچاننا، گاہک تک پہنچنے سے پہلے۔","HACCP: spot food hazards during preparation, before the food reaches the customer."],
+g:[["🛡️",["HACCP","HACCP"],[
+["What is HACCP","HACCP کیا ہے","Hazard Analysis and Critical Control Points۔ فائدے: گاہک کی صحت، Food Quality، Safety Rules پر عمل، Food Poisoning سے بچاؤ۔ خطرے: Physical، Chemical، Biological۔","Hazard Analysis and Critical Control Points. Benefits: protects customers, keeps quality, follows safety rules, prevents food poisoning. Hazards: physical, chemical, biological.",0],
+["Principles 1–3","اصول 1 تا 3","1 Hazard Analysis: Receiving، Storing، Preparation، Serving کے خطرے۔ 2 Critical Control Points: اہم پوائنٹ، مثلاً کچا رہ جائے تو دوبارہ پکائیں۔ 3 Critical Limits: حد، مثلاً چکن 75°C، Freezer −18°C۔","1 Hazard analysis: risks at receiving, storing, preparing, serving. 2 Critical control points: key steps, e.g. recook if undercooked. 3 Critical limits: values, e.g. chicken 75°C, freezer −18°C.",0],
+["Principles 4–7","اصول 4 تا 7","4 Monitoring: Thermometer Calibration، فریج/فریزر دن میں دو بار، FIFO چیک۔ 5 Corrective Actions: غلطی ہو تو اصلاح۔ 6 Verification: Records اور کچن کا معائنہ۔ 7 Documentation: Temperature Logs، Cleaning Schedules، Receiving Records۔","4 Monitoring: calibrate thermometers, check fridge/freezer twice a day, check FIFO. 5 Corrective actions: fix problems. 6 Verification: review records, inspect the kitchen. 7 Documentation: temperature logs, cleaning schedules, receiving records.",0]]],
+["⭐",["RAVE","RAVE"],[
+["RAVE","ریو","Respect (احترام)، Accountability (جواب دہی)، Values (اقدار)، Excellence (بہترین معیار)۔ Hospitality Industry کے اصول۔","Respect, Accountability, Values, Excellence: principles of the hospitality industry.",0]]],
+["🌡️",["جانچ کے طریقے","Monitoring Tools"],[
+["Thermometer Calibration","تھرمامیٹر کی جانچ","Calibration: Thermometer کی درستگی چیک کرنا۔ عام طریقہ: برف اور پانی کے آمیزے میں ڈبو کر 0°C پڑھیں؛ ابلتے پانی میں تقریباً 100°C۔","Calibration means checking a thermometer is accurate. Common method: ice-water slush should read 0°C; boiling water about 100°C.",1],
+["Temperature Log","ٹمپریچر لاگ","روزانہ جدول: تاریخ، وقت، فریج/فریزر کا درجہ، دستخط۔ نوٹس: فریج اور فریزر دن میں دو بار چیک کریں۔","A daily table: date, time, fridge/freezer temperature, signature. Notes: check fridge and freezer twice a day.",0]]]],
+f:[["Seven Principles under 'Lecture 8'",["یہ لیکچر 9 (HACCP) کا حصہ ہے","These belong to Lecture 9 (HACCP)"]],["Chicken under 75°C",["کم از کم 75°C","At least 75°C"]]],
+k:[["HACCP کا پورا نام؟","HACCP full form?","Hazard Analysis and Critical Control Points","Hazard Analysis and Critical Control Points"],["RAVE؟","RAVE?","Respect، Accountability، Values، Excellence","Respect, Accountability, Values, Excellence"]],
+q:[["HACCP کے کتنے اصول؟","How many HACCP principles?",["5","7","10"],1],["چوتھا اصول؟","Principle 4?",["Monitoring","Verification","Documentation"],0]]},
+4:{n:["Moist Heat میں پانی یا بھاپ، Dry Heat میں تیل، دھات یا اوون، Combination میں دونوں۔","Moist heat uses water or steam, dry heat uses oil, metal or an oven, combination uses both."],
+g:[["💧",["نم حرارت","Moist Heat"],[
+["Boiling · Stewing","ابالنا، سٹیونگ","Boiling: 100°C، کھانا پورا پانی میں (چاول، انڈے)۔ Stewing: 80–85°C آہستہ، آدھا کھانا مائع میں، اوپر والا بھاپ سے پکتا ہے۔","Boiling: 100°C, food fully in water (rice, eggs). Stewing: 80–85°C slowly, half the food in liquid, the rest cooked by steam.",0],
+["Steaming · Poaching","بھاپ، پوچنگ","Steaming: بھاپ سے (Direct، یا Foil/Butter Paper میں Indirect)، عام ≈100°C۔ Poaching: 80–85°C یا کم، 1–4 منٹ، انڈا، مچھلی، ٹماٹر۔","Steaming: by steam (direct, or indirect in foil/butter paper), usually about 100°C. Poaching: 80–85°C or lower, 1–4 minutes, egg, fish, tomato.",0],
+["Blanching","بلانچنگ","30 سیکنڈ تا 3 منٹ ابلتے پانی میں، پھر فوراً ٹھنڈا پانی۔ سبزیاں نرم کرنا یا چھلکا اتارنا۔","30 seconds to 3 minutes in boiling water, then straight into cold water. Softens vegetables or loosens skin.",0]]],
+["🔥",["خشک حرارت","Dry Heat"],[
+["Roast · Grill · Toast · Bake","بھوننا، گرل، ٹوسٹ، بیک","Roast: ڈھکے بغیر 100°C+ (مونگ پھلی، مصالحے)۔ Grill: براہ راست حرارت۔ Toast: سطح براؤن۔ Bake: Oven میں (بریڈ، کیک، پیزا)۔","Roast: uncovered, 100°C+ (nuts, spices). Grill: direct heat. Toast: browns the surface. Bake: in an oven (bread, cake, pizza).",0],
+["Sauteing · Frying · Braising","سوٹے، تلنا، بریزنگ","Sauteing: تیز آنچ پر تھوڑا تیل۔ Deep Frying: پورا ڈوبا۔ Shallow: جزوی۔ Braising: پہلے Roast پھر پانی ڈال کر ڈھکن لگا کر Stew۔ Microwave: Microwaves سے گرم۔","Sauteing: high heat, little oil. Deep frying: fully submerged. Shallow: partly. Braising: roast first, then add water, cover and stew. Microwave: heated by microwaves.",0]]],
+["🔬",["کیوں کام کرتا ہے","Why it works"],[
+["Heat Transfer","حرارت کی منتقلی","Conduction: براہ راست رابطہ (گرم پین)۔ Convection: گرم ہوا یا مائع کی گردش (اوون، ابلتا پانی)۔ Radiation: لہروں سے (گرل، مائیکرو ویو)۔","Conduction: direct contact (hot pan). Convection: moving hot air or liquid (oven, boiling water). Radiation: waves (grill, microwave).",1],
+["Browning","براؤننگ","خشک حرارت پر پروٹین اور شوگر کی کیمیائی تبدیلی (Maillard Reaction) سے سنہرا رنگ اور خوشبو بنتی ہے۔","Dry heat triggers a chemical change between proteins and sugars (Maillard reaction), giving golden colour and aroma.",1],
+["Teacher vs textbook","استاد بمقابلہ کتاب","نوٹس: Stewing میں آدھا کھانا مائع میں۔ بہت سی کتابوں میں Stewing میں کھانا پورا مائع میں ہوتا ہے، اور آدھا ڈوبا ہونا Braising سے ملتا ہے۔ نوٹس: Roasting پین میں؛ کتابوں میں عموماً Oven کی خشک ہوا۔ امتحان میں استاد کی تعریف لکھیں۔","Notes: stewing has half the food in liquid. Many textbooks say stewing covers the food fully, and half-submerged resembles braising. Notes: roasting in a pan; textbooks usually say oven dry heat. In the exam write your teacher’s definition.",1]]]],
+f:[["Steaming up to 500°C",["عام ≈100°C، استاد سے پوچھیں","Usually ≈100°C; ask your teacher"]],["Baking 120–360°C",["عام ≈120–250°C","Usually ≈120–250°C"]],["Blancing",["Blanching","Blanching"]]],
+k:[["Blanching؟","Blanching?","ابلتا پانی، پھر فوراً ٹھنڈا","Boiling water, then cold water"],["Braising؟","Braising?","پہلے Roast، پھر پانی ڈال کر Stew","Roast first, then add water and stew"]],
+q:[["پورا ڈوبا کھانا؟","Food fully submerged in water?",["Boiling","Stewing","Poaching"],0],["انڈا، مچھلی، ٹماٹر؟","Egg, fish, tomato?",["Poaching","Roasting","Baking"],0]]},
+5:{n:["برابر ٹکڑے برابر پکتے ہیں۔ ناپ تول سے ذائقہ اور لاگت قابو میں رہتی ہے۔","Even pieces cook evenly. Measuring controls taste and cost."],
+g:[["🔪",["کٹس","Cuts"],[
+["12 Cuts","12 کٹس","Julienne، Fine Julienne، Batonnet، Baton، Brunoise، Fine Brunoise، Small/Medium/Large Dice، Half Moon، Round (Full Moon)، Chiffonade۔","Julienne, fine julienne, batonnet, baton, brunoise, fine brunoise, small/medium/large dice, half moon, round (full moon), chiffonade.",0],
+["Sizes","سائز","Julienne ≈3mm، Batonnet ≈6mm، Baton ≈12mm، Brunoise ≈3mm، Dice 6/12/20mm۔ Chiffonade: پتے لپیٹ کر باریک ربن۔","Julienne ≈3mm, batonnet ≈6mm, baton ≈12mm, brunoise ≈3mm, dice 6/12/20mm. Chiffonade: leaves rolled and cut into thin ribbons.",1]]],
+["⚖️",["ناپ","Measures"],[
+["Conversions","تبدیلیاں","1 Kg = 1000 g، 1 L = 1000 mL، 1 Tbsp = 15 mL، 1 Tsp = 5 mL، 1 Cup = 240 mL۔ Tools: Measuring Spoons، Cups، Jugs، Scales۔","1 kg = 1000 g, 1 L = 1000 mL, 1 tbsp = 15 mL, 1 tsp = 5 mL, 1 cup = 240 mL. Tools: spoons, cups, jugs, scales.",0],
+["Serving & Scaling","پورشن اور مقدار","فی شخص 240–250g۔ مثال: 20 مہمان × 250g = 5 Kg۔ بڑی مقدار میں مصالحے سیدھے ضرب نہ کریں، ذائقہ دیکھ کر بڑھائیں (صفحہ 17 کا نوٹ غیر واضح، استاد سے پوچھیں)۔","240–250 g per person. e.g. 20 guests × 250 g = 5 kg. Don’t simply multiply spices in big batches; adjust by tasting (page 17 note is unclear, ask your teacher).",0]]],
+["📜",["ریسیپی","Recipe"],[
+["Recipe","ریسیپی","کھانا بنانے کی ہدایات اور اجزا کا سیٹ۔ 5 حصے: Ingredients، Quantity، Serving Size، Cooking Method، Cooking Temperature۔ مثال: Chicken Karahi، 1 کلو چکن، 4 افراد، تیز آنچ پر۔","A set of instructions and components to prepare a dish. 5 parts: ingredients, quantity, serving size, cooking method, cooking temperature. e.g. chicken karahi, 1 kg chicken, 4 people, high heat.",0],
+["Mise-en-place","میز اَن پلاس","پکانے سے پہلے ہر چیز کاٹ، ناپ کر ترتیب سے تیار رکھنا۔ فائدہ: وقت کی بچت اور کم غلطیاں۔","Everything cut, measured and arranged before cooking. Saves time and reduces mistakes.",0]]],
+["🔪",["کاٹنے کے طریقے","Cutting Methods"],[
+["Chopping · Dicing · Slicing","چاپنگ، ڈائسنگ، سلائسنگ","Chopping: موٹا اور غیر یکساں کاٹنا۔ Dicing: چھوٹے چوکور ٹکڑے۔ Slicing: پتلے قتلے۔ یہ Health and Safety Training کا حصہ ہیں۔","Chopping: rough cutting. Dicing: small cubes. Slicing: thin slices. These are part of health and safety training.",1]]]],
+f:[["Julian",["Julienne","Julienne"]],["Mutton note (p.17)",["غیر واضح، استاد سے پوچھیں","Unclear; ask your teacher"]]],
+k:[["1 Tbsp؟","1 tbsp?","15 mL","15 mL"],["Brunoise؟","Brunoise?","بہت چھوٹے چوکور دانے","Very small cubes"]],
+q:[["1 Cup کتنے mL کے برابر ہے؟","1 cup equals how many mL?",["15 mL","240 mL","1000 mL"],1],["پتے باریک ربن؟","Leaves into thin ribbons?",["Chiffonade","Dice","Baton"],0]]},
+7:{n:["کچن کی اصطلاحات زیادہ تر فرانسیسی ہیں؛ انہیں سمجھنا ریسیپی سمجھنے کے لیے ضروری ہے۔","Most kitchen terms are French; knowing them is essential to follow recipes."],
+g:[["🏛️",["بنیادی","Basics"],[
+["Service terms","سروس کی اصطلاحات","Mise-en-place: سب کچھ ترتیب سے تیار۔ En place: سروس کے لیے تیار۔ À la minute: آرڈر پر فوراً۔ À la carte: ہر ڈش الگ قیمت/مینو۔ Table d’hôte: طے شدہ مینو۔ Garde Manger: ٹھنڈا کچن۔","Mise-en-place: everything prepared and in place. En place: ready for service. À la minute: cooked to order. À la carte: each dish priced separately. Table d’hôte: set menu. Garde manger: cold kitchen.",0]]],
+["🥣",["ساس کی اصطلاحات","Sauce Terms"],[
+["Roux · Liaison · Bouquet Garni","روکس، لیزاں، بوکے گارنی","Roux: مکھن اور میدہ پکایا ہوا۔ Liaison: ساس گاڑھی کرنے والا آمیزہ (Cream، انڈے کی زردی)۔ Bouquet Garni: ذائقے کی جڑی بوٹیاں (عموماً Thyme، Bay Leaf، Parsley)۔","Roux: cooked butter and flour. Liaison: thickener for sauces (cream, egg yolk). Bouquet garni: herb bundle for flavour (usually thyme, bay leaf, parsley).",0],
+["Mirepoix · Concassé · Reduction","میرپوا، کونکاسے، ریڈکشن","Mirepoix: Onion 50% + Carrot 25% + Celery 25%۔ Concassé: چھلے، بیج نکلے کٹے ٹماٹر۔ Reduction: ابال کر پانی اڑانا تاکہ گاڑھا ہو۔","Mirepoix: onion 50% + carrot 25% + celery 25%. Concassé: peeled, deseeded chopped tomato. Reduction: boil off water to thicken.",0],
+["Emulsion · Clarification","ایملشن، کلیریفکیشن","Emulsion: دو نہ ملنے والے مائع ملانا (Mayonnaise، Hollandaise)۔ Clarification: پکاتے وقت جھاگ اور گندگی ہٹانا (Consommé)۔","Emulsion: blending two liquids that don’t mix (mayonnaise, hollandaise). Clarification: removing scum and impurities (consommé).",0]]],
+["🔥",["حرارت کی اصطلاحات","Heat Terms"],[
+["Deglazing · Render · Caramelization","ڈیگلیزنگ، رینڈر، کیرامل","Deglazing: پین میں مائع ڈال کر براؤن ٹکڑے گھولنا۔ Render: چربی پگھلانا (Bacon، Duck Fat)۔ Caramelization: چینی کو پگھلا کر براؤن کرنا۔","Deglazing: add liquid to the pan to dissolve browned bits. Render: melt fat from meat. Caramelization: melt and brown sugar.",0],
+["Al Dente · Bain-Marie · Sous Vide","ال دانتے، بین میری، سو ویڈ","Al Dente: ہلکا سخت پاستا۔ Bain-Marie: گرم پانی کا برتن (Water Bath)۔ Sous Vide: Vacuum Bag میں، پانی میں کم مقررہ درجے پر۔","Al dente: pasta firm to the bite. Bain-marie: water bath. Sous vide: vacuum-sealed bag cooked in water at a low set temperature.",0],
+["Bakery & Tempering","بیکری اور ٹیمپرنگ","Knock Back: پھولا آٹا دبانا۔ Oven Spring: بیکنگ کے شروع میں تیز پھولنا۔ Lamination: Dough + Butter کی تہیں۔ Carryover: اتارنے کے بعد بھی پکنا۔ Tempering: نازک چیز (زردی، کریم) کو آہستہ گرم کرنا تاکہ Curdle نہ ہو۔","Knock back: press down risen dough. Oven spring: quick rise early in baking. Lamination: layers of dough and butter. Carryover: food keeps cooking after removal. Tempering: warm delicate items (yolk, cream) slowly so they don’t curdle.",0]]]],
+f:[["Grade Manager",["Garde Manger","Garde Manger"]],["Sous Vide / Bain-Marie: sealed pot",["Vacuum Bag / Water Bath","Vacuum bag / water bath"]],["Emulsion: stews, consommé",["Mayonnaise، Hollandaise","Mayonnaise, hollandaise"]]],
+k:[["Mise-en-place؟","Mise-en-place?","ہر چیز ترتیب سے تیار","Everything prepared and in place"],["Tempering؟","Tempering?","آہستہ گرم کر کے Curdling سے بچانا","Warm slowly to avoid curdling"]],
+q:[["طے شدہ مینو؟","Set menu?",["À la carte","Table d’hôte","Liaison"],1],["Croissant کا عمل؟","Croissant technique?",["Lamination","Render","Reduction"],0]]},
+8:{n:["Inventory کچن میں استعمال اور Store ہونے والے سب اجزا ہیں۔ Commodities خام مال، Ingredients ڈش کے اجزا۔","Inventory is everything stored and used to prepare food. Commodities are raw materials; ingredients are what goes into a dish."],
+g:[["📦",["سٹاک","Stock"],[
+["FIFO","فیفو","First In, First Out: جو پہلے آیا وہ پہلے استعمال ہو۔ Receiving Dates چیک، ہر چیز پر Expiry Label، پرانا آگے، نیا پیچھے۔","First in, first out. Check receiving dates, label expiry, put older stock in front and newer behind.",0],
+["Commodity vs Ingredient","کموڈیٹی اور انگریڈیئنٹ","Commodity: خریدا، Store اور پیداوار کے لیے سپلائی ہونے والا خام مال (25 کلو چاول)۔ Ingredient: ڈش کا براہ راست جزو (ریسیپی میں 500g چاول)۔","Commodity: raw material bought, stored and supplied for production (25 kg rice). Ingredient: direct component of a dish (500 g rice in a recipe).",0]]],
+["🌿",["20 اجناس","20 Commodities"],[
+["The 20","وہ 20","Cereals، Flour، Pulses، Vegetables، Fruits، Herbs، Spices، Dairy، Eggs، Meat، Poultry، Sea Food، Fats and Oil، Sugar، Salt، Nuts، Sauces، Baking Ingredients، Chocolate، Beverages۔","Cereals and grains, flour, pulses, vegetables, fruits, herbs, spices, dairy, eggs, meat, poultry, seafood, fats and oil, sugar, salt, nuts, sauces, baking ingredients, chocolate, beverages.",0],
+["Classification","درجہ بندی","Plant: Herbs، Vegetables، Spices، Fruits، Nuts، Pulses، Cereals۔ Animal: Meat، Poultry، Sea Food، Eggs، Dairy، Animal Fat۔ Processed: Flour، Sugar، Salt، Chocolate، Beverages، Sauces۔","Plant: herbs, vegetables, spices, fruits, nuts, pulses, cereals. Animal: meat, poultry, seafood, eggs, dairy, animal fat. Processed: flour, sugar, salt, chocolate, beverages, sauces.",0],
+["Chef Dictionary","شیف کی بولی","All Day: ڈش کی کل تعداد۔ On the Fly: ابھی فوراً۔ 86: مینو سے ہٹا دو۔ Fire: پکانا شروع کرو۔ Heard: سمجھ گیا۔ In the Weeds: کام میں پیچھے رہ گئے۔","All day: total count of a dish. On the fly: needed right now. 86: remove from menu. Fire: start cooking. Heard: understood. In the weeds: falling behind.",0],
+["Safety calls","حفاظتی آوازیں","Behind: میں آپ کے پیچھے سے گزر رہا ہوں۔ Hot: گرم برتن آ رہا ہے۔ Corner: موڑ سے آ رہا ہوں۔ Yes, Chef: جی شیف۔","Behind: I’m passing behind you. Hot: hot pan coming. Corner: coming round a corner. Yes, chef: understood, chef.",1]]],
+["📉",["سٹاک کنٹرول","Stock Control"],[
+["Receiving Checklist","وصولی کی جانچ","درجہ حرارت (Chilled ≤5°C، Frozen −18°C)، Expiry Date، Packaging، کیڑوں کے آثار، وزن/مقدار؛ ناقص مال واپس کریں۔","Temperature (chilled ≤5°C, frozen −18°C), expiry date, packaging, pests, weight/quantity; reject poor goods.",1],
+["Storage Zones","سٹوریج کے حصے","Dry Store (چاول، آٹا، دالیں)، Chiller/Fridge، Freezer۔ کچا اور پکا الگ؛ نیچے کچا، اوپر پکا۔","Dry store (rice, flour, pulses), chiller/fridge, freezer. Raw and cooked apart; raw below, cooked above.",1]]]],
+f:[["Sayses / Sweatening / Baverages",["Sauces / Sweetening / Beverages","Sauces / Sweetening / Beverages"]]],
+k:[["FIFO؟","FIFO?","جو پہلے آیا وہ پہلے استعمال","First in is first used"],["86؟","86?","مینو سے آئٹم ہٹا دو","Item removed from the menu"]],
+q:[["نیا سٹاک کہاں رکھیں؟","Where does new stock go?",["Front","Behind","Outside"],1],["Eggs کس زمرے میں آتے ہیں؟","Which category do eggs belong to?",["Plant based","Animal based","Processed"],1]]},
+9:{n:["Cuisine کسی ملک یا علاقے کے کھانوں کا انداز ہے۔","A cuisine is the food style of a country or region."],
+g:[["🌍",["کوزینز","Cuisines"],[
+["American · Spanish","امریکن، اسپینش","American: USA؛ Burger، Sandwich؛ Beef، Potato، Corn، Dairy۔ Spanish: Spain؛ Olive Oil؛ Paella، Tapas، Churros (Tacos میکسیکن ہیں)۔","American: USA; burger, sandwich; beef, potato, corn, dairy. Spanish: Spain; olive oil; paella, tapas, churros (tacos are Mexican).",0],
+["Greek · Turkish","یونانی، ترکش","Greek: Olive Oil، Feta (بھیڑ کے دودھ کا نرم ریزہ دار پنیر)، Oregano؛ Moussaka، Souvlaki۔ Turkish: Olive Oil، Yogurt، Garlic، Spices؛ Baklava، Kebabs۔","Greek: olive oil, feta (soft crumbly sheep’s-milk cheese), oregano; moussaka, souvlaki. Turkish: olive oil, yogurt, garlic, spices; baklava, kebabs.",0],
+["Continental","کانٹی نینٹل","Europe؛ Butter، Cheese، Herbs؛ Steak، Pasta، Grilled Fish۔","Europe; butter, cheese, herbs; steak, pasta, grilled fish.",0],
+["Oriental · Chinese","اورینٹل، چائنیز","Oriental: East/Southern Asia؛ Soy Sauce، Ginger، Garlic؛ Fried Rice، Sushi، Noodles۔ Chinese: China؛ Soy Sauce، Vinegar، Sesame Oil؛ Fried Rice، Manchurian، Chow Mein (Manchurian دراصل Indo-Chinese ہے)۔","Oriental: East/South Asia; soy sauce, ginger, garlic; fried rice, sushi, noodles. Chinese: China; soy sauce, vinegar, sesame oil; fried rice, manchurian, chow mein (manchurian is really Indo-Chinese).",0],
+["More cuisines","مزید کوزینز","Italian: Pizza، Pasta۔ Mexican: Tacos، Burritos۔ Arabic: Shawarma، Hummus۔ Pakistani: بریانی، کڑاہی، نہاری۔","Italian: pizza, pasta. Mexican: tacos, burritos. Arabic: shawarma, hummus. Pakistani: biryani, karahi, nihari.",1]]],
+["🧠",["یاد رکھنے کی ترکیب","Memory Trick"],[
+["Key ingredient → cuisine","جز ← کھانا","Olive Oil: Spanish، Greek، Turkish۔ Feta: Greek۔ Soy Sauce: Chinese، Oriental۔ Butter اور Cheese: Continental۔ Beef، Corn: American۔ Yogurt: Turkish۔","Olive oil: Spanish, Greek, Turkish. Feta: Greek. Soy sauce: Chinese, Oriental. Butter and cheese: Continental. Beef, corn: American. Yogurt: Turkish.",1]]]],
+f:[["Spanish: Tacos",["Tacos میکسیکن؛ Spanish: Paella","Tacos are Mexican; Spanish: paella"]],["Greek vegetables / Greek stock",["غیر واضح، استاد سے پوچھیں","Unclear; ask your teacher"]]],
+k:[["Feta؟","Feta?","بھیڑ کے دودھ کا نرم پنیر","Soft sheep’s-milk cheese"],["Chinese اجزا؟","Chinese ingredients?","Soy Sauce، Vinegar، Sesame Oil","Soy sauce, vinegar, sesame oil"]],
+q:[["Tacos کس کھانے سے ہیں؟","Tacos belong to which cuisine?",["Spanish","Mexican","Greek"],1],["Baklava کس کھانے سے ہے؟","Baklava belongs to which cuisine?",["Turkish","American","Chinese"],0]]}
+};
+D[7].g=[["🏛️",["بنیادی 1–7","Basics 1–7"],[
+["1 Mise-en-place","میز اَن پلاس","ہر چیز ترتیب سے تیار۔ کڑاہی سے پہلے ٹماٹر، پیاز، مصالحے کٹے اور ناپے ہوئے۔","Everything prepared and arranged. Before karahi: tomato, onion and spices cut and measured.",0],
+["2 En place","اَن پلاس","سروس کے لیے تیار۔","Ready for service.",0],
+["3 Brigade System","برگیڈ سسٹم","کچن کا درجہ وار نظام (Escoffier)۔","The kitchen hierarchy (Escoffier).",0],
+["4 À la minute","آ لا منٹ","آرڈر پر فوراً پکایا ہوا؛ مثال: گاہک کے آرڈر پر تلا پکوڑا۔","Cooked to order; e.g. pakora fried when the guest orders.",0],
+["5 À la carte","آ لا کارت","ہر ڈش الگ قیمت کے ساتھ مینو میں؛ گاہک اپنی پسند چنتا ہے۔","Each dish listed and priced separately; the guest chooses freely.",0],
+["6 Table d’hôte","ٹیبل دوط","طے شدہ مینو اور طے قیمت، مثلاً شادی کا مینو۔","A set menu at a fixed price, e.g. a wedding menu.",0],
+["7 Garde Manger","گارد مانژے","ٹھنڈا کچن جہاں ٹھنڈی ڈشز (سلاد، ڈپ) بنتی ہیں۔ نوٹس میں 'Grade Manager' غلط املا تھا۔","The cold kitchen for cold dishes (salads, dips). The notes’ ‘Grade Manager’ is a misspelling.",0]]],
+["🥣",["ساس اور ذائقہ 8–15","Sauce & Flavour 8–15"],[
+["8 Roux","روکس","مکھن اور میدے کو پکا کر بنایا آمیزہ؛ ساسز کی بنیاد۔","Butter and flour cooked together; the base of sauces.",0],
+["9 Liaison","لیزاں","ساس کی ساخت بدلنے یا گاڑھا کرنے والا آمیزہ: Cream، Cheese، انڈے کی زردی۔","A mixture that thickens or changes a sauce: cream, cheese, egg yolk.",0],
+["10 Bouquet Garni","بوکے گارنی","ذائقے کے لیے جڑی بوٹیوں کا گچھا۔ نوٹس: Thyme، Oregano، Rosemary؛ عام طور پر Thyme، Bay Leaf، Parsley۔","A bundle of herbs for flavour. Notes: thyme, oregano, rosemary; usually thyme, bay leaf, parsley.",0],
+["11 Mirepoix","میرپوا","کٹی سبزیاں: Onion 50% + Carrot 25% + Celery 25%؛ Stocks، Soups، Sauces میں۔","Chopped vegetables: onion 50% + carrot 25% + celery 25%; used in stocks, soups, sauces.",0],
+["12 Concassé","کونکاسے","چھلے اور بیج نکلے ٹماٹر، موٹے یا باریک کٹے؛ Tomato Sauce، Stews، Salsa۔","Peeled, deseeded tomato, roughly or finely chopped; tomato sauce, stews, salsa.",0],
+["13 Reduction","ریڈکشن","مائع ابال کر فالتو پانی اڑانا تاکہ ساس یا سالن گاڑھا ہو۔","Boiling liquid until extra water evaporates, thickening a sauce or stew.",0],
+["14 Emulsion","ایملشن","دو نہ ملنے والے مائع (چکنائی اور پانی) ملانا؛ Mayonnaise، Hollandaise۔ نوٹس کی مثالیں Stews، Consommé درست نہیں۔","Blending two liquids that don’t mix (fat and water); mayonnaise, hollandaise. The notes’ examples (stews, consommé) are not right.",0],
+["15 Clarification","کلیریفکیشن","پکاتے وقت جھاگ اور گندگی ہٹانا تاکہ مائع صاف ہو؛ Consommé۔","Removing scum and impurities while cooking so the liquid is clear; consommé.",0]]],
+["🔥",["حرارت اور پین 16–21، 25–26","Heat & Pan 16–21, 25–26"],[
+["16 Deglazing","ڈیگلیزنگ","پین میں مائع ڈال کر براؤن ٹکڑے گھولنا؛ مقصد: ساس بنانا اور ذائقہ واپس لینا۔","Adding liquid to a hot pan to dissolve the browned bits; makes sauces and recovers flavour.",0],
+["17 Render","رینڈر","گوشت کی چربی آہستہ پگھلا کر چکنائی نکالنا؛ Bacon، Duck Fat۔","Slowly melting fat out of meat; bacon, duck fat.",0],
+["18 Caramelization","کیرامیلائزیشن","چینی کو آہستہ پگھلا کر براؤن کرنا؛ Caramel Sauce، Crème Brûlée۔","Slowly melting sugar until brown; caramel sauce, crème brûlée.",0],
+["19 Al Dente","ال دانتے","To the tooth: پاستا پکا مگر ہلکا سخت۔","‘To the tooth’: pasta cooked but still slightly firm.",0],
+["20 Bain-Marie","بین میری","گرم پانی کے برتن (Water Bath) میں دوسرا برتن رکھ کر نرم حرارت؛ Cheesecake، Chocolate پگھلانا۔ سیل بند برتن نہیں۔","A hot water bath holding another container for gentle heat; cheesecake, melting chocolate. Not a sealed pot.",0],
+["21 Sous Vide","سو ویڈ","Vacuum-sealed Bag میں کھانا، پانی میں کم مقررہ درجہ حرارت پر دیر تک؛ نرم اور ذائقہ دار۔","Food in a vacuum-sealed bag cooked in water at a low set temperature for a long time; tender and flavourful.",0],
+["25 Carryover Cooking","کیری اوور","اتارنے کے بعد بھی کچھ دیر پکتے رہنا۔ ⭐ سٹیک یا مرغی مطلوبہ درجے سے ذرا پہلے اتاریں۔","Food keeps cooking briefly after leaving the heat. ⭐ Remove steak or chicken slightly before the target.",0],
+["26 Tempering","ٹیمپرنگ","نازک چیز (زردی، کریم) کو گرم مائع تھوڑا تھوڑا ملا کر آہستہ گرم کرنا تاکہ Curdle نہ ہو۔ Chocolate Tempering اور بگھار الگ معنی ہیں۔","Slowly warming a delicate item (yolk, cream) by adding small amounts of hot liquid so it doesn’t curdle. Chocolate tempering and tarka mean something else.",0]]],
+["🥐",["بیکری 22–24","Bakery 22–24"],[
+["22 Knock Back","ناک بیک","پھولے Yeast Dough کو دبانا تاکہ ہوا نکلے۔","Pressing down risen yeast dough to release air.",0],
+["23 Oven Spring","اوون سپرنگ","بیکنگ کے پہلے چند منٹوں میں گرمی یا بھاپ سے آٹے کا تیز پھولنا۔","The quick rise of dough in the first minutes of baking due to heat or steam.",0],
+["24 Lamination","لیمینیشن","Dough اور Butter کی تہیں؛ Croissant، Puff Pastry۔ نوٹس میں 'butter and flour' تھا، درست: dough اور butter۔","Layers of dough and butter; croissant, puff pastry. The notes said ‘butter and flour’; correct is dough and butter.",0]]]];
+D[7].q=D[7].q.concat([["Bain-Marie کیا ہے؟","What is a bain-marie?",["Water bath","Vacuum bag","Deep fryer"],0],["Sous Vide میں کھانا کہاں؟","Where is the food in sous vide?",["Open pan","Vacuum bag","Oven tray"],1],["Garde Manger کیا ہے؟","What is garde manger?",["Cold kitchen","Hot grill","Bakery"],0],["Mirepoix میں Onion؟","Onion share in mirepoix?",["25%","50%","75%"],1]]);
+D[0].g=[["🏛️",["نظام","The System"],[
+["Brigade System","برگیڈ سسٹم","کچن کے عملے کو درجہ بدرجہ بانٹنے کا نظام (Brigade de Cuisine)۔ نوٹس: Auguste Escoffier نے متعارف کروایا۔ ⭐ تاریخ کے مطابق Escoffier نے 19ویں صدی کے آخر میں اسے منظم اور مقبول کیا۔","A system ranking kitchen staff in levels (brigade de cuisine). Notes: introduced by Auguste Escoffier. ⭐ Historically Escoffier organised and popularised it in the late 1800s.",0],
+["Why we need it","ضرورت کیوں","نظام نہ ہو تو افراتفری، دیر اور حادثات ہوتے ہیں۔ فوج کی طرح ہر شخص جانتا ہے کہ وہ کس کو جواب دہ ہے۔","Without it: chaos, delays and accidents. Like an army, everyone knows who they report to.",1]]],
+["👑",["قیادت","Leadership"],[
+["Executive Chef","ایگزیکٹو شیف","کچن کا سربراہ (Head of Kitchen)۔ Menu Planning، Cost Control، Inventory Management، Staff Supervision۔ نوٹس میں اسے Chef de Cuisine بھی لکھا ہے۔","Head of the kitchen. Menu planning, cost control, inventory management, staff supervision. The notes also call it chef de cuisine.",0],
+["Executive Chef vs Chef de Cuisine","فرق","Chef de Cuisine فرانسیسی میں 'کچن کا سربراہ' ہے۔ بڑے ہوٹل میں Executive Chef کئی کچنوں کا نگران اور ہر کچن کا Chef de Cuisine اس کے ماتحت ہو سکتا ہے؛ چھوٹے کچن میں دونوں ایک شخص۔ امتحان میں نوٹس کے مطابق لکھیں۔","Chef de cuisine is French for ‘head of the kitchen’. In a large hotel the executive chef may oversee several kitchens, each with its own chef de cuisine; in a small kitchen they are one person. In the exam follow your notes.",1],
+["Sous Chef","ساؤس شیف","فرانسیسی میں 'ماتحت شیف'۔ Second in Command، Assistant Executive Chef؛ عملے کی نگرانی اور کچن کو ہموار چلانا۔","French for ‘under-chef’. Second in command and assistant to the executive chef; supervises staff and keeps the kitchen running smoothly.",0]]],
+["🔥",["سٹیشنز","Stations"],[
+["Chef de Partie","شیف ڈی پارٹی","Station Chef: اپنی مہارت کے مطابق ایک خاص Station کا ذمہ دار۔ اس کے ساتھ Commis کام کرتے ہیں۔","Station chef: responsible for one station according to skill, usually with commis assisting.",0],
+["Fry · Grill","فرائی، گرل","Fry Chef: تلنے کا Station (سموسے، پکوڑے)؛ فرانسیسی Friturier ⭐۔ Grill Chef: تکہ، کباب، سٹیک؛ Grillardin ⭐۔","Fry chef: frying station (samosa, pakora); French friturier ⭐. Grill chef: tikka, kebab, steak; grillardin ⭐.",0],
+["Sauce · Bakery","ساس، بیکری","Sauce Chef: ساسز؛ Saucier ⭐۔ Bakery Chef: بریڈ، کیک، پیسٹری؛ پیسٹری کا فرانسیسی نام Pâtissier ⭐۔","Sauce chef: sauces; saucier ⭐. Bakery chef: bread, cakes, pastry; the French pastry chef is pâtissier ⭐.",0]]],
+["🌱",["معاون عملہ","Support"],[
+["Commis Chef","کمی شیف","Junior Chef جو سینئر شیفس کے ماتحت کام کر کے کچن آپریشنز اور نئی Cooking Techniques سیکھتا ہے۔","Junior chef who works under senior chefs and learns kitchen operations and new cooking techniques.",0],
+["Steward","سٹیورڈ","Kitchen Helper: صفائی، برتن اور Equipment دھونا، عملے کی مدد۔ ⭐ بعض کچنوں میں Kitchen Porter کہتے ہیں۔","Kitchen helper: cleanliness, washing equipment and utensils, helping staff. ⭐ Some kitchens call this a kitchen porter.",0]]]].concat(D[0].g.slice(4));
+D[0].f.push(["Executive Chef (Chef de Cuisine)",["نوٹس میں دونوں برابر لکھے ہیں؛ بڑے ہوٹل میں الگ عہدے ہو سکتے ہیں","Notes treat them as one; in a big hotel they can be separate roles"]]);
+D[2].g.push(["🧼",["صفائی اور حفاظت","Hygiene & Safety"],[
+["Allergens","الرجی والے اجزا","دودھ، انڈے، مونگ پھلی، اخروٹ جیسے Tree Nuts، مچھلی، Shellfish، گندم، سویا، تل۔ Purple بورڈ اور الگ برتن؛ مہمان سے پوچھیں۔","Milk, eggs, peanuts, tree nuts such as walnuts, fish, shellfish, wheat, soy, sesame. Purple board and separate utensils; ask the guest.",1],
+["Clean vs Sanitize","صفائی اور جراثیم کشی","ترتیب: Scrape، Wash، Rinse، Sanitize، Air Dry۔ پہلے Clean (گندگی ہٹائیں)، پھر Sanitize (جراثیم کم کریں)۔","Order: scrape, wash, rinse, sanitize, air dry. Clean first (remove dirt), then sanitize (reduce germs).",1],
+["Spoilage signs","خراب کھانے کی نشانیاں","عجیب بو، چپچپاہٹ، رنگ بدلنا، پھپھوندی، پھولا ہوا ڈبہ۔ شک ہو تو پھینک دیں۔","Off smell, sliminess, colour change, mould, bulging cans. When in doubt, throw it out.",1],
+["Knife safety","چھری کی حفاظت","تیز چھری زیادہ محفوظ؛ انگلیاں اندر موڑ کر (Claw Grip)؛ بورڈ کے نیچے گیلا کپڑا؛ گرتی چھری نہ پکڑیں۔","A sharp knife is safer; claw grip; damp cloth under the board; never catch a falling knife.",1]]]);
+D[6].g.push(["🍳",["Béchamel بنانا","Making Béchamel"],[
+["Béchamel steps","بیشامل کے مرحلے","1 دودھ ہلکا گرم کریں۔ 2 مکھن پگھلائیں۔ 3 میدہ ڈال کر 2 منٹ ہلائیں (White Roux)۔ 4 دودھ تھوڑا تھوڑا ڈال کر پھینٹیں۔ 5 8–10 منٹ دھیمی آنچ پر پکائیں۔ 6 نمک اور سفید مرچ۔ تقریباً 1 لیٹر دودھ کے لیے 50–80g مکھن اور اتنا ہی میدہ۔","1 Warm the milk. 2 Melt butter. 3 Add flour and stir 2 minutes (white roux). 4 Add milk gradually, whisking. 5 Simmer 8–10 minutes. 6 Season with salt and white pepper. About 50–80 g butter and the same flour per litre of milk.",1]]]);
+D[5].g.push(["🧮",["عملی حساب","Practice"],[
+["Yield (AP and EP)","ییلڈ","AP: خریدا وزن۔ EP: چھیل کر کاٹنے کے بعد استعمال کے قابل وزن۔ Yield % = EP ÷ AP × 100۔ مثال: 1 کلو پیاز سے 900g بچی تو 90%۔","AP: weight purchased. EP: usable weight after peeling and trimming. Yield % = EP ÷ AP × 100. e.g. 900 g from 1 kg onion = 90%.",1],
+["5-day knife practice","5 دن کی مشق","دن 1 کھیرا: Round، Half Moon۔ دن 2 پیاز: Dice۔ دن 3 گاجر: Julienne، Batonnet۔ دن 4 Brunoise۔ دن 5 پودینہ: Chiffonade۔ ٹکڑے برابر ہونے چاہییں۔","Day 1 cucumber: round, half moon. Day 2 onion: dice. Day 3 carrot: julienne, batonnet. Day 4 brunoise. Day 5 mint: chiffonade. Pieces should be even.",1]]]);
+var _t=M[6];M[6]=M[7];M[7]=_t;_t=D[6];D[6]=D[7];D[7]=_t;
+D[1].q.push(["Concierge کا کام؟","What does a concierge do?",["Helps guests with taxis, tours, bookings","Cooks meals","Cleans rooms"],0],["ٹورزم کی ایک قسم؟","One type of tourism?",["Medical","Boiling","Roux"],0]);
+D[3].q.push(["Critical Limit کی مثال؟","An example of a critical limit?",["Chicken 75°C","Wash hands","Label stock"],0],["Thermometer Calibration کس اصول میں؟","Thermometer calibration belongs to which principle?",["Monitoring","Hazard analysis","Documentation"],0]);
+D[4].q.push(["Poaching کا درجہ؟","Poaching temperature?",["80–85°C or lower","100°C","5–60°C"],0],["آدھا ڈوبا تلنا؟","Frying with food partly submerged?",["Shallow frying","Deep frying","Toasting"],0]);
+D[5].q.push(["1 Tsp کتنے mL کے برابر ہے؟","1 tsp equals how many mL?",["5 mL","15 mL","240 mL"],0],["20 مہمان × 250g؟","20 guests × 250 g?",["5 kg","2 kg","25 kg"],0]);
+D[8].q.push(["پرانا سٹاک کہاں؟","Where does older stock go?",["Front","Back","Floor"],0],["Processed commodity؟","A processed commodity?",["Sugar","Fish","Spinach"],0]);
+D[9].q.push(["Paella کس کھانے کی؟","Paella belongs to which cuisine?",["Spanish","Chinese","American"],0],["Soy Sauce کس کا اہم جز؟","Soy sauce is key in?",["Chinese","Greek","American"],0]);
+function hs(){try{var c=cur,h=c[0]=="ch"?"ch"+(c[1]+1)+"-"+(c[2]||0):c[0];if(location.hash.slice(1)!==h)location.hash=h}catch(e){}}
+function ph(){var h=(location.hash||"").slice(1),m=/^ch(\d+)-(\d)$/.exec(h);if(m&&D[+m[1]-1])return["ch",+m[1]-1,+m[2]];return["tools","games","exam","cheat"].indexOf(h)>-1?[h]:["home"]}
+window.addEventListener("hashchange",function(){var t=ph(),a=cur[0]=="ch"?["ch",cur[1],cur[2]||0]:[cur[0]];if(JSON.stringify(a)==JSON.stringify(t))return;window.fromHash=1;go.apply(0,t);window.fromHash=0});
+D[0].q.push(["Commis Chef کون ہے؟","Who is a commis chef?",["Junior chef learning under seniors","Head of the kitchen","Dishwasher only"],0],["Escoffier نے کیا کیا؟","What did Escoffier do?",["Organised the brigade system","Invented the microwave","Wrote HACCP"],0],["Sous Chef کا مطلب؟","The sous chef is the?",["Second in command","Cleaner","Cold kitchen head"],0]);
+D[1].q.push(["Housekeeping کیا کرتی ہے؟","What does hotel housekeeping do?",["Cleans rooms","Cooks food","Sells tickets"],0],["Cuisine سے کیا مراد ہے؟","What does cuisine mean?",["Food style of a country or region","A type of knife","A hotel room"],0]);
+D[2].q.push(["Cold Food کس درجے پر؟","Cold food should be at?",["5°C or below","20°C","40°C"],0],["Allergen کے لیے بورڈ؟","Board colour for allergens?",["Purple","Red","Green"],0],["صفائی کے بعد اگلا قدم؟","After cleaning, the next step is?",["Sanitize","Serve","Freeze"],0]);
+D[3].q.push(["Verification کا کام؟","What does verification do?",["Confirms the system works","Cooks the food","Buys stock"],0],["RAVE میں A؟","In RAVE, A stands for?",["Accountability","Attitude","Allergen"],0]);
+D[4].q.push(["Blanching کے بعد؟","After blanching, food goes into?",["Cold water","Hot oil","Oven"],0],["Braising کا آغاز؟","Braising starts with?",["Roasting in oil","Freezing","Steaming"],0]);
+D[5].q.push(["Brunoise کیا ہے؟","What is brunoise?",["Very small cubes","Long thin strips","Ribbons of leaves"],0],["90% Yield کا مطلب؟","A 90% yield means?",["90% usable after trimming","90% water","90 minutes"],0]);
+D[7].q.push(["Espagnole میں کون سا Stock؟","Which stock goes in espagnole?",["Brown stock","Fish stock","Milk"],0],["Mirepoix میں Celery؟","Celery share in mirepoix?",["25%","50%","10%"],0],["Roux کیا ہے؟","What is roux?",["Cooked butter and flour","Boiled water","Raw egg"],0]);
+D[8].q.push(["Sauces کس زمرے میں؟","Sauces are classed as?",["Processed","Animal based","Plant based"],0],["In the Weeds کا مطلب؟","‘In the weeds’ means?",["Falling behind in a busy service","Picking herbs","Cleaning"],0]);
+D[9].q.push(["Feta کس دودھ سے؟","Feta is traditionally made from?",["Sheep’s milk","Soy","Coconut"],0],["Continental کے اجزا؟","Key ingredients of continental cuisine?",["Butter, cheese, herbs","Soy, vinegar, sesame","Corn, beef"],0]);
+var WR=[];try{WR=JSON.parse(localStorage.getItem("chefWrong")||"[]");var th=localStorage.getItem("chefTheme");if(th)document.documentElement.dataset.theme=th}catch(e){}
+function wsv(){try{localStorage.setItem("chefWrong",JSON.stringify(WR))}catch(e){}}
+function nw(q){if(q[5]||WR.indexOf(q[1])>-1)return;WR.push(q[1]);wsv()}
+function nr(q){var k=WR.indexOf(q[1]);if(k>-1){WR.splice(k,1);wsv()}}
+function allQ(){var a=[];for(var k in D)D[k].q.forEach(function(q){a.push([q[0],q[1],q[2],q[3],M[k][1]])});return a}
+function banner0(){var d=E("div","banner");d.innerHTML='<svg class="art" viewBox="0 0 220 120" aria-hidden="true"><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff5f6d"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa8b5"/><stop offset="1" stop-color="#3f4a5a"/></linearGradient></defs><ellipse cx="110" cy="108" rx="82" ry="9" fill="rgba(0,0,0,.3)"/><path d="M50 62h120v24a24 24 0 0 1-24 24H74a24 24 0 0 1-24-24z" fill="url(#g2)"/><path d="M58 70h104v6H58z" fill="rgba(255,255,255,.18)"/><rect x="44" y="54" width="132" height="12" rx="6" fill="url(#g1)"/><path d="M30 72h14M176 72h14" stroke="#3f4a5a" stroke-width="7" stroke-linecap="round"/><g class="steam" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"><path d="M88 44c-9-8 9-12 0-22"/><path d="M110 46c-9-8 9-12 0-24"/><path d="M132 44c-9-8 9-12 0-22"/></g><circle cx="142" cy="90" r="6" fill="#ffd166"/><circle cx="92" cy="94" r="5" fill="#06d6a0"/><circle cx="118" cy="96" r="5" fill="#ef476f"/></svg>';d.appendChild(BL(["پروفیشنل شیف کورس","Professional Chef Course"],"h2"));return d}
+function banner(){var d=E("div","banner"),q=0,st=0;for(var k in D){q+=D[k].q.length;D[k].g.forEach(function(g){g[2].forEach(function(l){st+=l[4]})})}
+var bk=E("div","book");bk.innerHTML='<div class="bk" role="img" aria-label="Book"><div class="pgs"></div><div class="pg"><b>📖 10</b><span>chapters</span><b>❓ '+q+'</b><span>questions</span><b>⭐ '+st+'</b><span>extras</span></div><div class="cv"><svg class="lg" viewBox="0 0 64 64"><use href="#s-logo"/></svg><span>Professional<br>Chef</span></div></div>';
+d.appendChild(bk);d.appendChild(BL(["پروفیشنل شیف کورس","Professional Chef Course"],"h2"));var b=bk.firstChild;b.addEventListener("click",function(){b.classList.toggle("open")});
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setTimeout(function(){b.classList.add("open")},700);return d}
+function tilt(e){var t=e.target.closest&&e.target.closest(".ch,.hero,.banner");if(!t)return;var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.setProperty("--ry",x*14+"deg");t.style.setProperty("--rx",-y*14+"deg")}
+function untilt(e){var t=e.target.closest&&e.target.closest(".ch,.hero,.banner");if(t){t.style.setProperty("--rx","0deg");t.style.setProperty("--ry","0deg")}}
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){document.addEventListener("pointermove",tilt);document.addEventListener("pointerout",untilt);document.addEventListener("pointerup",untilt)}
+D[6].g.forEach(function(g){g[1][0]=g[1][0].replace(/\s*[\d–,،\s]+$/,"");g[1][1]=g[1][1].replace(/\s*[\d–,،\s]+$/,"");g[2].forEach(function(l){l[0]=l[0].replace(/^\d+ /,"")})});
+var tab=document.getElementById("tab");
+function topbar(){bar.textContent="";[["ur","اردو"],["en","English"],["both","Both"]].forEach(function(l){var b=E("button","pill",l[1]);b.style.setProperty("--c","#264653");b.setAttribute("aria-pressed",LANG==l[0]);b.addEventListener("click",function(){LANG=l[0];sv();go.apply(0,cur)});bar.appendChild(b)});var tb=E("button","pill","🌓");tb.style.setProperty("--c","#264653");tb.setAttribute("aria-label","Theme");tb.addEventListener("click",function(){var r=document.documentElement;r.dataset.theme=r.dataset.theme=="dark"?"light":"dark";try{localStorage.setItem("chefTheme",r.dataset.theme)}catch(e){}});bar.appendChild(tb);
+tab.textContent="";[["home","home","ہوم","Home"],["tools","temp","ٹولز","Tools"],["games","game","گیمز","Games"],["exam","cup","امتحان","Exam"],["cheat","sheet","چیٹ شیٹ","Cheat"]].forEach(function(x){var b=E("button");b.appendChild(I(x[1]));b.appendChild(E("div",0,LANG=="en"?x[3]:x[2]));b.setAttribute("aria-selected",cur[0]==x[0]||(x[0]=="home"&&cur[0]=="ch"));b.addEventListener("click",function(){go(x[0])});tab.appendChild(b)})}
+function home1(){var nx=-1;for(var q=0;q<M.length;q++){if(D[q]&&done.indexOf(q)<0){nx=q;break}}
+var c=E("button","pill",nx<0?"🎓 "+L("سب مکمل! امتحان دیں","All done! Take the exam"):"▶ "+L("جاری رکھیں","Continue")+" · "+(nx+1)+" – "+(LANG=="en"?M[nx][1]:M[nx][0]));c.setAttribute("aria-pressed","true");c.style.cssText="width:100%;font-size:16px;margin-top:8px;--c:#b4620c";c.addEventListener("click",function(){nx<0?go("exam"):go("ch",nx)});app.appendChild(banner());app.appendChild(c);home0()}
+function home(){var nx=-1;for(var q=0;q<M.length;q++){if(D[q]&&done.indexOf(q)<0){nx=q;break}}var n=0;for(var k in D)n++;
+var ban=banner(),side=E("div","bside");side.appendChild(ban.lastChild);side.appendChild(BL(["مکمل دو لسانی نصاب: مائنڈ میپ، کارڈز، کوئز اور امتحان۔","A complete bilingual curriculum: mind maps, flashcards, quizzes and a full exam."],"sub"));
+var c=E("button","pill cta");c.setAttribute("aria-pressed","true");c.appendChild(document.createTextNode(nx<0?L("امتحان دیں","Take the exam"):L("سیکھنا جاری رکھیں","Continue learning")));if(nx>=0){var sm=E("small",0,(nx+1)+" – "+(LANG=="en"?M[nx][1]:M[nx][0]));c.appendChild(sm)}
+c.addEventListener("click",function(){nx<0?go("exam"):go("ch",nx)});side.appendChild(c);ban.appendChild(side);app.appendChild(ban);
+var pr=E("div","prog"),pb=E("div","pb"),pf=E("div");pf.id="pf";pf.style.width=Math.round(done.length*100/n)+"%";pb.appendChild(pf);var pn=E("div","pn");pn.appendChild(E("b",0,done.length+" / "+n));pn.appendChild(E("span",0,L("چیپٹر مکمل","chapters completed")));pr.appendChild(pb);pr.appendChild(pn);app.appendChild(pr);
+app.appendChild(E("div","sec",L("نصاب کے چیپٹر","Course chapters")));
+var g=E("div","grid");M.forEach(function(m,i){var b=E("button","ch");b.style.setProperty("--c",m[3]);if(done.indexOf(i)>-1)b.appendChild(E("i",0,"✅"));b.appendChild(E("i","no",i+1));b.appendChild(I(m[2]));if(LANG!="en")b.appendChild(E("div","u",m[0]));if(LANG!="ur")b.appendChild(E("div","e",m[1]));b.addEventListener("click",function(){go("ch",i)});g.appendChild(b)});app.appendChild(g);
+var inf=E("div","info");inf.appendChild(star());inf.appendChild(BL(["نوٹ: آپ کی نوٹ بک میں لیکچر 11 اور صفحات 50–57، 62–79 موجود نہیں۔ ملنے پر شامل کیے جائیں گے۔","Note: Lecture 11 and pages 50–57, 62–79 are missing from the notebook and will be added when available."],"warn"));app.appendChild(inf)}
+function chap(i,w){var m=M[i],r=E("div");r.style.setProperty("--c",m[3]);app.appendChild(r);
+var h=E("div","hero");h.appendChild(I(m[2]));h.appendChild(BL([(i+1)+" – "+m[0],(i+1)+" – "+m[1]],"h2"));r.appendChild(h);
+var st=E("div","steps");r.appendChild(st);var body=E("div");r.appendChild(body);
+var N=[["","سیکھیں","Learn"],["","مائنڈ میپ","Mind Map"],["","کارڈز","Cards"],["","کوئز","Quiz"]];
+function show(j){cur=["ch",i,j];hs();[].forEach.call(st.children,function(p,k){p.setAttribute("aria-pressed",k==j);p.classList.toggle("dn",k<j)});body.textContent="";if(j==0)body.appendChild(star());[learn,mind,cards,qz][j](i,body);
+var f=E("div","foot");if(j>0){var pb=E("button","pill","◀ "+L("پچھلا","Back"));pb.style.setProperty("--c",m[3]);pb.addEventListener("click",function(){show(j-1);window.scrollTo(0,0)});f.appendChild(pb)}
+var nb=E("button","pill",j<3?L("اگلا مرحلہ","Next step")+" ▶":"✅ "+L("چیپٹر مکمل، اگلا","Finish chapter, next"));nb.style.setProperty("--c",m[3]);nb.setAttribute("aria-pressed","true");
+nb.addEventListener("click",function(){if(j<3){show(j+1);window.scrollTo(0,0)}else{if(done.indexOf(i)<0){done.push(i);sv()}var n=i+1;while(n<M.length&&!D[n])n++;if(n<M.length)go("ch",n);else go("home")}});f.appendChild(nb);body.appendChild(f)}
+N.forEach(function(x,j){var b=E("button","pill");b.appendChild(E("span","sn","①②③④".charAt(j)));b.appendChild(BL([x[1],x[2]]));b.style.setProperty("--c",m[3]);b.addEventListener("click",function(){show(j);window.scrollTo(0,0)});st.appendChild(b)});
+show(w||0)}
+var PAL=["#c2571a","#6d4a8a","#2e7d4f","#b8432f","#2b6a8f","#8c6a12","#1f7a6d","#a8456b"];
+var LANG="both",done=[];
+try{LANG=localStorage.getItem("chefLang")||"both";done=JSON.parse(localStorage.getItem("chefDone2")||"[]")}catch(e){}
+var app=document.getElementById("app"),bar=document.getElementById("bar"),cur=["home"];
+function sv(){try{localStorage.setItem("chefDone2",JSON.stringify(done));localStorage.setItem("chefLang",LANG)}catch(e){}}
+function L(u,e){return LANG=="ur"?u:LANG=="en"?e:u+" · "+e}
+function E(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function BL(p,cl){var w=E("div",cl||"");if(LANG!="en")w.appendChild(E("div","u",p[0]));if(LANG!="ur"){var en=E("div","e",p[1]);en.lang="en";w.appendChild(en)}return w}
+function I(n){var s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("class","ic");var u=document.createElementNS("http://www.w3.org/2000/svg","use");u.setAttribute("href","#s-"+n);s.appendChild(u);return s}
+function S(t,a){var e=document.createElementNS("http://www.w3.org/2000/svg",t);for(var k in a)e.setAttribute(k,a[k]);return e}
+function quiz(box,qs){qs=qs.map(function(q){if(q[5])return q;var o=q[2].map(function(t,i){return[t,i==q[3]]}).sort(function(){return Math.random()-.5});return[q[0],q[1],o.map(function(x){return x[0]}),o.findIndex(function(x){return x[1]}),q[4]]});box.textContent="";var got=0,ans=0,miss={};var sc=E("div","sc","0 / "+qs.length);
+qs.forEach(function(q,qi){var d=E("div","q");d.appendChild(BL([(qi+1)+" – "+q[0],(qi+1)+" – "+q[1]],"qq"));var bs=[];
+q[2].forEach(function(o,i){var b=E("button","o",o);bs.push(b);b.addEventListener("click",function(){if(d.dataset.d)return;d.dataset.d="1";ans++;
+if(i===q[3]){got++;nr(q);b.classList.add("ok")}else{b.classList.add("no");bs[q[3]].classList.add("ok");if(q[4])miss[q[4]]=1;nw(q)}
+sc.textContent=got+" / "+qs.length+(ans===qs.length?(got===qs.length?" 🎉":" 👍 "+L("دوبارہ پڑھیں: ","Revise: ")+Object.keys(miss).join(", ")):"")});d.appendChild(b)});box.appendChild(d)});box.appendChild(sc)}
+function topbar0(){bar.textContent="";[["home","home","ہوم","Home"],["tools","temp","ٹولز","Tools"],["games","game","گیمز","Games"],["cheat","sheet","چیٹ شیٹ","Cheat Sheet"],["exam","cup","امتحان","Exam"]].forEach(function(x){var b=E("button","pill");b.appendChild(I(x[1]));b.appendChild(document.createTextNode(" "+L(x[2],x[3])));b.setAttribute("aria-selected",cur[0]==x[0]);b.addEventListener("click",function(){go(x[0])});bar.appendChild(b)});
+[["ur","اردو"],["en","English"],["both","Both"]].forEach(function(l){var b=E("button","pill",l[1]);b.style.setProperty("--c","#264653");b.setAttribute("aria-pressed",LANG==l[0]);b.addEventListener("click",function(){LANG=l[0];sv();go.apply(0,cur)});bar.appendChild(b)})}
+function go(v,i,w){document.documentElement.setAttribute("dir",LANG=="en"?"ltr":"rtl");clearInterval(window.examTid);cur=[v,i,w];if(!window.fromHash)hs();app.textContent="";topbar();window.scrollTo(0,0);if(v=="home")home();else if(v=="tools")tools();else if(v=="cheat")cheat();else if(v=="exam")exam();else if(v=="games")games();else chap(i,w||0)}
+function star(){var g=E("div","gold");g.appendChild(E("span","tag","⭐"));g.appendChild(document.createTextNode(" "));var t=BL(["ستارے (⭐) والا مواد اضافی ہے اور آپ کے کلاس نوٹس کا حصہ نہیں۔","Star-marked (⭐) content is supplementary and not part of your class notes."]);g.appendChild(t);return g}
+function home0(){app.appendChild(BL(["ایک ایپ میں پورا کورس: چیپٹر کھولیں، ہر نکتے پر کلک کر کے تفصیل پڑھیں۔","One app for the whole course: open a chapter and click any point for the full explanation."],"box"));app.appendChild(star());
+var n=0;for(var k in D)n++;var pb=E("div","pb"),pf=E("div");pf.id="pf";pf.style.width=Math.round(done.length*100/n)+"%";pb.appendChild(pf);app.appendChild(pb);app.appendChild(E("div","sc",done.length+" / "+n+" "+L("مکمل","done")));
+var g=E("div","grid");
+M.forEach(function(m,i){var b=E("button","ch"+(D[i]?"":" off"));b.style.setProperty("--c",m[3]);if(done.indexOf(i)>-1)b.appendChild(E("i",0,"✅"));if(!D[i])b.appendChild(E("i",0,"🔜"));b.appendChild(E("i","no",i+1));b.appendChild(I(m[2]));if(LANG!="en")b.appendChild(E("div","u",m[0]));if(LANG!="ur")b.appendChild(E("div","e",m[1]));if(D[i])b.addEventListener("click",function(){go("ch",i)});g.appendChild(b)});app.appendChild(g);
+app.appendChild(BL(["⚠️ آپ کی نوٹ بک میں لیکچر 11 اور کچھ صفحات (50–57، 62–79) غائب ہیں۔ وہ ملیں تو شامل کر دیے جائیں گے۔","⚠️ Lecture 11 and some pages (50–57, 62–79) are missing from the notebook. They will be added when found."],"warn"))}
+function chap0(i,w){var m=M[i],c=D[i],r=E("div");r.style.setProperty("--c",m[3]);app.appendChild(r);
+var h=E("div","hero");h.appendChild(I(m[2]));h.appendChild(BL([m[0],m[1]],"h2"));r.appendChild(h);r.appendChild(star());
+var bb=E("div","chips");r.appendChild(bb);var body=E("div");r.appendChild(body);
+[["📖","سیکھیں","Learn"],["🧠","Mind Map","Mind Map"],["🃏","کارڈز","Cards"],["❓","کوئز","Quiz"]].forEach(function(x,j){var b=E("button","pill",x[0]+" "+L(x[1],x[2]));b.style.setProperty("--c",m[3]);b.setAttribute("aria-pressed",j==w);b.addEventListener("click",function(){cur=["ch",i,j];[].forEach.call(bb.children,function(p,k){p.setAttribute("aria-pressed",k==j)});body.textContent="";[learn,mind,cards,qz][j](i,body)});bb.appendChild(b)});
+[learn,mind,cards,qz][w](i,body)}
+function det(l,num){var d=E("div","card"+(l[4]?" s":""));d.style.setProperty("--bc",l[4]?"#e8a317":"var(--c)");var t=E("div","gt");t.style.color="inherit";t.textContent=(num?num+"  ":"")+(LANG=="ur"?l[1]:LANG=="en"?l[0]:l[0]+" · "+l[1]);d.appendChild(t);if(l[4])d.appendChild(E("span","tag","⭐ "+L("ہماری طرف سے","Added by us")));var x=BL([l[2],l[3]],"dt");x.addEventListener("click",function(){x.classList.toggle("sh")});d.appendChild(x);return d}
+function learn(i,b){var c=D[i];b.appendChild(BL(c.n,"box"));
+c.g.forEach(function(g,j){var t=E("div","gt",(j+1)+" – "+g[0]+" "+L(g[1][0],g[1][1]));t.style.setProperty("--bc",PAL[j%8]);b.appendChild(t);g[2].forEach(function(l,q){var d=det(l,(j+1)+"."+(q+1));d.style.setProperty("--bc",l[4]?"#e8a317":PAL[j%8]);b.appendChild(d)})});
+b.appendChild(E("div","gt","❌ → ✅ "+L("غلطی درستی","Mistake fixes")));var t=E("table"),hr=E("tr");[L("نوٹس میں","In notes"),L("درست","Correct")].forEach(function(x){hr.appendChild(E("th",0,x))});t.appendChild(hr);
+c.f.forEach(function(r){var tr=E("tr");tr.appendChild(E("td","w",r[0]));var td=E("td","r");td.appendChild(BL(r[1]));tr.appendChild(td);t.appendChild(tr)});var w=E("div");w.style.overflowX="auto";w.appendChild(t);b.appendChild(w);
+var dn=E("button","done",done.indexOf(i)>-1?"🎉":"✅ "+L("چیپٹر مکمل","Mark done"));dn.setAttribute("aria-pressed",done.indexOf(i)>-1);dn.addEventListener("click",function(){var k=done.indexOf(i);if(k>-1)done.splice(k,1);else done.push(i);sv();dn.setAttribute("aria-pressed",k<0);dn.textContent=k<0?"🎉":"✅ "+L("چیپٹر مکمل","Mark done")});b.appendChild(dn)}
+function mind(i,b){var c=D[i],m=M[i];b.appendChild(BL(["دائرے پر کلک کریں، پھر نیچے نکتے پر کلک کر کے پوری تفصیل پڑھیں۔ Recall Mode میں تفصیل دھندلی ہوتی ہے: پہلے یاد کریں، پھر تفصیل پر کلک کریں۔","Click a circle, then a point below to read the full explanation. In Recall Mode the detail is blurred: recall first, then click it."],"box"));
+var rc=E("button","pill","🙈 Recall Mode");rc.setAttribute("aria-pressed","false");b.appendChild(rc);
+var s=S("svg",{viewBox:"0 0 360 360","class":"map",role:"img","aria-label":m[1]}),n=c.g.length,nodes=[],pn=E("div"),dv=E("div");
+s.appendChild(S("circle",{cx:180,cy:180,r:150,fill:"none",stroke:"var(--bd)","stroke-dasharray":"4 6"}));
+function selB(j){nodes.forEach(function(x,k){x.setAttribute("stroke-width",k==j?5:1.5)});pn.textContent="";dv.textContent="";var ch=E("div","chips");ch.style.setProperty("--bc",PAL[j%8]);var bs=[];
+c.g[j][2].forEach(function(l,k){var bt=E("button",0,(j+1)+"."+(k+1)+" "+(l[4]?"⭐ ":"")+(LANG=="ur"?l[1]:l[0]));bs.push(bt);bt.addEventListener("click",function(){selL(j,k,bs)});ch.appendChild(bt)});pn.appendChild(ch);selL(j,0,bs)}
+function selL(j,k,bs){bs.forEach(function(x,q){x.setAttribute("aria-pressed",q==k)});dv.textContent="";var d=det(c.g[j][2][k],(j+1)+"."+(k+1));d.style.setProperty("--bc",c.g[j][2][k][4]?"#e8a317":PAL[j%8]);dv.appendChild(d)}
+c.g.forEach(function(g,j){var a=-Math.PI/2+2*Math.PI*j/n,x=180+112*Math.cos(a),y=180+112*Math.sin(a);
+s.appendChild(S("line",{x1:180,y1:180,x2:x,y2:y,stroke:PAL[j%8],"stroke-width":3}));
+var gr=S("g",{tabindex:0,role:"button","aria-label":g[1][1]});var ci=S("circle",{cx:x,cy:y,r:26,fill:PAL[j%8],stroke:"var(--tx)","stroke-width":1.5});nodes.push(ci);gr.appendChild(ci);gr.appendChild(S("ellipse",{cx:x-7,cy:y-12,rx:12,ry:7,fill:"rgba(255,255,255,.3)"}));
+var em=S("text",{x:x,y:y+8,"text-anchor":"middle","font-size":22});em.textContent=g[0];gr.appendChild(em);
+var bd=S("circle",{cx:x+20,cy:y-20,r:9,fill:"#fff",stroke:PAL[j%8]});gr.appendChild(bd);var bn=S("text",{x:x+20,y:y-16,"text-anchor":"middle","font-size":10,fill:"#222"});bn.textContent=j+1;gr.appendChild(bn);if(g[2].some(function(l){return l[4]})){var st=S("text",{x:x-26,y:y-14,"font-size":12});st.textContent="⭐";gr.appendChild(st)}var lb=S("text",{x:x,y:y+42,"text-anchor":"middle","font-size":10,fill:"var(--tx)"});lb.textContent=(j+1)+" – "+(LANG=="ur"?g[1][0]:g[1][1]);lb.setAttribute("style","direction:"+(LANG=="ur"?"rtl":"ltr"));gr.appendChild(lb);
+gr.addEventListener("click",function(){selB(j)});gr.addEventListener("keydown",function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();selB(j)}});s.appendChild(gr)});
+s.appendChild(S("circle",{cx:180,cy:180,r:50,fill:"none",stroke:m[3],"stroke-opacity":.3,"stroke-width":7}));s.appendChild(S("circle",{cx:180,cy:180,r:42,fill:m[3]}));var ic=S("svg",{x:156,y:156,width:48,height:48,viewBox:"0 0 24 24",fill:"none",stroke:"#fff","stroke-width":1.7,"stroke-linecap":"round","stroke-linejoin":"round"});ic.appendChild(S("use",{href:"#s-"+m[2]}));s.appendChild(ic);
+b.appendChild(s);b.appendChild(pn);b.appendChild(dv);selB(0);
+rc.addEventListener("click",function(){var on=rc.getAttribute("aria-pressed")!=="true";rc.setAttribute("aria-pressed",on);dv.classList.toggle("rc",on)})}
+function cards(i,b){var g=E("div","fcs");g.style.setProperty("--c",M[i][3]);D[i].k.forEach(function(k){var x=E("button","fc");x.appendChild(BL([k[0],k[1]]));x.addEventListener("click",function(){x.classList.add("fl");setTimeout(function(){var f=x.classList.toggle("f");x.textContent="";x.appendChild(BL(f?[k[2],k[3]]:[k[0],k[1]]));x.classList.remove("fl")},200)});g.appendChild(x)});b.appendChild(g)}
+function qz(i,b){var x=E("div");b.appendChild(x);quiz(x,D[i].q)}
+function tools(){var r=E("div");r.style.setProperty("--c","#c2571a");app.appendChild(r);var h=E("div","hero");h.appendChild(I("temp"));h.appendChild(BL(["انٹرایکٹو ٹولز","Interactive tools"],"h2"));r.appendChild(h);
+var th=E("div","th"),sv2=S("svg",{viewBox:"0 0 40 130",width:50,height:130,"aria-hidden":"true"});sv2.appendChild(S("rect",{x:14,y:6,width:12,height:96,rx:6,fill:"none",stroke:"var(--tx)","stroke-width":2}));
+var fl=S("rect",{x:17,y:20,width:6,height:82,fill:"#c2571a"});sv2.appendChild(fl);sv2.appendChild(S("circle",{cx:20,cy:112,r:13,fill:"#c2571a",stroke:"var(--tx)","stroke-width":2}));th.appendChild(sv2);var rs=E("div","res");th.appendChild(rs);r.appendChild(th);
+var tv=E("div","sc");tv.style.fontFamily="system-ui";r.appendChild(tv);var sl=E("input");sl.type="range";sl.min=-30;sl.max=120;sl.value=20;sl.style.cssText="width:100%;accent-color:#c2571a";sl.setAttribute("aria-label","Temperature");r.appendChild(sl);
+function z(){var t=+sl.value,m,c;tv.textContent=t+"°C";
+if(t<=-18){m=L("🧊 Freezer: محفوظ","🧊 Freezer: safe");c="#2b6a8f"}else if(t<0){m=L("🧊 Freezer کے لیے ناکافی (−18°C چاہیے)","🧊 Not cold enough for a freezer (needs −18°C)");c="#4a6fa5"}else if(t<=5){m=L("❄️ Fridge / Cold Food: محفوظ (0–5°C)","❄️ Fridge / cold food: safe (0–5°C)");c="#1f7a8a"}else if(t<60){m=L("🚨 Danger Zone (5–60°C)","🚨 Danger Zone (5–60°C)");c="#b8432f"}else if(t<63){m=L("⚠️ Hot Holding کے لیے 63°C+ چاہیے","⚠️ Hot holding needs 63°C+");c="#c2571a"}else if(t<75){m=L("🔥 Hot Holding محفوظ؛ چکن کے لیے 75°C چاہیے","🔥 Hot holding safe; chicken needs 75°C");c="#8c6a12"}else if(t<100){m=L("✅ چکن کا اندرونی درجہ پورا (75°C+)","✅ Chicken core temperature met (75°C+)");c="#2e7d4f"}else{m="🫕 100°C Boiling";c="#2e7d4f"}
+rs.textContent=m;rs.style.background=c;var p=(t+30)/150;fl.setAttribute("y",102-82*p);fl.setAttribute("height",82*p);fl.setAttribute("fill",c)}
+sl.addEventListener("input",z);z();
+function inp(l,v){var d=E("label",0,l);var x=E("input");x.type="number";x.value=v;d.appendChild(x);return[d,x]}
+r.appendChild(E("div","gt",L("پورشن کیلکولیٹر","Portion calculator")));var a=inp(L("مہمان","Guests"),20),po=E("div","out");r.appendChild(a[0]);r.appendChild(po);
+function pc(){var n=+a[1].value||0;po.textContent=n+": "+(n*.24).toFixed(2)+" – "+(n*.25).toFixed(2)+" Kg"}a[1].addEventListener("input",pc);pc();
+r.appendChild(E("div","gt",L("فوڈ کاسٹ","Food cost")));var g=E("div","g3"),b1=inp("Rs "+L("کل لاگت","total cost"),3000),b2=inp("Portions",10),b3=inp("Rs "+L("قیمت فی پورشن","price per portion"),500),fo=E("div","out");[b1,b2,b3].forEach(function(x){g.appendChild(x[0])});r.appendChild(g);r.appendChild(fo);
+function fc(){var cp=(+b1[1].value||0)/(+b2[1].value||1),s=+b3[1].value||0;fo.textContent="Rs "+cp.toFixed(0)+" / portion • Food Cost "+(s?(cp/s*100).toFixed(1):"-")+"% • 35% → Rs "+(cp/.35).toFixed(0)}[b1,b2,b3].forEach(function(x){x[1].addEventListener("input",fc)});fc();
+r.appendChild(BL(["⭐ Food Cost % = (فی Portion لاگت ÷ قیمت) × 100۔ 30–35% عام معیار ہے، ادارے کے مطابق بدلتا ہے۔","⭐ Food cost % = (cost per portion ÷ selling price) × 100. 30–35% is a common target; it varies by business."],"gold"))}
+function cheat(){var r=E("div");r.style.setProperty("--c","#1f7a6d");app.appendChild(r);var h=E("div","hero");h.appendChild(I("sheet"));h.appendChild(BL(["امتحان سے پہلے چیٹ شیٹ","Pre-exam cheat sheet"],"h2"));r.appendChild(h);
+var R=[["🚨 Danger Zone","5–60°C"],["🔥 Hot Food","> 63°C"],["❄️ Cold / Fridge","≤ 5°C (0–5°C)"],["🧊 Freezer","−18°C"],["🍗 Chicken","≥ 75°C"],["🥣 Mirepoix","Onion 50 : Carrot 25 : Celery 25"],["🏛️ Brigade","Executive → Sous → Chef de Partie → Commis → Steward"],["🥣 Mother Sauces","Béchamel · Velouté · Espagnole · Tomato · Hollandaise"],["🎨 Boards","White Dairy · Blue Seafood · Green Veg · Yellow Poultry · Red Meat · Brown Cooked · Purple Allergen"]];
+var t=E("table");R.forEach(function(x,xi){var tr=E("tr");tr.appendChild(E("td",0,(xi+1)+" – "+x[0]));var td=E("td",0,x[1]);td.dir="ltr";td.style.textAlign="left";tr.appendChild(td);t.appendChild(tr)});var w=E("div");w.style.overflowX="auto";w.appendChild(t);r.appendChild(w);r.appendChild(BL(["⚠️ استاد کی بات مختلف ہو تو امتحان میں استاد والی لکھیں۔","⚠️ If your teacher says otherwise, write your teacher’s answer in the exam."],"warn"))}
+function exam0(){var r=E("div");r.style.setProperty("--c","#9b3d63");app.appendChild(r);var h=E("div","hero");h.appendChild(I("cup"));h.appendChild(BL(["امتحان: تمام تیار چیپٹرز سے","Exam: all ready chapters"],"h2"));r.appendChild(h);
+var nb=E("button","pill","🔄 "+L("نیا ٹیسٹ","New test"));r.appendChild(nb);var bx=E("div");r.appendChild(bx);
+function run(){var all=[];for(var k in D)D[k].q.forEach(function(q){all.push([q[0],q[1],q[2],q[3],M[k][1]])});all.sort(function(){return Math.random()-.5});quiz(bx,all.slice(0,10))}nb.addEventListener("click",run);run()}
+function games(){var r=E("div");r.style.setProperty("--c","#a8456b");app.appendChild(r);var h=E("div","hero");h.appendChild(I("game"));h.appendChild(BL(["گیمز: کھیل کھیل میں یاد کریں","Games: learn by playing"],"h2"));r.appendChild(h);
+function rnd(){return Math.random()-.5}
+r.appendChild(E("div","gt",L("بورڈ کا رنگ چنیں","Pick the board colour")));var b1=E("div");r.appendChild(b1);
+var CL=["⚪ White","🔵 Blue","🟢 Green","🟡 Yellow","🔴 Red","🟤 Brown","🟣 Purple"],BQ=[["دودھ اور پنیر","Milk and cheese",0],["مچھلی","Fish",1],["سبزیاں","Vegetables",2],["کچی مرغی","Raw chicken",3],["کچا گوشت","Raw meat",4],["پکا ہوا کھانا","Cooked food",5],["انڈے اور مونگ پھلی (Allergen)","Eggs and peanuts (allergen)",6]];
+function g1(){quiz(b1,BQ.slice().sort(rnd).map(function(x){return[x[0],x[1],CL,x[2],"Food Safety",1]}))}g1();
+var r1=E("button","pill","🔄 "+L("نیا راؤنڈ","New round"));r1.addEventListener("click",g1);r.appendChild(r1);
+r.appendChild(E("div","gt",L("درجہ حرارت کا زون پہچانیں","Name the temperature zone")));var b2=E("div");r.appendChild(b2);
+var ZN=["Freezer (−18°C or below)","Fridge (0–5°C)","Danger Zone (5–60°C)","Hot Holding (63–74°C)","Chicken cooked (75°C+)"],TQ=[[-18,0],[-20,0],[3,1],[1,1],[20,2],[45,2],[70,3],[65,3],[80,4],[85,4]];
+function g2(){quiz(b2,TQ.slice().sort(rnd).slice(0,6).map(function(x){return[x[0]+"°C",x[0]+"°C: which zone?",ZN,x[1],"Food Safety",1]}))}g2();
+var r2=E("button","pill","🔄 "+L("نیا راؤنڈ","New round"));r2.addEventListener("click",g2);r.appendChild(r2);
+r.appendChild(E("div","gt",L("Brigade کو اوپر سے نیچے ترتیب دیں","Order the Brigade, top to bottom")));var b3=E("div");r.appendChild(b3);
+var BR=["Executive Chef","Sous Chef","Chef de Partie","Commis","Steward"];
+function g3(){b3.textContent="";var pick=[],out=E("div","out"," "),res=E("div","sc");b3.appendChild(out);
+BR.slice().sort(rnd).forEach(function(n){var b=E("button","o",n);b.addEventListener("click",function(){if(b.disabled||pick.length>4)return;b.disabled=true;b.classList.add("ok");pick.push(n);out.textContent=pick.join(" → ");if(pick.length==5){var ok=pick.every(function(x,i){return x===BR[i]});res.textContent=ok?"🎉 "+L("درست ترتیب","Correct order"):"❌ "+L("صحیح ترتیب: ","Correct order: ")+BR.join(" → ")}});b3.appendChild(b)});b3.appendChild(res)}g3();
+var r3=E("button","pill","🔄 "+L("دوبارہ","Again"));r3.addEventListener("click",g3);r.appendChild(r3)}
+function exam(){var r=E("div");r.style.setProperty("--c","#9b3d63");app.appendChild(r);
+var h=E("div","hero");h.appendChild(I("cup"));h.appendChild(BL(["مکمل امتحان: 40 نمبر، 45 منٹ","Full exam: 40 marks, 45 minutes"],"h2"));r.appendChild(h);
+var tm=E("div","sc");tm.style.cssText="font:700 22px system-ui;direction:ltr";r.appendChild(tm);
+var nb=E("button","pill","▶ "+L("شروع / دوبارہ","Start / Restart"));r.appendChild(nb);var bx=E("div");r.appendChild(bx);var tot=0,tl=E("div","sc");
+var rv=E("button","pill","🔁 "+L("غلط سوالات دوبارہ","Review wrong answers")+" ("+WR.length+")");rv.addEventListener("click",function(){clearInterval(window.examTid);tm.textContent="";bx.textContent="";var w=allQ().filter(function(q){return WR.indexOf(q[1])>-1});if(!w.length){bx.appendChild(BL(["🎉 کوئی غلط سوال محفوظ نہیں۔","🎉 No saved wrong answers."],"box"));return}quiz(bx,w)});r.appendChild(rv);
+var SB=[["Danger Zone کی تعریف لکھیں۔","Define the Danger Zone.","وہ Temperature (5–60°C) جس میں Bacteria سب سے تیز بڑھتے ہیں۔ کمرے کا 20–25°C بھی اسی میں ہے۔","The temperature range (5–60°C) in which bacteria multiply fastest. Room temperature (20–25°C) is inside it."],
+["Cross Contamination کیا ہے؟ ایک مثال دیں۔","What is cross contamination? Give an example.","بیکٹیریا کا ایک کھانے یا سطح سے دوسرے پر منتقل ہونا۔ مثال: کچی مرغی اور سلاد ایک ہی بورڈ یا چھری پر کاٹنا۔","Bacteria moving from one food or surface to another. Example: cutting raw chicken and salad on the same board or knife."],
+["5 Mother Sauces کے نام لکھیں۔","Name the five mother sauces.","Béchamel، Velouté، Espagnole، Tomato، Hollandaise۔","Béchamel, velouté, espagnole, tomato, hollandaise."],
+["Blanching کیا ہے؟","What is blanching?","30 سیکنڈ تا 3 منٹ ابلتے پانی میں ڈال کر فوراً ٹھنڈے پانی میں ڈالنا۔ سبزیاں نرم کرنے یا چھلکا اتارنے کے لیے۔","Dip in boiling water for 30 seconds to 3 minutes, then straight into cold water. Softens vegetables or removes skin."],
+["FIFO کی وضاحت کریں۔","Explain FIFO.","First In First Out: جو سٹاک پہلے آیا پہلے استعمال ہو۔ پرانا آگے، نیا پیچھے، Expiry Label۔","First in, first out: stock that arrives first is used first. Older in front, newer behind, with expiry labels."],
+["Commodity اور Ingredient میں فرق؟","Difference between a commodity and an ingredient?","Commodity: سٹور کا خام مال (25 کلو چاول)۔ Ingredient: ڈش کا براہ راست جزو (ریسیپی میں 500g چاول)۔","Commodity: raw material in store (25 kg rice). Ingredient: direct component of a dish (500 g rice in a recipe)."]];
+var SC=[["Brigade System بیان کریں اور 5 عہدے لکھیں۔","Describe the Brigade System and list five positions.","Escoffier کا نظام۔ Executive Chef (سربراہ، مینو، لاگت)، Sous Chef (نمبر 2)، Chef de Partie (Station)، Commis (Junior)، Steward (صفائی)۔ ہر عہدے کا ایک کام لکھیں۔","Organised by Escoffier. Executive chef (head, menu, cost), sous chef (second in command), chef de partie (station), commis (junior), steward (cleaning). State one duty each."],
+["HACCP کے 7 اصول مثالوں کے ساتھ لکھیں۔","List the seven HACCP principles with examples.","1 Hazard Analysis 2 Critical Control Points 3 Critical Limits (چکن 75°C) 4 Monitoring 5 Corrective Actions 6 Verification 7 Documentation (Temperature Logs)۔","1 hazard analysis 2 critical control points 3 critical limits (chicken 75°C) 4 monitoring 5 corrective actions 6 verification 7 documentation (temperature logs)."]];
+function part(t,arr,mk){bx.appendChild(E("div","gt",t));arr.forEach(function(x,xi){var d=E("div","q");d.appendChild(BL([(xi+1)+" – "+x[0],(xi+1)+" – "+x[1]]));var a=BL([x[2],x[3]],"box");a.style.display="none";var s=E("button","o",L("جواب دیکھیں","Show model answer")),ok=E("button","o","✓ "+L("صحیح لکھا","I wrote it right")+" +"+mk),no=E("button","o","✗ "+L("غلط یا ادھورا","Wrong or partial"));ok.style.display=no.style.display="none";
+s.addEventListener("click",function(){a.style.display="block";ok.style.display=no.style.display="block";s.style.display="none"});
+function fin(g){ok.disabled=no.disabled=true;if(g){tot+=mk;ok.classList.add("ok")}else no.classList.add("no");tl.textContent=L("خود جانچ B+C: ","Self-marked B+C: ")+tot+" / 20"}
+ok.addEventListener("click",function(){fin(1)});no.addEventListener("click",function(){fin(0)});[s,a,ok,no].forEach(function(e){d.appendChild(e)});bx.appendChild(d)})}
+function run(){clearInterval(window.examTid);bx.textContent="";tot=0;tl.textContent=L("خود جانچ B+C: ","Self-marked B+C: ")+"0 / 20";var left=2700;
+function tick(){var m=Math.floor(left/60),q=left%60;tm.textContent="⏱ "+m+":"+(q<10?"0":"")+q;if(left--<=0){clearInterval(window.examTid);tm.textContent="⏰ "+L("وقت ختم","Time up")}}tick();window.examTid=setInterval(tick,1000);
+bx.appendChild(E("div","gt","A · MCQ (20 × 1)"));var qa=E("div");bx.appendChild(qa);var all=[];for(var k in D)D[k].q.forEach(function(q){all.push([q[0],q[1],q[2],q[3],M[k][1]])});all.sort(function(){return Math.random()-.5});quiz(qa,all.slice(0,20));
+part("B · "+L("مختصر جوابات","Short answers")+" (6 × 2)",SB,2);part("C · "+L("طویل جوابات","Long answers")+" (2 × 4)",SC,4);bx.appendChild(tl)}
+nb.addEventListener("click",run);run()}
+go.apply(0,ph());
+})();
+</script>
+</body>
+</html>
