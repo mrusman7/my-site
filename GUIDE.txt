@@ -1,0 +1,17 @@
+UPLOAD (GitHub Pages)
+1. Zip kholein (extract).
+2. github.com > New repository (Public) > "uploading an existing file".
+3. Recipe-Lab folder ke ANDAR ki sab files aur folders drag karein > Commit.
+4. Settings > Pages > Deploy from a branch > main, / (root) > Save. Link wahin milega.
+Purana repo hai to isi mein upload karein, aur purani Recipe-Lab-MRPro.html delete kar dein.
+HOSTINGER: yahi files public_html mein upload karein.
+
+BADLAV
+Naam, yaadein, duaein: content/class.js
+Recipe add/remove: content/recipes.js
+Student photo: photos folder mein daalein, class.js mein photo:"ali.jpg"
+Video/photo: gallery folder mein daalein, class.js mein gallery:["gallery/day1.jpg"]
+Naam bade/chote harf bilkul same likhein. Photo 300 KB se kam, video 25 MB se kam rakhein.
+Kisi comma ya quote ke ghalat hone se page khali ho sakta hai, to aakhri badlav wapas karein.
+
+DHYAN: site public hai, password nahi. Sirf ijazat wali photos daalein.

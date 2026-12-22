@@ -8,13 +8,13 @@ var add={
   have_p:"Type the ingredients you have, separated by commas (for example: egg, flour, butter).",have_ph:"egg, flour, butter, milk",have_none:"Type at least one ingredient.",have_nomatch:"No recipe matches yet.",have_miss:"Missing",have_all:"You have everything",
   cmp_p:"Pick two recipes to compare side by side.",cmp_ing:"Ingredient",cmp_row_g:"Group",cmp_row_lv:"Level",cmp_row_o:"Oven",cmp_row_y:"Yield",cmp_row_t:"Time",cmp_row_s:"Steps",
   chk_p:"These amounts or details from the notebook are unclear. Ask the teacher and note the answer in the recipe notes.",chk_none:"Nothing to confirm.",chk_q:"Sir Qadeer (bakery)",chk_m:"Mam Sadia (savoury)",
-  weak_t:"Your weak areas",weak_p:"Based on your exam answers and the steps you marked Forgot. Practise these first.",weak_steps:"Recipes with steps you forgot",weak_go:"Practise"},
+  weak_t:"Your weak areas",weak_p:"Based on your exam answers and the steps you marked Forgot. Practise these first.",weak_steps:"Recipes with steps you forgot",weak_go:"Practise",inst_btn:"Install Recipe Lab on this phone",inst_ios:"On iPhone: tap Share, then Add to Home Screen."},
  ur:{mm_step:"Step",mm_one:"Aik waqt mein aik step",mm_flow:"Flow dekhein",mm_all_ings:"saari cheezein",mm_star:"Exam ke liye zaroori",mm_soft:"Kati hui lakeer wali cheezein: notebook mein sahi jagah nahi likhi, is liye sab se munasib jagah dikhai gayi hai.",mm_knew:"Yaad tha",mm_forgot:"Bhool gaya",
   bt_have:"Kya ban sakta hai?",bt_cmp:"Muqabla",bt_chk:"Teacher se confirm",
   have_p:"Jo cheezein aap ke paas hain wo comma laga kar likhein (misal: egg, flour, butter).",have_ph:"egg, flour, butter, milk",have_none:"Kam az kam aik cheez likhein.",have_nomatch:"Abhi koi recipe match nahi hui.",have_miss:"Kam hai",have_all:"Aap ke paas sab kuch hai",
   cmp_p:"Do recipes chunein aur saath saath dekhein.",cmp_ing:"Cheez",cmp_row_g:"Group",cmp_row_lv:"Level",cmp_row_o:"Oven",cmp_row_y:"Miqdar",cmp_row_t:"Waqt",cmp_row_s:"Steps",
   chk_p:"Notebook ki ye miqdar ya baatein saaf nahi hain. Teacher se poochein aur jawab recipe ke notes mein likh lein.",chk_none:"Confirm karne ko kuch nahi.",chk_q:"Sir Qadeer (bakery)",chk_m:"Mam Sadia (savoury)",
-  weak_t:"Aap ke kamzor hissay",weak_p:"Exam ke jawabon aur 'Bhool gaya' wale steps ki buniyad par. Pehle inhein practise karein.",weak_steps:"Wo recipes jinke steps bhool gaye",weak_go:"Practise"}
+  weak_t:"Aap ke kamzor hissay",weak_p:"Exam ke jawabon aur 'Bhool gaya' wale steps ki buniyad par. Pehle inhein practise karein.",weak_steps:"Wo recipes jinke steps bhool gaye",weak_go:"Practise",inst_btn:"Is phone par Recipe Lab install karein",inst_ios:"iPhone par: Share dabayein, phir Add to Home Screen."}
 };
 ["en","ur"].forEach(function(l){for(var k in add[l])window.STR[l][k]=add[l][k];});
 function cl(n){return String(n).replace(/\s*\(.*?\)\s*/g," ").replace(/\s+/g," ").trim();}
@@ -104,4 +104,30 @@ RL.weakHtml=function(){
   if(wr.length)h+="<h4>"+T("weak_steps")+'</h4><div class="chips2">'+wr.slice(0,12).map(function(x){return '<button class="mini" data-act="open" data-id="'+x[0].id+'">'+x[0].e+" "+esc(x[0].n)+" ("+x[1]+")</button>";}).join("")+"</div>";
   return h+"</div>";
 };
+
+/* ---- install as app (needs https hosting) + offline service worker ---- */
+var deferred=null,hide=false;
+try{hide=localStorage.getItem("rl_hide_install")==="1";}catch(e){}
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;try{RL.render();}catch(x){}});
+window.addEventListener("appinstalled",function(){deferred=null;hide=true;try{RL.render();}catch(x){}});
+function standalone(){return (window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;}
+function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent||"");}
+var baseRender=RL.render;
+RL.render=function(){
+  baseRender.apply(RL,arguments);
+  if(hide||standalone()||location.protocol==="file:")return;
+  var app=document.getElementById("app");if(!app||document.getElementById("installbar"))return;
+  var msg=null;
+  if(deferred)msg='<button class="btn" data-act="install">📲 '+T("inst_btn")+"</button>";
+  else if(isIOS())msg="<span>"+T("inst_ios")+"</span>";
+  if(!msg)return;
+  var d=document.createElement("div");d.id="installbar";d.className="installbar glass";
+  d.innerHTML=msg+'<button class="mini" data-act="install-x" aria-label="close">✕</button>';
+  app.insertBefore(d,app.firstChild);
+};
+RL.act.install=function(){if(!deferred)return;deferred.prompt();if(deferred.userChoice)deferred.userChoice.then(function(){deferred=null;RL.render();});};
+RL.act["install-x"]=function(){hide=true;try{localStorage.setItem("rl_hide_install","1");}catch(e){}var b=document.getElementById("installbar");if(b&&b.parentNode)b.parentNode.removeChild(b);};
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+  window.addEventListener("load",function(){try{navigator.serviceWorker.register("sw.js");}catch(e){}});
+}
 })();

@@ -167,7 +167,7 @@ RL.renderTop=function(){
 RL.render=function(){
   RL.renderTop();
   var f=RL.view[RL.UI.view]||RL.view.home;
-  RL.$("app").innerHTML='<div class="view">'+f()+'<div class="brandfoot">'+RL.T("tag")+' · <span class="mrpro">MR PRO ⚡</span><br><small>Recipes taught by Sir Qadeer &amp; Mam Sadia</small></div></div>';
+  RL.$("app").innerHTML='<div class="view">'+f()+'<div class="brandfoot">'+RL.T("tag")+' · <span class="mrpro">MR PRO ⚡</span><br><small>Recipes taught by Sir Qadeer &amp; Mam Sadia · v3.0</small></div></div>';
   if(RL.after[RL.UI.view])RL.after[RL.UI.view]();
 };
 RL.go=function(v){
