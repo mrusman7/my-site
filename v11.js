@@ -6,7 +6,7 @@ var SEL=".rc,.stat,.hv,.toccard,.tc,.st",cur=null,live=new Map(),raf=0;
 function frame(){
   raf=0;
   live.forEach(function(s,c){
-    s.x+=(s.tx-s.x)*.12;s.y+=(s.ty-s.y)*.12;s.k+=(s.tk-s.k)*.12;
+    s.x+=(s.tx-s.x)*.22;s.y+=(s.ty-s.y)*.22;s.k+=(s.tk-s.k)*.22;
     var rest=!s.tk&&s.k<.01;
     if(rest||!c.isConnected){c.style.removeProperty("transform");c.style.removeProperty("transition");live.delete(c);return;}
     c.style.setProperty("transform","perspective(800px) rotateX("+s.x.toFixed(2)+"deg) rotateY("+s.y.toFixed(2)+"deg) scale("+(1+.025*s.k).toFixed(4)+")","important");
@@ -32,6 +32,6 @@ document.documentElement.addEventListener("pointerleave",leave);
 var seen=new WeakSet();
 new MutationObserver(function(){
   var h=document.querySelector("[role=dialog]");
-  if(h&&!seen.has(h)&&h.animate){seen.add(h);h.animate([{opacity:0,translate:"0 30px"},{opacity:1,translate:"0 0"}],{duration:350,easing:"cubic-bezier(.2,.8,.2,1)"});}
+  if(h&&!seen.has(h)&&h.animate){seen.add(h);h.animate([{opacity:0,translate:"0 30px"},{opacity:1,translate:"0 0"}],{duration:220,easing:"cubic-bezier(.2,.8,.2,1)"});}
 }).observe(document.body,{childList:true,subtree:true});
 })();

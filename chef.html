@@ -1,0 +1,48 @@
+<!doctype html><html lang="ur-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Chef Guru</title><meta name="theme-color" content="#8e1e5a"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/logo.svg"><style>:root{color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font:16px/1.45 system-ui,"Segoe UI",sans-serif;background:#fff6ec;color:#2b1b2f;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;gap:6px;align-items:center;padding:calc(6px + env(safe-area-inset-top,0px)) 10px 6px;background:linear-gradient(90deg,#4c1d95,#be185d);color:#fff}
+header b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button{min-width:42px;height:42px;border:0;border-radius:12px;background:#ffffff2e;color:#fff;font:700 17px system-ui;cursor:pointer}
+#voice[aria-pressed="true"]{background:#fde047;color:#2b1b2f}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+#dots{display:flex;gap:3px;padding:4px 10px}#dots:empty{display:none}#dots i{flex:1;height:6px;border-radius:3px;background:#e7d3c3}#dots i.done{background:#238a57}#dots i.now{background:#f59e0b}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+#stage{flex:0 0 46%;position:relative;min-height:0;background:#e9dcc4}#c{position:absolute;inset:0;width:100%;height:100%;display:block}#stage p{color:#fff;padding:30px}
+.menu #stage{flex-basis:30%}
+#panel{flex:1;min-height:0;overflow:auto;padding:12px 14px calc(18px + env(safe-area-inset-bottom,0px));scroll-behavior:auto}
+@media(min-width:800px),(orientation:landscape) and (min-width:600px){main{flex-direction:row}#stage,.menu #stage{flex:1 1 60%}#panel{flex:0 0 min(420px,48%)}}
+h2{font-size:21px;line-height:1.25;margin:2px 0 8px}p{margin:6px 0}.sub{color:#6b5a6e;font-size:14px}a{color:#8e1e5a;font-weight:700}
+#q{width:100%;padding:13px;font-size:16px;border:2px solid #7c3aed;border-radius:14px;margin:8px 0}
+#cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}#cats button{white-space:nowrap;border:0;border-radius:99px;padding:8px 14px;background:#fff;box-shadow:0 1px 4px #0002;font:600 14px system-ui;color:inherit;cursor:pointer}#cats button.sel{background:#4c1d95;color:#fff}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.rc{display:flex;gap:8px;align-items:center;text-align:left;border:0;background:#fff;border-radius:14px;padding:10px;box-shadow:0 2px 8px #0001;font:600 14px/1.25 system-ui;color:inherit;cursor:pointer}.rc i{font-style:normal;font-size:28px}.rc small{display:block;color:#b45309;font-weight:500}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.modes button,.nav button{border:0;border-radius:16px;padding:12px;background:#fff;color:#2b1b2f;font:700 15px system-ui;box-shadow:0 4px 0 #d9c3b0;cursor:pointer}
+.modes button small{display:block;font-weight:500;font-size:12px;opacity:.75}
+button.big,.modes button.big{grid-column:1/-1;background:#be185d;color:#fff;box-shadow:0 5px 0 #7a0f3d;font-size:18px;padding:15px}
+button:disabled{opacity:.6;cursor:default}
+.nav{display:flex;gap:8px;position:sticky;bottom:-18px;background:#fff6ec;padding:8px 0 12px}.nav .big{flex:1}
+.count{color:#6b5a6e;font-size:13px;margin:0}.what{font-size:18px;background:#fff;border-radius:14px;padding:12px;border-left:6px solid #be185d}
+.chip{display:inline-block;background:#fde68a;border-radius:99px;padding:4px 12px;font-weight:700;font-size:14px}
+.use{margin:8px 0}.use span{display:inline-block;background:#fff;border:1px solid #e7d3c3;border-radius:10px;padding:3px 9px;margin:3px 3px 0 0;font-size:14px}
+.bar{height:8px;background:#eedccc;border-radius:4px;margin:10px 0 2px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#238a57}
+.start{background:#effaf2;border:2px solid #238a57;border-radius:14px;padding:10px 14px}.start ol{margin-left:18px}
+details{background:#fff;border-radius:14px;padding:10px 12px;margin:8px 0}summary{font-weight:700;cursor:pointer}details ol,details ul{margin:8px 0 0 20px}
+.ing{list-style:none;margin-left:0!important}.ing li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #f0e2d6;padding:5px 0}
+.tipbox{background:#fff;border-left:6px solid #f59e0b;border-radius:12px;padding:10px 12px}
+.win{text-align:center}.stars{text-align:center;font-size:44px;color:#f59e0b}
+#fb{font-weight:700;color:#b91c1c}
+
+#timers{display:flex;gap:6px;overflow-x:auto;padding:0 10px}#timers:empty{display:none}
+#timers button{white-space:nowrap;border:0;border-radius:99px;padding:8px 14px;margin:4px 0;background:#1f2937;color:#fff;font:700 14px system-ui;font-variant-numeric:tabular-nums;cursor:pointer}#timers button.ring{background:#dc2626;animation:rg .6s infinite alternate}@keyframes rg{to{background:#7f1d1d}}
+.tmbtn{width:100%;border:2px solid #7c3aed;background:#fff;color:#4c1d95;border-radius:14px;padding:10px;font:700 15px system-ui;cursor:pointer;margin-top:6px}
+.mult{display:flex;gap:6px;align-items:center;margin:8px 0}.mult button{flex:1;border:0;border-radius:12px;padding:10px;background:#fff;color:inherit;font:700 14px system-ui;box-shadow:0 1px 4px #0002;cursor:pointer}.mult button.sel{background:#4c1d95;color:#fff}
+.resume{width:100%;text-align:left;border:0;border-radius:14px;padding:12px;margin-bottom:10px;background:#238a57;color:#fff;font:700 15px system-ui;cursor:pointer}
+@media(prefers-reduced-motion:reduce){#timers button.ring{animation:none}}
+</style><style>@media(max-width:420px){header{gap:5px!important;padding-left:8px!important;padding-right:8px!important}header #title{font-size:14px!important;white-space:normal!important;line-height:1.15;min-width:0}header button,header a{padding-left:8px!important;padding-right:8px!important}}</style></head><body class="menu">
+<header><button id="home" aria-label="Sab recipes">☰</button><b id="title">Chef Guru</b><a href="index.html" aria-label="Back to home page" style="background:#fde047;color:#1e1b4b;font:800 14px system-ui;height:42px;display:flex;align-items:center;padding:0 10px;border-radius:12px;text-decoration:none;margin-left:auto">← Home</a><button id="lang" aria-label="Zubaan badlein">UR</button><button id="voice" aria-label="Parh kar sunayein" aria-pressed="false">🗣️</button><button id="snd" aria-label="Awaz">🔊</button></header>
+<div id="dots"></div><div id="timers" role="status"></div><main><div id="stage"><canvas id="c" aria-label="kitchen"></canvas><div id="gearhud" aria-hidden="true"></div></div><div id="panel" aria-live="polite"></div></main>
+<script>window.RECIPES=[];window.GM={bis:1,cak:1,bre:1,sau:1,sta:1,mai:1,gri:1};</script><script src="content/recipes.js"></script><script src="v46.js"></script><script src="content/chef-data.js"></script><script>window.CHEF_DATA=window.CHEF_DATA.filter(function(r){return ["Black Forest Cake","Banana Bread","Burger Buns","Garlic Bread","Cinnamon Rolls","Choux Pastry and Eclairs","Chicken Patties","Vanilla Buttercream"].indexOf(r.n)<0||this[r.n]++>0;},{"Black Forest Cake":0,"Banana Bread":0,"Burger Buns":-99,"Garlic Bread":-99,"Cinnamon Rolls":-99,"Choux Pastry and Eclairs":-99,"Chicken Patties":-99,"Vanilla Buttercream":-99});</script><script src="equip.js"></script><script src="chef-engine.js"></script><script src="chef-lang.js"></script>
+<script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(function(){});</script><style>button,select{min-height:40px}a[href]{display:inline-block;padding-block:10px}</style>
+<style>#stage{position:relative}#gearhud{position:absolute;left:8px;top:8px;display:flex;flex-direction:column;gap:6px;pointer-events:none}#gearhud svg{background:#fffffff0;border-radius:12px;padding:3px;box-shadow:0 2px 6px #0004}.gear{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.gear figure{margin:0;width:76px;background:#fff;border:1px solid #e7d3c3;border-radius:12px;padding:5px 3px;text-align:center;color:#2b1b2f}.gear svg{display:block;margin:auto}.gear figcaption{font:600 11px/1.2 system-ui;margin-top:3px}</style></body></html>

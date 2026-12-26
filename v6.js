@@ -55,7 +55,7 @@ RL.inp.have=function(el){UI.have=el.value;var e=$("havelist");if(e)e.innerHTML=h
 document.addEventListener("click",function(e){if(!e.target.closest(".v8clear"))return;var i=document.querySelector('[data-in="have"]');i.value="";RL.inp.have(i);});
 var cmp=RL.btab.cmp;
 RL.btab.cmp=function(){
-  var a=RL.byId(UI.cmpA||2),b=RL.byId(UI.cmpB||3),k=function(r){return r.i.filter(function(x){return x[0]!=="#";}).map(function(x){return canon(x[0]);});};
+  var a=RL.byId(UI.cmpA||2)||R[0],b=RL.byId(UI.cmpB||3)||R[1]||R[0],k=function(r){return r.i.filter(function(x){return x[0]!=="#";}).map(function(x){return canon(x[0]);});};
   var A=k(a),B=k(b),all={},same=0,n;A.concat(B).forEach(function(x){all[x]=1;});
   for(n in all)if(A.indexOf(n)>=0&&B.indexOf(n)>=0)same++;
   var p=Math.round(same*100/(Object.keys(all).length||1));
@@ -87,7 +87,8 @@ RL.render=function(){
   var app=$("app"),name=get("rl_name")||"",done=(get("rl_done")||[]).length,d=document.createElement("div");
   var top="";for(var k in BADGE)if(done>=+k)top=BADGE[k];
   d.className="v6brand glass";
-  d.innerHTML='<img src="icons/logo.svg" alt="" width="72" height="72"><div><h2>Kaartdijin Institute</h2><p>Culinary Arts &amp; Professional Chef Course</p><p>'+(name?"Welcome, <b>"+esc(name)+"</b> · ":"")+"🔥 "+RL.ST.streak+" day streak · "+done+" dishes made "+top+'</p><button class="mini">'+(name?"Change name":"Add your name")+"</button></div>";
+  var ur=RL.ST.lang==="ur",stat=function(v,l){return '<span class="ks"><b>'+v+'</b><small>'+l+'</small></span>';};
+  d.innerHTML='<div class="kh"><img src="icons/logo.svg" alt="" width="68" height="68"><div><h2>Kaartdijin Institute</h2><p>Culinary Arts &amp; Professional Chef Course</p></div></div>'+(name?'<p class="kw">'+(ur?"Khush aamdeed":"Welcome")+', <b>'+esc(name)+'</b> '+top+'</p>':'')+'<div class="kg">'+stat("🔥 "+RL.ST.streak,ur?"Din lagataar":"Day streak")+stat("🍽️ "+done,ur?"Dishes banayi":"Dishes made")+stat("📚 "+RL.R.length,"Recipes")+'</div><button class="mini">'+(name?(ur?"Naam badlein":"Change name"):(ur?"Apna naam likhein":"Add your name"))+"</button>";
   d.querySelector("button").onclick=function(){
     var i=document.createElement("input");i.className="search";i.placeholder="Your name, then press Enter";
     i.onkeydown=function(e){if(e.key==="Enter"){set("rl_name",i.value.trim().slice(0,30));RL.render();}};

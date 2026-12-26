@@ -1,0 +1,4 @@
+v48
+1 Name is now Chef Guru (no 3D).
+2 Institute tab is now KI Recipes, PDF wording removed.
+3 Class cards flip by themselves; bigger tap heading; logo fixed.

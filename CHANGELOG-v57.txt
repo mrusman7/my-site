@@ -1,0 +1,1 @@
+v57: Chef Guru: SVG images for utensils and machines (equip.js), shown per step, in the recipe overview and on the 3D stage. Hand whisk, saucepan and karahi in 3D. Temperature/timer labels stay on small screens. Animations keep real time on slow phones. No more requests for missing ingredient photos. Cache v57.

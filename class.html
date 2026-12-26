@@ -47,14 +47,16 @@ main,header{position:relative;z-index:1}
 #jo p span{display:block;padding:10px 14px;margin:8px 0;border-radius:14px;background:#ffffff14;border-left:5px solid var(--k);font-size:18px}
 @keyframes jf{0%,100%{transform:translateY(0) perspective(900px) rotateX(0)}50%{transform:translateY(-14px) perspective(900px) rotateX(3deg)}}
 </style></head><body>
-<div class="sky" id="sky" aria-hidden="true"></div><header><a class="back" href="index.html">← Recipes</a><img src="icons/logo.svg" alt="" width="110" height="110" style="display:block;margin:auto"><h1 class="inst" id="inst"></h1><p><b>Culinary Arts &amp; Professional Chef Course</b><br>Culinary arts is the craft of preparing and presenting food. Professional chef training adds kitchen hygiene, teamwork, costing and service.</p><div class="badge" id="batch"></div><h2 style="margin:6px">🎓 Hamari Class Journey</h2><p>Ek kitchen, bohat si yaadein</p></header>
+<div class="sky" id="sky" aria-hidden="true"></div><header><a class="back" href="index.html">← Recipes</a><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0OCIgZmlsbD0iIzNiMDc2NCIgc3Ryb2tlPSIjZmJiZjI0IiBzdHJva2Utd2lkdGg9IjQiLz48cGF0aCBkPSJNMzAgNDZjLTEyLTMtOC0yMiA3LTE4IDMtMTQgMjMtMTQgMjYgMCAxNS00IDE5IDE1IDcgMTh2MTJIMzB6IiBmaWxsPSIjZmZmIi8+PHRleHQgeD0iNTAiIHk9IjgyIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZiYmYyNCI+S0k8L3RleHQ+PC9zdmc+Cg==" alt="" width="110" height="110" style="display:block;margin:auto"><h1 class="inst" id="inst"></h1><p><b>Culinary Arts &amp; Professional Chef Course</b><br>Culinary arts is the craft of preparing and presenting food. Professional chef training adds kitchen hygiene, teamwork, costing and service.</p><div class="badge" id="batch"></div><h2 style="margin:6px">🎓 Hamari Class Journey</h2><p>Ek kitchen, bohat si yaadein</p></header>
 <main>
 <h2>👩‍🏫 Hamare Teachers</h2><div class="grid" id="te"></div>
-<h2>👨‍🍳 Hamari Class</h2><p style="text-align:center">Card par tap karein ✨</p><input class="tool" id="find" type="search" placeholder="🔎 Naam dhoondein" aria-label="Naam dhoondein"><div class="grid" id="st"></div>
+<h2>👨‍🍳 Hamari Class</h2><p style="text-align:center;font-size:clamp(24px,7vw,36px);font-weight:900;color:#fde047;margin:8px 0 16px">👆 Card ko tap karein ✨</p><input class="tool" id="find" type="search" placeholder="🔎 Naam dhoondein" aria-label="Naam dhoondein"><div class="grid" id="st"></div>
 <h2>📖 Our Journey</h2><div id="jo"></div>
 <h2>💌 Aakhri Paigham</h2><div class="box" id="ms"></div>
 <h2>🖼️ Gallery</h2><div class="grid" id="ga"></div>
-<button class="cheer" id="cheer">🎉 Course Complete! Jashn manayein</button></main>
+<button class="cheer" id="cheer">🎉 Course Complete! Jashn manayein</button><a href="index.html" style="display:block;text-align:center;margin:20px 0;padding:16px;border-radius:99px;background:#fde047;color:#1e1b4b;font-weight:800;text-decoration:none">← Recipes par wapas</a></main>
+<style>#st .f,#st .b{overflow:hidden}#st .b{gap:4px;padding:10px;line-height:1.3;overflow-wrap:anywhere;text-align:center}#st .b>*{max-width:100%}@media(max-width:420px){.badge{font-size:14px;padding:8px 14px}main{padding:10px}#st{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#st .av{width:100px;height:116px}#st .f b{font-size:14px;text-align:center}}</style>
+<style>.fl{animation:none!important}.tilt{transform:none!important}@media(hover:hover){#st .card{transition:translate .2s,filter .2s}#st .card:hover{translate:0 -5px;filter:brightness(1.08)}}</style>
 <script src="content/class.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -86,7 +88,11 @@ const float=(node,n)=>{const w=el("div","fl");w.style.animationDelay=-n*.6+"s";n
 const tilt=node=>{node.classList.add("tilt");node.onpointermove=e=>{const r=node.getBoundingClientRect();node.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*22}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*22}deg)`};node.onpointerleave=node.onpointercancel=()=>node.style.transform=""};
 [...$("te").children].forEach((c,n)=>{c.prepend(el("span","",n?"👩‍🍳":"👨‍🍳"));float(c,n);tilt(c)});
 [...$("st").children].forEach((c,n)=>{c.style.setProperty("--c",colors[n%5]);float(c,n);tilt(c)});
-$("find").oninput=e=>{const q=e.target.value.trim().toLowerCase();[...$("st").children].forEach((w,n)=>w.hidden=!CLASS.students[n].name.toLowerCase().includes(q))};
+const none=el("p","","Koi naam nahi mila 🔎");none.style.textAlign="center";none.hidden=true;$("st").after(none);
+$("find").oninput=e=>{const q=e.target.value.trim().toLowerCase();let hit=0;[...$("st").children].forEach((w,n)=>{w.hidden=!CLASS.students[n].name.toLowerCase().includes(q);if(!w.hidden)hit++});none.hidden=hit>0};
 $("cheer").onclick=()=>{for(let n=0;n<40;n++){const p=el("span","pop",["🎉","🎓","⭐","🧁","🎊"][n%5]);p.style.left=Math.random()*95+"vw";p.style.animationDelay=Math.random()+"s";document.body.append(p);setTimeout(()=>p.remove(),4200)}};
-</script><script src="v11.js"></script>
+</script><script src="class-fun.js"></script>
+<script src="v11.js"></script>
+<script src="v25.js"></script>
+<a href="index.html" aria-label="Home" style="position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;padding:12px 16px;border-radius:999px;background:#7c3aed;color:#fff;font-weight:800;text-decoration:none;box-shadow:0 4px 12px #0004">🏠 Home</a>
 </body></html>

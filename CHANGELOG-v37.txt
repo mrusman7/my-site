@@ -1,0 +1,65 @@
+Recipe Lab v37 - 41 fixes
+
+COOKING
+1 Fried recipes told you to preheat the oven.
+2 A "1.5 hours" step started a 5-hour timer.
+3 "30 seconds" steps had no timer.
+4 Cook timer fell behind when the phone was in the background.
+5 Timer alarm could stay silent (sound now unlocked on Start).
+6 Screen could sleep after switching apps during cook mode.
+7 Esc closed the recipe behind cook mode instead of cook mode.
+8 R101 water-bath pudding was listed as "no oven needed".
+9 R104 pizza (very hot oven) was listed as "no oven needed".
+10 A "170-180 C" step tag showed only 180 C.
+PRACTICE AND PROGRESS
+11 Exam timer fell behind in the background.
+12 One accidental tap submitted an unfinished exam.
+13 Enter/Space on a focused button was taken over by the quiz.
+14 Ctrl/Cmd + number answered questions.
+15 "This recipe only" practice stayed stuck after leaving.
+16 Step Order gave XP again on every retry.
+17 Mark learned / undo could be repeated for endless XP.
+18 Streak still showed after missed days.
+BACKUP AND RESET
+19 Backup left out completed dishes, name, game stars, shopping list, rates.
+20 A damaged backup file could break the app.
+21 The same backup file could not be loaded twice.
+22 Reset left completed dishes, weak areas, best streak and game stars.
+SCREENS
+23 Index said 44 notebook recipes; there are 51.
+24 Converter read "1,000" as 1.
+25 Converter read "1/2" as 1.
+26 Mind map view buttons stayed highlighted.
+27 Flow view jump did nothing visible in one-step mode.
+28 Ticked steps were cleared by Mark learned or language change.
+29 Changing language jumped the recipe to the top.
+30 Class page name search showed a blank area for no match.
+ADDING OR HIDING RECIPES (content/recipes.js)
+31 Your own recipes showed "page undefined".
+32 They showed empty oven/yield labels.
+33 An unfinished recipe could break the whole site.
+34 A mistyped group could break the whole site.
+35 Hiding a recipe featured on Home broke Home.
+36 Hiding recipe 2 or 3 broke Compare.
+37 Amounts like "1 1/2 cup" were misread in practice.
+OFFLINE AND SHARING
+38 Updating deleted other apps' offline data on the same domain.
+39 Two app icons were not saved for offline use.
+40 WhatsApp share opened Home, not the shared recipe.
+41 Missing ingredient photos were requested again and again.
+
+Optional: your own recipe can now include temperature:"180°C · 20 min"
+
+v38 - 3D KITCHEN
+1 Recipe book crashed and showed nothing (now collapsible, with search).
+2 Final score, stars and coins were not shown.
+3 Score, combo and speed timer were hidden while playing.
+4 Shop could not be opened from the menu.
+5 Records and badges could not be opened.
+6 Daily challenge could not be opened.
+7 "All recipes" badge unlocked after only 4 dishes.
+8 "1.5 hours" was shown as "5 hours".
+9 Deep fryer always said 175 C.
+10 Recipe search also hid the menu buttons.
+11 Search with no match showed nothing.
+12 The back link sat over the game while playing.

@@ -11,7 +11,7 @@
   "lv": 3,
   "ti": 90,
   "y": "1 mould",
-  "o": "Water bath · 170°C · 50-60 min",
+  "o": "170°C (water bath) · 50-60 min",
   "i": [
    [
     "Eggs",
@@ -231,7 +231,7 @@
   "lv": 4,
   "ti": 150,
   "y": "about 4 pizzas",
-  "o": "Very hot oven · about 250°C · 8-12 min",
+  "o": "about 250°C (very hot oven) · 8-12 min",
   "i": [
    [
     "Flour",
@@ -348,6 +348,10 @@
    [
     "Lemon juice",
     "20 g"
+   ],
+   [
+    "Cheese (mozzarella)",
+    "800 g (200 g per pizza)"
    ]
   ],
   "m": [
@@ -476,46 +480,6 @@
  },
  {
   "id": 107,
-  "n": "Butter Cream",
-  "g": "sau",
-  "e": "🧁",
-  "p": "53",
-  "t": "",
-  "src": "mine",
-  "lv": 1,
-  "ti": 10,
-  "y": "about 400 g",
-  "o": "No bake",
-  "i": [
-   [
-    "Butter",
-    "200 g"
-   ],
-   [
-    "Cream",
-    "100 g"
-   ],
-   [
-    "Icing sugar",
-    "100 g"
-   ]
-  ],
-  "m": [
-   "Soften the butter.",
-   "Add icing sugar and cream, beat until light and fluffy."
-  ],
-  "u": {
-   "m": [
-    "Butter naram karein.",
-    "Icing sugar aur cream daal kar beater se halka hone tak phentein."
-   ],
-   "t": "Cream thori thori daalein."
-  },
-  "tip": "Add the cream a little at a time so it does not split.",
-  "fix": []
- },
- {
-  "id": 108,
   "n": "Cream Cheese Butter Cream",
   "g": "sau",
   "e": "🍥",
@@ -556,4 +520,19 @@
    "ADDED: method (not written in the notebook)"
   ]
  }
-] .forEach(function(r){if(!R.some(function(x){return x.id===r.id;}))R.push(r);});})();
+].forEach(function(r){if(!R.some(function(x){return x.id===r.id;}))R.push(r);});})();
+/* corrections: missing ingredients, missing steps, food safety */
+(function(){
+var M={};window.RECIPES.forEach(function(r){M[r.id]=r;});
+function ing(id,n,q){var r=M[id];if(r&&!r.i.some(function(x){return x[0]===n;}))r.i.push([n,q]);}
+function step(id,en,ur){var r=M[id];if(!r||r.m.indexOf(en)>-1)return;r.m.push(en);if(r.u&&r.u.m)r.u.m.push(ur);}
+ing(31,"Bread","as needed");ing(31,"Chicken (cooked)","as needed");ing(32,"Bread","as needed");ing(41,"Bread","as needed");
+ing(29,"Tortillas / wraps","as needed");ing(36,"Burger buns","as needed");ing(21,"Chicken tikka filling","as needed");
+ing(27,"Vinegar or lemon (for apples)","a little");ing(55,"Cream cheese (frosting)","as needed");ing(18,"Water (for garlic paste)","10 g");
+step(2,"Bake at 180°C for about 20 min.","180°C par taqreeban 20 min bake karein.");
+step(3,"Bake at 170-180°C for 20-25 min.","170-180°C par 20-25 min bake karein.");
+step(4,"Bake at 170°C for 20-25 min.","170°C par 20-25 min bake karein.");
+step(5,"Bake at 170°C for 20-25 min.","170°C par 20-25 min bake karein.");
+[23,29,30,32,34,39,40,41,42].forEach(function(id){step(id,"Food safety: keep raw chicken in the fridge while it marinates.","Zaroori: marinate hota kacha chicken fridge mein rakhein.");});
+step(43,"Food safety: keep the mix chilled, and cook until 74°C inside.","Zaroori: mix fridge mein rakhein, andar 74°C tak pakayein.");
+})();

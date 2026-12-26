@@ -1,0 +1,5 @@
+v47
+1 Floating Bartan Game button removed.
+2 Class card hover fixed.
+3 Back buttons at bottom of class page and recipe.
+4 Cooking game screen labels in English when EN is selected.

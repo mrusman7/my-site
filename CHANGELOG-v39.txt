@@ -1,0 +1,18 @@
+Recipe Lab v39
+
+NAYA: Chef Guru 3D (chef.html)
+- 107 recipes, har step ka tareeqa haath se set kiya gaya (regex andaza nahi)
+- Shuru karne se pehle: saaman, bartan, oven temperature, poora tareeqa
+- Saath banayein (har step 1 tap), Sirf dekhein (khud chalta hai), Imtihaan (3 sitare)
+- 3D: oven, chulha, karahi, grill, fridge, freezer, blender, belan, chhuri, piping waghera
+- English / Roman Urdu, parh kar sunana, offline
+
+THEEK KIYA
+- Guide oven pehle garam karne ko nahi kehta tha
+- "Same method as ..." wali recipes mein asal steps nahi aate thay (nayi game)
+- Food-safety note ko kaam ki tarah chalaya jata tha (nayi game)
+- Nan Khatai, Coconut aur Hard Dough Biscuits mein bake step do dafa tha
+- Purani kitchen: har station par 3 tap ki jagah 1 tap
+- Purani kitchen: kaatne ke 8 tap ki jagah 1 tap
+- Purani kitchen: saaman aik tap, haath/cap/apron aik tap, wazan aik tap (Learn mode)
+- Website ke 3D buttons ab nayi game kholte hain (purani game bhi mojood hai)

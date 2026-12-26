@@ -1,0 +1,1 @@
+v55: Electric hand beater replaces the floating hand while whisking; proper spoon, spatula, masher; no floating hand when pouring; ingredients now have their own shapes.

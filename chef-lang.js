@@ -1,0 +1,9 @@
+/* English screen labels when the game's language button says EN. */
+(function(){
+var D={"seekh li":"learned","Sab":"All","Aaj kya seekhna hai?":"What do you want to learn today?","Ab agla kaam kya hai?":"What comes next?","Agla kaam aap chunein":"You choose the next job","Haath dhoyein, apron pehnein.":"Wash your hands and wear an apron.","Har step par sirf 1 tap":"Just 1 tap per step","Khud chalta hai":"Plays by itself","Koi recipe nahi mili.":"No recipe found.","Miqdaar:":"Quantity:","Saara saaman naap kar rakhein.":"Measure all ingredients first.","Sab recipes":"All recipes","Bartan":"Utensils","Imtihaan":"Exam","Sirf dekhein":"Just watch","Saath banayein":"Cook together","Recipe website":"Recipe website","Dobara":"Again","Purani 3D kitchen":"Old 3D kitchen","Shuru kaise karein?":"How to start?","Is step mein:":"In this step:","Saaman:":"Ingredients:","Ho raha hai":"Working","Roko":"Pause","Ho gaya! Agla":"Done! Next","Samajh gaya":"Got it","Timer chal gaya":"Timer started","Oven garam karein":"Preheat the oven","Saaman jama karein":"Collect ingredients","Sab saaman rakh dein":"Put everything out","Haath dhoyein":"Wash hands","Khana":"Food","Cake & Meetha":"Cakes & Desserts","Aadhi":"Half","Poori":"Full","Dugni":"Double","3 ★ ke liye Imtihaan bina ghalti ke pass karein.":"For 3 ★, pass the exam with no mistakes.","Pichla:":"Previous:","← Website":"← Website"};
+var K=Object.keys(D).sort(function(a,b){return b.length-a.length;});
+function run(){var l=document.getElementById("lang");if(!l||l.textContent!=="EN")return;
+var w=document.createTreeWalker(document.body,4),n;while((n=w.nextNode())){if(/SCRIPT|STYLE/.test(n.parentNode.nodeName))continue;var t=n.nodeValue,o=t;
+K.forEach(function(k){if(t.indexOf(k)<0)return;var core=t.replace(/^[^A-Za-z0-9]+|\s+$/g,"");if(k.length>9||core===k)t=t.replace(k,D[k]);});if(t!==o)n.nodeValue=t;}}
+new MutationObserver(run).observe(document.body,{subtree:true,childList:true,characterData:true});run();
+})();

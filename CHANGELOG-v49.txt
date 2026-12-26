@@ -1,0 +1,4 @@
+v49
+1 Card back text fits, no scroll bar.
+2 Phone layout checked at 360px.
+3 Back to website button moved to the game top bar.

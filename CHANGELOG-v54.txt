@@ -1,0 +1,1 @@
+v54: Manifest recipe count 138 -> 130. Chef Guru follows the website language on first visit. Old kitchen: duplicate floating back button removed, old name fixed. Class page batch badge fits on small phones. Leftover script u.py removed. Offline cache updated.

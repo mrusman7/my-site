@@ -1,0 +1,13 @@
+Recipe Lab v40 (final)
+
+NAYA (Chef Guru 3D)
+- Asli kitchen timer: ek se zyada timer, page band karke kholein to bhi yaad
+- Miqdaar: Aadhi / Poori / Dugni
+- "Jari rakhein": jahan chhora tha wahin se shuru
+- Pakate waqt screen on rakhne ki koshish (jahan browser ijazat de)
+- Dark mode
+
+THEEK KIYA
+- Imtihaan mein milte julte ghalat options hata diye
+- Lambi saaman list 3D counter par bhar jati thi (ab 12 + "aur")
+- Artifact mein "Save backup file" kaam nahi karta tha

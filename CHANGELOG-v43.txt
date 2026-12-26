@@ -1,0 +1,10 @@
+v43
+1 Pineapple was counted as apple in the ingredient finder.
+2 Bell pepper was priced as a spice in the cost calculator.
+3 Peanut butter was priced as butter.
+4 Chicken stock / beef stock were priced as meat.
+5 Beef stock was counted as beef in the ingredient finder.
+6 Dhaniya, basil, rosemary and parsley were left out of the cost.
+7 Amounts like "1 1/2 cup" or 3/4 symbols were costed wrongly.
+8 Offline copy updated so visitors receive the fixes.
+9 3D kitchen back button was too small to tap on phones.
