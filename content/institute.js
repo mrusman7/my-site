@@ -49,7 +49,7 @@ var P=[
    ]
   ],
   "m": [
-   "Melt butter at room temperature. Mix icing sugar, brown sugar and butter with a hand whisk for 15-20 minutes.",
+   "Soften butter at room temperature. Mix icing sugar, brown sugar and butter with a hand whisk for 15-20 minutes.",
    "Mix the dry ingredients: flour, baking soda and chocolate chips.",
    "Add the butter mixture to the dry ingredients and let it cool for 20-25 minutes.",
    "Shape cookies of 40 g each.",

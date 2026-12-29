@@ -1,0 +1,1 @@
+v58: Fixed the blank screen in the 3D fridge and freezer scenes: the closed door is now see-through, so the dish inside stays visible while it chills (before, the closed door filled the whole screen with grey). Cookies step 1 now says "Soften butter" instead of "Melt butter at room temperature". Cache v58.
