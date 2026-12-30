@@ -1,0 +1,6 @@
+v61 (Chef Guru game)
+- Tool pictures now follow the step text (jug, ladle, cups, pot, skewers, brush, dough machine and others).
+- 3D pour, pipe, shape and stove scenes now differ by recipe.
+- New finished-dish models: kunafa, churros, waffles, basbousa / seeds bar, cream rolls, eclairs.
+- Fixed wrong dish shapes: pizza recipes, patty burger, cream cheese, shermal, shortcrust, coconut pastry.
+- Light styling polish on the game screens.

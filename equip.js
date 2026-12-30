@@ -51,48 +51,67 @@ plates:["3 plates (coating)","3 coating plates",e(17,23,15,9,"#fff8e7")+e(47,23,
 soap:["Sabun aur sink","Soap and sink",p("M6 36h52l-6 20H12Z","#dbeaf2")+l("M20 36V14q0-8 12-6v8","#94a3b8",5)+r(38,26,17,10,"#f9a8d4",4)+l("M32 20v12","#38bdf8",3)],
 scale:["Kitchen scale","Kitchen scale",r(8,32,48,24,"#e8edf2",6)+r(21,39,22,10,"#10231a",2)+r(6,25,52,7,ST)+e(32,20,12,6,"#f3d9a0")],
 measure:["Naap ke cups / chamche","Measuring cups",p("M10 18h28v30q0 8-14 8t-14-8Z","#dbeafe")+l("M38 24q14 2 9 16l-9 5",DK,3.5)+l("M12 28h10M12 36h14M12 44h10",RD,2)+l("M46 56l12-12",ST,4)+e(44,57,6,4,ST)]
+,
+glass:["Serving cups","Serving cups",p("M5 22h16l-3 30H8Z","#dbeafe")+p("M24 22h16l-3 30H27Z","#dbeafe")+p("M43 22h16l-3 30H46Z","#dbeafe")+l("M8 36h10M27 36h10M46 36h10","#f59e0b",8)],
+jug:["Jug","Jug",p("M14 14h30l-3 42H17Z","#dbeafe")+l("M43 22q16 0 12 14l-13 8",DK,4)+p("M17 30h24l-2 24H19Z","#fbbf24")+l("M14 14l-7-4",DK,3)],
+ladle:["Karchhi","Ladle",l("M48 6L26 40",DK,5)+p("M8 40h30q-2 18-15 18T8 40Z",ST)+e(23,40,15,4,"#d9a441")],
+skewers:["Seekh","Skewers",l("M6 20L58 8M6 38L58 26M6 56L58 44","#94a3b8",3)+e(26,15,13,5,"#a8582f")+e(33,32,13,5,"#a8582f")+e(30,50,13,5,"#a8582f")],
+brush:["Brush","Pastry brush",l("M54 8L34 30",WD,7)+p("M26 26l12 12-18 18q-8 2-10-4t2-10Z","#fde9b8")+l("M28 29l8 8",DK,4)],
+hands:["Haath se","By hand",e(32,44,24,11,"#f3d9a0")+p("M10 16q4-6 10 0l10 14q2 8-8 8T8 28Z","#e8b08a")+p("M54 16q-4-6-10 0L34 30q-2 8 8 8t14-10Z","#e8b08a")],
+mixer:["Dough machine","Dough mixer",p("M10 8h34q10 2 8 14H30v8h-9V20H10Z",RD)+r(8,54,46,7,DK)+r(12,20,9,34,RD)+p("M22 34h30q-2 18-15 18T22 34Z",ST)+l("M26 22v14","#64748b",3)]
 };
 /* ek kaam (station) ke liye kaunse bartan — recipe ke jumle ke mutabiq */
 function gear(k,en,dish,all){
-  var t=(en||"").toLowerCase(),tin=/cake|cheesecake|brownie|tart|swiss|loaf/.test(dish);
+  var t=(en||"").toLowerCase(),tin=/cake|cheesecake|brownie|tart|swiss|loaf/.test(dish),
+      mould=/mou?ld|\btins?\b|loaf|\bpan\b/.test(t),cups=/cup ?cake|muffin/.test(dish+" "+t);
   switch(k){
     case "gather":return ["scale","measure","bowl"];
     case "wash":return ["soap"];
     case "whisk":return ["bowl",handWhisk(t)?"whisk":"beater"];
-    case "mix":return ["bowl",/spatula/.test(t)?"spatula":"spoon"];
-    case "fold":return ["bowl","spatula"];
+    case "mix":return ["bowl",/spatula/.test(t)?"spatula":/\bhand\b/.test(t)&&!/whisk/.test(t)?"hands":"spoon"];
+    case "fold":return ["bowl",/\bhand\b/.test(t)?"hands":"spatula"];
     case "mash":return ["bowl","masher"];
-    case "knead":return ["thaal"];
-    case "roll":return ["board","belan"];
-    case "shape":return ["tray"];
+    case "knead":return /machine|mixer/.test(t)?["mixer"]:["thaal","hands"];
+    case "roll":return /dough|pastry|thin|rectangle|rolling pin|margarine|butter/.test(t)?["board","belan"]:["board","hands"];
+    case "shape":return /skewer/.test(t)?["skewers","hands"]:/patt|ball|nugget|burger|kabab/.test(t)?["scale","hands"]:/tart/.test(t)?["tin","hands"]:["tray","hands"];
     case "cut":return ["board","knife"];
     case "fridge":return ["fridge"];
     case "freezer":return ["freezer"];
     case "proof":return ["bowl","cover"];
     case "wait":return ["clock"];
     case "wrap":return ["film"];
-    case "oven":return ["oven",dish==="cupcake"?"cups":tin?"tin":"tray","gloves"];
+    case "oven":return ["oven",cups?"cups":mould||(tin&&!/tray|biscuit|cookie/.test(t))?"tin":"tray","gloves"];
     case "steam_oven":return ["oven","waterpan","tin","gloves"];
     case "preheat":return ["oven"];
-    case "cool":return ["rack"];
-    case "stove":return ["stove",vessel(t)];
+    case "cool":return /after bak|on the tray|skewer|cool\.? then frost|frost with|\bbake/.test(t)?["rack"]:["bowl","clock"];
+    case "stove":return ["stove",vessel(t+(dish==="soup"?" soup":""))];
     case "fryer":return ["stove","fryer"];
     case "grill":return ["stove","grill"];
     case "double":return ["stove","double"];
     case "blend":return ["blender"];
     case "squeeze":return ["cloth","bowl"];
-    case "soak":return ["bowl"];
+    case "soak":return /sponge|pastry|cake|layer/.test(t)?["jug",mould?"tin":"plate"]:["bowl"];
     case "strain":return /cloth|kapr/.test(t)?["cloth","bowl"]:["sieve","bowl"];
     case "coat":return ["plates"];
-    case "pour":return [/cup ?cake|muffin/.test(dish+" "+t)?"cups":"tin"];
-    case "pipe":return ["piping"];
-    case "deco":return ["plate","palette"];
-    case "serve":return ["plate","cloche"];
+    case "pour":
+      if(cups)return ["cups"];
+      if(/into (the )?(cups|glasses)|spoon into cups/.test(t))return ["jug","glass"];
+      if(/egg.*stream|slurry|stock|soup/.test(t))return ["ladle","pot"];
+      if(/fries|plate|over (chicken|them|the buns)/.test(t))return ["ladle","plate"];
+      if(mould||(tin&&!/syrup|sauce|cream/.test(t))||/bak|freez/.test(t))return ["jug","tin"];
+      return ["jug",/syrup|sauce/.test(t)?"plate":"bowl"];
+    case "pipe":return ["piping",/tray|cookie|biscuit/.test(t)?"tray":"plate"];
+    case "deco":
+      if(/brush|egg wash/.test(t))return ["brush","tray"];
+      if(/bread|bun|tortilla|sandwich|roll|shawarma|sheet|patt|pastry squares/.test(t))return ["board","spoon"];
+      if(/frost|cream|ganache|design|glaze/.test(t))return ["plate","palette"];
+      return ["plate","spoon"];
+    case "serve":return /soup/.test(t+" "+dish)?["bowl","ladle"]:["plate","cloche"];
     default:return [];
   }
 }
 function handWhisk(t){return /whisk/.test(t)&&!/beat|electric|whip|cream/.test(t);}
-function vessel(t){return /karahi|wok/.test(t)?"karahi":/boil|simmer|soup|stock|saucepan|pateel|milk/.test(t)&&!/saut|\bfry/.test(t)?"pot":"pan";}
+function vessel(t){return /karahi|wok/.test(t)?"karahi":/boil|simmer|soup|stock|saucepan|pateel|milk|\bdum\b|rice|macaroni|spaghetti|noodle|heat cream|water/.test(t)&&!/saut|\bfry|sear|toast/.test(t)?"pot":"pan";}
 window.RL_EQUIP={E:E,gear:gear,handWhisk:handWhisk,vessel:vessel,
   svg:function(k,size){return '<svg viewBox="0 0 64 64" width="'+size+'" height="'+size+'" role="img" aria-label="'+E[k][1]+'">'+E[k][2]+'</svg>';}};
 })();
