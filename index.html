@@ -1891,7 +1891,8 @@ RL.view.home=function(){
   var due=R.filter(function(r){return RL.isDue(r.id);}).length;
   var ls=RL.levelStats(),cur=5,i;
   for(i=0;i<ls.length;i++){if(ls[i].pct<100){cur=ls[i].lv;break;}}
-  var ringIds=[1,8,17,21,33,45,52,63,70,92];
+  var ringIds=[1,8,17,21,33,45,52,63,70,92].filter(function(id){return RL.byId(id);});
+  for(var q=0;ringIds.length<10&&q<R.length;q++){if(ringIds.indexOf(R[q].id)<0)ringIds.push(R[q].id);}
   var h='<section class="hero"><div class="hero-t"><span class="badge">'+T("hero_badge")+'</span><h1>Recipe <span class="grad">Lab</span></h1><div class="byline">'+T("tag")+' · <span class="mrpro">MR PRO ⚡</span></div><p class="lead">'+T("hero_p")+"</p>";
   h+='<div class="row"><button class="btn big" data-act="nav" data-v="practice">🎯 '+T("start_practice")+'</button><button class="btn alt big" data-act="nav" data-v="recipes">📖 '+T("browse")+"</button></div>";
   h+='<div class="stats"><div class="stat glass tilt">'+ring(pct,74,"#14b8a6",pct+"%")+"<div><b>"+lc+" / "+n+"</b><small>"+T("learned")+"</small></div></div>";
@@ -3348,5 +3349,28 @@ setTimeout(function(){var a=document.getElementById("app");if(!a||!a.innerHTML||
 <script src="v22.js"></script>
 <script src="kitchen.js"></script>
 <script src="v45.js"></script>
+<script>
+/* Home ghoomta ring: har card jab peeche (nazar se bahar) jaye to us mein agli recipe aa jati hai, taake saari recipes dikhen */
+(function(){
+  var next=0;
+  function esc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+  setInterval(function(){
+    var ring=document.querySelector(".ring"); if(!ring||!ring.getAnimations||document.hidden)return;
+    var an=ring.getAnimations()[0]; if(!an||an.currentTime==null)return;
+    var cards=ring.querySelectorAll(".it"), list=window.RECIPES||[], n=cards.length; if(!n||list.length<=n)return;
+    var turn=an.currentTime/38000*360;
+    Array.prototype.forEach.call(cards,function(c,i){
+      var x=i*360/n-turn, a=((x%360)+360)%360, lap=Math.floor((x-180)/360);
+      if(c.__lap===undefined){c.__lap=lap;return;}
+      if(lap===c.__lap||Math.abs(a-180)>60)return;
+      c.__lap=lap;
+      var shown={}; Array.prototype.forEach.call(cards,function(k){shown[k.getAttribute("data-id")]=1;});
+      var r; for(var t=0;t<list.length;t++){r=list[next++%list.length]; if(!shown[r.id])break;}
+      c.setAttribute("data-id",r.id); c.style.setProperty("--c",(window.GM&&window.GM[r.g]||{c:"#14b8a6"}).c);
+      c.innerHTML='<span class="e">'+r.e+"</span><b>"+esc(r.n)+"</b><small>"+(window.RL?window.RL.rno(r):"")+"</small>";
+    });
+  },300);
+})();
+</script>
 </body>
 </html>

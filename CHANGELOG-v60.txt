@@ -1,0 +1,5 @@
+v60
+- Front page rotating cards: fixed the empty slot (a missing recipe id left 9 cards in 10 places).
+  Cards now change while hidden at the back, so every recipe comes round.
+- Ingredient icons: corrected wrong pictures (white sauce, butter paper, milk chocolate, chocolate chips,
+  milk powder, ginger powder, elaichi, kishmish, apricot, pista, oatmeal, sprinkles, yellow colour and others).
