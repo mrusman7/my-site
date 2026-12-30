@@ -3699,7 +3699,7 @@ var J={screen:"menu",S:null,hold:0,t:0};
 var Fn=function(c){return new (Is("#ffffff").constructor)({color:c,roughness:.7})};var yi=function(a,b,t){var h=function(s){return [1,3,5].map(function(i){return parseInt(s.slice(i,i+2),16)})},x=h(a),y=h(b);t=Math.max(0,Math.min(1,t));return "#"+x.map(function(v,i){return Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")}).join("")};
 function dishKind(r){
   var n=r.n.toLowerCase();
-  var T=[['sugarpaste',/gum paste|fondant|sugar paste/],['cream',/frosting|butter ?cream|whipped|whipping|icing|ganache/],['sauce',/sauce|mayo|marination|dressing|ketchup|marinara|chutney|\bdip\b|syrup/],
+  var T=[['curry',/butter chicken|makhani|tikka masala/],['sugarpaste',/gum paste|fondant|sugar paste/],['cream',/frosting|butter ?cream|whipped|whipping|icing|ganache/],['sauce',/sauce|mayo|marination|dressing|ketchup|marinara|chutney|\bdip\b|syrup/],
   ['cupcake',/cup ?cake|muffin/],['cheesecake',/cheese ?cake/],['brownie',/brownie/],['swiss',/swiss|jelly roll/],['roll',/cinnamon roll/],['loafcake',/tea cake|rusk|banana bread|pound|loaf|marble|fruit cake|date cake/],['cake',/cake|gateau/],
   ['cookie',/cookie/],['biscuit',/biscuit|khatai|shortbread|biscotti|macaron/],['glass',/mousse|pudding|panna|tiramisu|trifle|custard|delight|shake|creme|crème/],['tart',/tart|\bpie\b|quiche/],['donut',/donut|doughnut/],['croissant',/croissant/],['patty',/patt|puff|samosa/],
   ['pizza',/pizza/],['burger',/burger|zinger/],['sandwich',/sandwich|club/],['wrapfood',/shawarma|wrap|paratha roll|spring roll|roll paratha/],['bun',/\bbuns?\b|dinner roll/],['bread',/bread|focaccia|naan|bake ?house/],
@@ -3761,7 +3761,7 @@ function scatter(u,n,c,y,rad,s,sy){for(var i=0;i<n;i++){var a=i*2.4,d=rad*Math.s
 var SPOTS=[[-.5,.25],[.05,.35],[.55,.2],[-.3,-.3],[.3,-.32]];
 function piece(u,kind,c,x,y,z,raw){
   var g=st(x,y,z,u);
-  if(kind==='cookie'){ct(c,0,.07,0,.28,.13,g);[[-.11,-.08],[.1,-.04],[0,.12],[-.13,.1],[.13,.12]].forEach(function(p){ball('#3b1d0e',p[0],.15,p[1],.045,g,.7)})}
+  if(kind==='cookie'){ct(c,0,.07,0,.28,.13,g);(window.__chips===false?[]:[[-.11,-.08],[.1,-.04],[0,.12],[-.13,.1],[.13,.12]]).forEach(function(p){ball('#3b1d0e',p[0],.15,p[1],.045,g,.7)})}
   else if(kind==='biscuit'){ct(c,0,.07,0,.23,.13,g);ball(c,0,.12,0,.2,g,.35);ball('#8fbf4a',0,.19,0,.05,g,.6)}
   else if(kind==='cupcake'){ct('#e0607f',0,.17,0,.21,.34,g);around(10,.215,function(px,pz){Se('#ffc2d1',px,.17,pz,.025,.32,.025,g)});ball(c,0,.36,0,.25,g,.45);[[.23,.45],[.18,.55],[.12,.64],[.06,.71]].forEach(function(p){ball('#ff8fb4',0,p[1],0,p[0],g,.55)});ball('#d61f3a',0,.8,0,.07,g)}
   else if(kind==='donut'){around(12,.18,function(px,pz){ball(c,px,.12,pz,.12,g,.85)});if(!raw){around(12,.18,function(px,pz){ball('#ff6fa5',px,.19,pz,.105,g,.6)});around(8,.18,function(px,pz,i){ball(COL[i%5],px,.26,pz,.028,g)})}}
@@ -3778,7 +3778,7 @@ function piece(u,kind,c,x,y,z,raw){
   return g;
 }
 function food3(par,r,opt){
-  opt=opt||{};var u=st(0,0,0,par),k=dishKind(r),col=foodColor(r),choc=hasChoc(r);
+  opt=opt||{};window.__chips=!/peanut|butter cookie|piped|oatmeal|coconut|lemon|nan khatai/i.test(r.n);var u=st(0,0,0,par),k=dishKind(r),col=foodColor(r),choc=hasChoc(r);
   var plateW=function(){ct('#ffffff',0,.06,0,1.2,.1,u);ring('#c9a7bd',0,.12,0,1.12,u).scale.z*=.3};
   var cake=function(c,ice){ct(c,0,.46,0,.82,.66,u);ct(ice,0,.42,0,.835,.12,u);ct(ice,0,.82,0,.85,.09,u);around(16,.83,function(px,pz,i){var d=[.16,.3,.2,.26][i%4];ct(ice,px,.82-d/2,pz,.06,d,u);ball(ice,px,.82-d,pz,.06,u)});around(8,.6,function(px,pz){ball('#fff8ee',px,.9,pz,.11,u,.7);ball('#d61f3a',px,1.02,pz,.09,u);ct('#3f7d2a',px+.03,1.13,pz,.012,.12,u).rotation.z=-.5})};
   if(k==='soup'||k==='sauce'||k==='salad'||k==='cream'){cbowl(0,0,0,1.15,u,k==='sauce'?'#f4f4f4':k==='cream'?'#e98aa8':k==='salad'?'#4fae92':'#d9534f');

@@ -1,1 +1,3 @@
 v58: Fixed the blank screen in the 3D fridge and freezer scenes: the closed door is now see-through, so the dish inside stays visible while it chills (before, the closed door filled the whole screen with grey). Cookies step 1 now says "Soften butter" instead of "Melt butter at room temperature". Cache v58.
+
+v59: Ingredient colours corrected in the 3D scenes and the 3D kitchen (milk was blue, baking soda/baking powder blue/brown, cream pink, fettuccine/oats/glucose/mascarpone grey-blue, chicken mince, stock, peanut butter, white pepper, etc: 77 fixes in cooking scenes). Butter Chicken now shows as a curry bowl, not drumsticks. Peanut butter, piped butter, oatmeal and coconut cookies no longer show chocolate chips. Cache v59.
