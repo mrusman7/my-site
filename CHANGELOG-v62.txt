@@ -1,0 +1,8 @@
+v62
+- Phone: 5 bottom tabs (Home, Levels, Recipes, Practice, More); compact header.
+- Student badges on the home page.
+- Oven scene shows each food's shape (skewers, steaks, loaves, wings and others).
+- Game menu dish follows the chosen category.
+- More English text in the game when EN is selected.
+- Nan Khatai: almonds added to the ingredient list. Cookies: labelled suggestion for eggs/vanilla (teacher to confirm).
+- Soft 3D (claymorphism) cards and buttons.

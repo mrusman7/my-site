@@ -66,7 +66,8 @@ var P=[
    "t": ""
   },
   "fix": [
-   "KI recipe ke tareeqe mein eggs aur vanilla essence kab daalne hain, yeh nahi likha."
+   "KI recipe ke tareeqe mein eggs aur vanilla essence kab daalne hain, yeh nahi likha.",
+   "Suggestion (KI recipe mein nahi, teacher se confirm karein): eggs aur vanilla, butter aur sugar mix karne ke baad daalein."
   ],
   "img": "institute/p01.jpg"
  },
@@ -1810,6 +1811,10 @@ var P=[
    [
     "Eggs (for brushing)",
     "as needed"
+   ],
+   [
+    "Almonds",
+    "for topping"
    ]
   ],
   "m": [
@@ -1828,7 +1833,7 @@ var P=[
    "t": ""
   },
   "fix": [
-   "Almonds KI recipe ki ingredient list mein nahi (sirf tareeqe mein)."
+   "Almonds KI recipe ki list mein nahi the; yahan 'for topping' add kiye gaye hain."
   ],
   "img": "institute/p24.jpg"
  },

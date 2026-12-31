@@ -4016,7 +4016,16 @@ function scene(k,r){
       var raw=Fn(rc);
       if(tin||k==='steam_oven'){ct('#aab4bc',0,.24,0,.62,.42,tray);is('#d5dde4',0,.45,0,.62,tray).scale.y*=.3;food.push(We(raw,0,.43,0,.57,tray,.16))}
       else if(kd==='pizza'){food.push(ct(raw,0,.1,0,.55,.1,tray));ct('#c9301f',0,.17,0,.45,.03,tray);ct('#ffd35a',0,.2,0,.4,.03,tray)}
-      else for(var i=0;i<6;i++){var px=(i%3-1)*.75,pz=(Math.floor(i/3)-.5)*.52;if(kd==='cupcake')ct('#e0607f',px,.15,pz,.2,.22,tray);food.push(We(raw,px,kd==='cupcake'?.28:.14,pz,.23,tray,.5));if(kd==='cookie')[[-.08,-.05],[.08,.02],[0,.09]].forEach(function(q){We('#3b1d0e',px+q[0],.27,pz+q[1],.035,tray)})}}
+      else if(/^(kabab|wings|chicken|steak|fries|wedges|bread|croissant|eclair|creamroll|churros|bar)$/.test(kd)){
+        var i,pc,x,z;
+        if(kd==='kabab')for(i=0;i<5;i++){x=(i-2)*.46;pc=st(x,.14,0,tray);Se('#c08a4e',0,0,0,.04,.04,1,pc);food.push(We(raw,0,0,-.22,.13,pc,.85),We(raw,0,0,0,.13,pc,.85),We(raw,0,0,.22,.13,pc,.85))}
+        else if(kd==='wings'||kd==='chicken')for(i=0;i<6;i++){x=(i%3-1)*.75;z=(Math.floor(i/3)-.5)*.52;pc=st(x,.16,z,tray);pc.rotation.y=(i%2?.5:-.5);food.push(We(raw,0,0,0,.21,pc,.6));ct('#f3ead8',.28,0,0,.04,.24,pc).rotation.z=Math.PI/2;We('#f3ead8',.4,0,0,.06,pc,1)}
+        else if(kd==='steak')for(i=0;i<3;i++){pc=st((i-1)*.78,.13,0,tray);var m=We(raw,0,0,0,.34,pc,.28);m.scale.z*=1.35;food.push(m);[-.14,.04,.22].forEach(function(d){Se('#5a2f17',0,.1,d,.46,.02,.04,pc)})}
+        else if(kd==='fries'||kd==='wedges')for(i=0;i<34;i++){x=((i*.37)%1-.5)*2.1;z=((i*.61)%1-.5)*.8;pc=Se(raw,x,.1+(i%3)*.04,z,kd==='fries'?.45:.34,kd==='fries'?.07:.13,kd==='fries'?.07:.16,tray);pc.rotation.y=i*1.3;food.push(pc)}
+        else if(kd==='bread'||kd==='croissant'){var num=kd==='bread'?2:4;for(i=0;i<num;i++){x=(i-(num-1)/2)*(kd==='bread'?1.15:.58);pc=st(x,.2,0,tray);if(kd==='bread'){var lf=We(raw,0,0,0,.45,pc,.55);lf.scale.z*=.75;food.push(lf)}else{[-.2,0,.2].forEach(function(d,j){food.push(We(raw,d,0,Math.abs(d)*.6,j===1?.2:.13,pc,.7))})}}}
+        else for(i=0;i<(kd==='bar'?6:4);i++){if(kd==='bar'){x=(i%3-1)*.62;z=(Math.floor(i/3)-.5)*.5;food.push(Se(raw,x,.13,z,.54,.18,.44,tray))}else{pc=st((i-1.5)*.55,.14,0,tray);if(kd==='creamroll'){var cn=wg(raw,0,0,0,.18,.85,pc);cn.rotation.x=Math.PI/2;food.push(cn)}else{var L=Se(raw,0,0,0,kd==='churros'?.15:.26,kd==='churros'?.13:.17,.85,pc);food.push(L)}}}
+      }
+      else for(var i=0;i<6;i++){var px=(i%3-1)*.75,pz=(Math.floor(i/3)-.5)*.52;if(kd==='cupcake')ct('#e0607f',px,.15,pz,.2,.22,tray);food.push(We(raw,px,kd==='cupcake'?.28:.14,pz,.23,tray,/patty|burger|cookie/.test(kd)?.32:/bun|roll/.test(kd)?.75:.5));if(kd==='cookie')[[-.08,-.05],[.08,.02],[0,.09]].forEach(function(q){We('#3b1d0e',px+q[0],.27,pz+q[1],.035,tray)})}}
     var dr=st(0,.06,.6,g);Se('#9fd4ff',0,1.1,0,2.9,2.1,.05,dr,{transparent:true,opacity:.2});[0,2.15].forEach(function(y){Se('#aeb8c2',0,y,0,3,.14,.1,dr)});[-1.45,1.45].forEach(function(x){Se('#aeb8c2',x,1.1,0,.14,2.2,.1,dr)});Se('#d9dee3',0,1.95,.14,1.6,.09,.09,dr);
     var scr=On(0,2.8,.63,1.45,.42),tm=anim&&anim.tm||'180°C';
     up=function(t){if(k==='preheat'){dr.rotation.x=0;var v=Math.min(1,t*1.15);scr(Math.round(30+v*((parseInt(tm,10)||180)-30))+'°C',v<1?'#ffcc55':'#7dffb0');glowOven(v)}
@@ -4095,9 +4104,10 @@ function on(sel,fn){Array.prototype.forEach.call($('panel').querySelectorAll(sel
 function stop(){clearTimeout(autoT);autoT=null;running=false;anim=null;try{speechSynthesis.cancel()}catch(e){}}
 var filt='all';
 var CATS=[['all','Sab',/./],['bis','🍪 Biscuit',/biscuit|cookie|khatai|shortbread|biscotti/i],['cak','🎂 Cake & Meetha',/cake|pudding|brownie|mousse|tiramisu|panna|creme|tart|donut|roll$|swiss|pastry/i],['bre','🍞 Bread',/bread|bun|croissant|focaccia|rolls|pizza|patties|puff/i],['sau','🥣 Sauce & Cream',/sauce|mayo|cream|gum|paste|marination/i],['mai','🍗 Khana',/chicken|beef|burger|sandwich|rice|biryani|pulao|pasta|spaghetti|karahi|kabab|steak|lasagna|shawarma|soup|salad|slaw|fries|wedges|nugget|chowmein|fettuccine|mac/i]];
+function menuScene(){if(!ready)return;var re=CATS.filter(function(c){return c[0]===filt})[0],m=filt===CATS[0][0]?null:D.filter(function(x){return re[2].test(x.n)})[0];liq=m?doughColor(m):'#f0d596';zo();G=st(0,0,0);var d=food3(G,m||{n:'Chocolate Cake',q:[]});xt(0,.9,0,5.2,.38);anim={t:0,dur:1e9,idle:true,up:function(t,T){d.rotation.y=T*.5}}}
 function home(q){
   stop();hud();cur=null;document.body.className='menu';$('title').textContent='Chef Guru';$('dots').innerHTML='';
-  if(ready){liq='#f0d596';zo();G=st(0,0,0);var d=food3(G,{n:'Chocolate Cake',q:[]});xt(0,.9,0,5.2,.38);anim={t:0,dur:1e9,idle:true,up:function(t,T){d.rotation.y=T*.5}};Qe.hat.visible=Qe.apron.visible=true}
+  if(ready){liq='#f0d596';zo();G=st(0,0,0);menuScene();Qe.hat.visible=Qe.apron.visible=true}
   var n=Object.keys(P.done).length;
   var last=P.last&&D.filter(function(r){return r.k===P.last.k})[0];
   ui((last?'<button id="res" class="resume">▶ Jari rakhein: '+esc(last.e+' '+last.n)+' · step '+(P.last.i+1)+'</button>':'')+'<h2>Aaj kya seekhna hai?</h2><p class="sub">'+D.length+' recipes · '+n+' seekh li</p><input id="q" type="search" placeholder="🔎 Recipe dhoondein" aria-label="Recipe dhoondein"><div id="cats">'+CATS.map(function(c){return '<button data-c="'+c[0]+'"'+(filt===c[0]?' class="sel"':'')+'>'+c[1]+'</button>'}).join('')+'</div><div id="list"></div><p class="sub"><a href="index.html">📖 Recipe website</a> · <a href="kitchen3d.html">🕹️ Purani kitchen</a></p>');
@@ -4105,7 +4115,7 @@ function home(q){
     var h=D.filter(function(r){return re.test(r.n)&&(r.n+' '+r.q.join(' ')).toLowerCase().indexOf(t)>-1}).map(function(r){return '<button class="rc" data-k="'+r.k+'"><i>'+r.e+'</i><span>'+esc(r.n)+'<small>'+esc(r.lv)+(P.done[r.k]?' · '+'★'.repeat(P.done[r.k]):'')+'</small></span></button>'}).join('');
     $('list').innerHTML=h||'<p class="sub">Koi recipe nahi mili.</p>';Array.prototype.forEach.call($('list').children,function(b){b.dataset.k&&(b.onclick=function(){open(b.dataset.k)})})}
   $('res')&&($('res').onclick=function(){var l=P.last;open(l.k);mult=l.m||1;mode='guide';quizDone={};go(Math.min(l.i,steps.length-1))});
-  $('q').oninput=list;on('#cats button',function(b){filt=b.dataset.c;Array.prototype.forEach.call($('cats').children,function(x){x.className=x===b?'sel':''});list()});list();
+  $('q').oninput=list;on('#cats button',function(b){filt=b.dataset.c;Array.prototype.forEach.call($('cats').children,function(x){x.className=x===b?'sel':''});menuScene();list()});list();
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
 }
 function open(k){
