@@ -1620,6 +1620,7 @@ window.URI=[
 <script src="content/institute.js"></script>
 <script src="content/recipes.js"></script>
 <script src="v46.js"></script>
+<script src="v63.js"></script>
 <script src="v62.js"></script>
 <script>/* Recipe Lab 2 - core: state, language, progress, helpers, events */
 (function(){
@@ -1901,7 +1902,7 @@ RL.view.home=function(){
   h+='<div class="stat glass tilt"><span class="sbig">🔥</span><div><b>'+ST.streak+"</b><small>"+T("day_streak")+"</small></div></div></div></div>";
   h+='<div class="stage" aria-hidden="false"><div class="ringwrap"><div class="ring">'+ringIds.filter(function(id){return RL.byId(id);}).map(function(id,k){
     var r=RL.byId(id);
-    return '<button class="it" style="--i:'+k+";--c:"+GM[r.g].c+'" data-act="open" data-id="'+r.id+'"><span class="e">'+r.e+"</span><b>"+esc(r.n)+"</b><small>"+RL.rno(r)+"</small></button>";
+    return '<button class="it" style="--i:'+k+";--c:"+(window.RPAL?window.RPAL[k%window.RPAL.length]:GM[r.g].c)+'" data-act="open" data-id="'+r.id+'"><span class="e">'+r.e+"</span><b>"+esc(r.n)+"</b><small>"+RL.rno(r)+"</small></button>";
   }).join("")+'</div></div><div class="floor"></div></div></section>';
   h+=RL.homePanels();
 
@@ -3367,7 +3368,10 @@ setTimeout(function(){var a=document.getElementById("app");if(!a||!a.innerHTML||
       c.__lap=lap;
       var shown={}; Array.prototype.forEach.call(cards,function(k){shown[k.getAttribute("data-id")]=1;});
       var r; for(var t=0;t<list.length;t++){r=list[next++%list.length]; if(!shown[r.id])break;}
-      c.setAttribute("data-id",r.id); c.style.setProperty("--c",(window.GM&&window.GM[r.g]||{c:"#14b8a6"}).c);
+      c.setAttribute("data-id",r.id);
+      var used=Array.prototype.map.call(cards,function(k){return k.style.getPropertyValue("--c").trim();});
+      var free=(window.RPAL||[]).filter(function(p){return used.indexOf(p)<0;});
+      if(free.length)c.style.setProperty("--c",free[Math.floor(Math.random()*free.length)]);
       c.innerHTML='<span class="e">'+r.e+"</span><b>"+esc(r.n)+"</b><small>"+(window.RL?window.RL.rno(r):"")+"</small>";
     });
   },300);
