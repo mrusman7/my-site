@@ -1,0 +1,2 @@
+v65
+- Main site pictures restored to v63. The new dish drawings are used only in the Chef Guru game.
