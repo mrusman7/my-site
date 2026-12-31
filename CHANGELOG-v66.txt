@@ -1,0 +1,4 @@
+v66
+- Food-safety temperature note on every meat recipe (USDA FSIS figures).
+- Chicken Grilled Sandwich (B): full steps instead of "same as version A".
+- Teacher-check notes: Shortcrust sugar, Oatmeal Bread baking powder.
