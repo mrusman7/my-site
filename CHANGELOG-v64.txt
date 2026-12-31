@@ -1,0 +1,5 @@
+v64
+- dishart.js: our own drawing for every recipe (136 names), shown in rotating cards, recipe of the day,
+  recipe pages and the Chef Guru list. Recipes with real photos keep their photos.
+- art.js: separate ingredient pictures for cheeses, chicken cuts, seeds, pasta, herbs, chocolates,
+  baking powder/soda, condensed milk and others.
