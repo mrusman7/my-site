@@ -1,0 +1,3 @@
+v67: Notebook mistakes corrected in 10 recipes (corrections.js): Cookies, Simple Biscuits, Cupcake, Cream Cheese,
+Oatmeal Bread, Shortcrust Pastry, Lemon Tarts, Puff Pastry, Cinnamon Roll, Bread Pudding.
+Values follow standard baking references; each recipe shows what the notebook said. Not kitchen-tested.
