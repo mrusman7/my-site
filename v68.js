@@ -6,7 +6,7 @@ var css=document.createElement("style");css.textContent=
 ".badges .bdg small{color:#fff}.badges .bdg.off i{filter:none;opacity:1}.badges .bdg i{font-size:34px;animation:bb 2.6s ease-in-out infinite}"+
 ".bbar{display:block;height:7px;margin:6px 4px 3px;border-radius:9px;background:rgba(0,0,0,.25);overflow:hidden}.bbar b{display:block;height:100%;background:#fff;border-radius:9px}"+
 "@keyframes bb{50%{transform:translateY(-4px) rotate(6deg)}}"+
-".ctools{margin:18px 0}.ctools .tg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:700px){.ctools .tg{grid-template-columns:repeat(4,1fr)}}"+
+".ctools{margin:18px 0}.ctools .tg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:700px){.ctools .tg{grid-template-columns:repeat(5,1fr)}}@media(max-width:699px){.ctools .tg button:last-child{grid-column:1/-1}}"+
 ".ctools button{align-self:stretch;height:100%;border:0;border-radius:20px;padding:14px 6px;color:#fff;font-weight:700;font-family:inherit;cursor:pointer;text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:0 8px 18px rgba(60,20,80,.18)}.ctools i{display:block;font-size:32px;font-style:normal}"+
 ".tmod{position:fixed;inset:0;z-index:200;background:rgba(20,8,30,.6);display:flex;align-items:flex-end;justify-content:center}"+
 ".tbox{background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom))}"+
@@ -14,7 +14,7 @@ var css=document.createElement("style");css.textContent=
 ".tbox .tx{float:right;border:0;background:var(--bg2);color:var(--ink);border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer}"+
 ".tbox details{margin:8px 0;border:1px solid var(--line);border-radius:14px;padding:10px 12px}.tbox summary{font-weight:700;cursor:pointer;min-height:28px}"+
 ".tbox select,.tbox input{width:100%;min-height:44px;margin:6px 0;padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit}"+
-".tbox table{width:100%;border-collapse:collapse}.tbox td{padding:7px 4px;border-bottom:1px solid var(--line)}.tbox .go{display:block;width:100%;min-height:46px;margin-top:12px;border:0;border-radius:14px;background:linear-gradient(135deg,#e11d74,#7c3aed);color:#fff;font-weight:700;cursor:pointer}"+
+".tbox table{width:100%;border-collapse:collapse}.tbox td{padding:7px 4px;border-bottom:1px solid var(--line)}.tbox .go{display:block;width:100%;min-height:46px;margin-top:12px;border:0;border-radius:14px;background:linear-gradient(135deg,#c4471f,#7a2b66);color:#fff;font-weight:700;cursor:pointer}"+
 "@media(prefers-reduced-motion:reduce){.badges .bdg i{animation:none}}";
 document.head.appendChild(css);
 function L(en,ur){return window.RL&&RL.ST&&RL.ST.lang==="en"?en:ur;}
@@ -115,11 +115,42 @@ function diary(){
     if(f)shrink(f,add);else add("");};
   draw();
 }
-window.RL_tools={doctor:doctor,scaler:scaler,subs:subs,diary:diary};
-var T=[["doctor","🩺",["What went wrong?","Kya kharab hua?"],"#be185d","#7c3aed",doctor],["scaler","⚖️",["Recipe scaler","Recipe scaler"],"#0f766e","#2563eb",scaler],["subs","🔁",["Substitutes","Cheez ka badal"],"#c2410c","#b91c1c",subs],["diary","📔",["Practice diary","Practice diary"],"#4338ca","#166534",diary]];
+/* ---- shopping list ---- */
+var SK="rl_shop1";
+function sload(){try{var a=JSON.parse(localStorage.getItem(SK));return Array.isArray(a)?a:[];}catch(e){return [];}}
+function merge(items){
+  var U={g:["g",1],gram:["g",1],grams:["g",1],kg:["g",1000],ml:["ml",1],l:["ml",1000],litre:["ml",1000],liter:["ml",1000],tsp:["tsp",1],tbsp:["tbsp",1],cup:["cup",1],cups:["cup",1]},sum={},order=[];
+  items.forEach(function(it){
+    var name=it.n.trim(),raw=String(it.q).replace(/\(.*?\)/g,"").trim(),m=raw.match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d*\.?\d+)(?:\s*-\s*(\d+\/\d+|\d*\.?\d+))?\s*(.*)$/),v=null,u=raw;
+    if(m){v=(m[2]?[m[2]]:m[1].split(/\s+/)).reduce(function(t,x){return t+num(x);},0)*it.f;var w=m[3].trim().toLowerCase(),c=U[w];u=c?c[0]:w;if(c)v*=c[1];}
+    var k=name.toLowerCase()+"|"+(v===null?"~"+u.toLowerCase():u);
+    if(!sum[k]){sum[k]={n:name,u:u,v:v};order.push(k);}else if(v!==null)sum[k].v+=v;
+  });
+  return order.sort().map(function(k){var x=sum[k],q=x.u;
+    if(x.v!==null){var v=x.v;q=x.u;if((x.u==="g"||x.u==="ml")&&v>=1000){v/=1000;q=x.u==="g"?"kg":"litre";}q=fmt(v)+(q?" "+q:"");}
+    return {n:x.n,q:q};});
+}
+window.RL_merge=merge;
+function shop(){
+  var R=(window.RECIPES||[]).filter(function(r){return r.i;}).slice().sort(function(a,b){return a.n.localeCompare(b.n);});
+  var box=open(L("🛒 Shopping list","🛒 Kharidari ki list"),"<p>"+L("Add the recipes you plan to make; the ingredients are added up.","Jo recipes banani hain add karein; saman khud jama ho jayega.")+"</p><label>Recipe<select id='kr'>"+R.map(function(r){return "<option>"+esc(r.n)+"</option>";}).join("")+"</select></label><label>"+L("How many times?","Kitne guna?")+"<input id='kf' type='number' min='0.25' max='20' step='0.25' value='1'></label><button type='button' class='go' id='ka'>"+L("➕ Add to list","➕ List mein daalein")+"</button><div id='ko'></div>");
+  var q=function(s){return box.querySelector(s);};
+  function save(a){try{localStorage.setItem(SK,JSON.stringify(a));}catch(e){}}
+  var plan=sload();
+  function draw(){
+    var items=[];plan.forEach(function(p){var r=R.filter(function(x){return x.n===p.n;})[0];if(r)r.i.forEach(function(i){if(i[0]!=="#")items.push({n:i[0],q:i[1],f:+p.f||1});});});
+    var list=merge(items);
+    q("#ko").innerHTML=!plan.length?"<p>"+L("The list is empty.","List khali hai.")+"</p>":"<p>"+plan.map(function(p,i){return "<button type='button' data-x='"+i+"' style='margin:3px;min-height:36px;border-radius:18px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)'>"+esc(p.n)+" × "+fmt(+p.f)+" ✕</button>";}).join("")+"</p><table>"+list.map(function(x){return "<tr><td><label><input type='checkbox' style='width:auto;min-height:0;margin-right:8px'>"+esc(x.n)+"</label></td><td><b>"+esc(x.q)+"</b></td></tr>";}).join("")+"</table><a class='go' style='text-align:center;line-height:46px;text-decoration:none' target='_blank' rel='noopener' href='https://wa.me/?text="+encodeURIComponent(L("Shopping list","Kharidari list")+":\n"+list.map(function(x){return "• "+x.n+": "+x.q;}).join("\n"))+"'>"+L("Send on WhatsApp","WhatsApp par bhejein")+"</a>";
+  }
+  q("#ka").onclick=function(){var f=+q("#kf").value;if(!(f>0))return;plan.push({n:q("#kr").value,f:f});save(plan);draw();};
+  q("#ko").onclick=function(e){var b=e.target.closest("[data-x]");if(!b)return;plan.splice(+b.dataset.x,1);save(plan);draw();};
+  draw();
+}
+window.RL_tools={shop:shop,doctor:doctor,scaler:scaler,subs:subs,diary:diary};
+var T=[["doctor","🩺",["What went wrong?","Kya kharab hua?"],"#b23a1c","#7a2b66",doctor],["scaler","⚖️",["Recipe scaler","Recipe scaler"],"#35592f","#2563eb",scaler],["subs","🔁",["Substitutes","Cheez ka badal"],"#c2410c","#b91c1c",subs],["diary","📔",["Practice diary","Practice diary"],"#4338ca","#166534",diary],["shop","🛒",["Shopping list","Kharidari list"],"#b45309","#b23a1c",shop]];
 
 /* ---- badges ---- */
-var COL=[["#b45309","#dc2626"],["#be185d","#7c3aed"],["#a16207","#c2410c"],["#dc2626","#9d174d"],["#1d4ed8","#6d28d9"],["#0f766e","#166534"]];
+var COL=[["#b45309","#dc2626"],["#b23a1c","#7a2b66"],["#a16207","#c2410c"],["#dc2626","#7f2415"],["#1d4ed8","#5b1e4d"],["#35592f","#166534"]];
 var HOW=[["Chef Guru game mein koi ek dish poori banayein.","chef"],["Chef Guru game mein 5 mukhtalif dishes poori karein.","chef"],["Chef Guru game mein 25 dishes poori karein.","chef"],["Lagataar 3 din practice karein.","practice"],["Quiz aur practice se 100 XP jama karein.","practice"],["Quiz aur practice se 1000 XP jama karein.","practice"]];
 function badge(el,i){var name=el.dataset.n,c=el.dataset.c,h=HOW[i];
   var HE=["Finish any one dish in the Chef Guru game.","Finish 5 different dishes in the Chef Guru game.","Finish 25 dishes in the Chef Guru game.","Practise 3 days in a row.","Earn 100 XP from quizzes and practice.","Earn 1000 XP from quizzes and practice."];
