@@ -1,0 +1,1 @@
+v70: second accuracy audit: oven temperatures, excessive leavening, gelatine method, missing steps, Smash Burger safety note. Reference values, not kitchen-tested.
