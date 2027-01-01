@@ -1,0 +1,1 @@
+v71: recipe correction and food-safety notes now show in English when English is selected.
