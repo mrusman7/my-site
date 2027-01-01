@@ -17,6 +17,7 @@ var css=document.createElement("style");css.textContent=
 ".tbox table{width:100%;border-collapse:collapse}.tbox td{padding:7px 4px;border-bottom:1px solid var(--line)}.tbox .go{display:block;width:100%;min-height:46px;margin-top:12px;border:0;border-radius:14px;background:linear-gradient(135deg,#e11d74,#7c3aed);color:#fff;font-weight:700;cursor:pointer}"+
 "@media(prefers-reduced-motion:reduce){.badges .bdg i{animation:none}}";
 document.head.appendChild(css);
+function L(en,ur){return window.RL&&RL.ST&&RL.ST.lang==="en"?en:ur;}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";";});}
 var mod;
 function shut(){if(mod){mod.remove();mod=null;}}
@@ -40,7 +41,20 @@ var D=[
 ["🍮 Custard phat gaya (curdle)",["Aanch tez: halki aanch ya water bath use karein.","Garam doodh anday mein thora thora milayein aur phentte rahein."]],
 ["☁️ Cream whip nahi hui",["Cream, bowl aur beaters thande karein.","Cream mein fat kam: whipping cream use karein."]],
 ["🍫 Chocolate jam kar sakht/daanedar ho gayi",["Pani ya bhaap lag gayi: bowl bilkul sookha rakhein.","Zyada garam: double boiler par halki aanch par pighlayein."]]];
-function doctor(){open("🩺 Kya kharab hua?","<p>Masla chunein, wajah aur hal dekhein.</p>"+D.map(function(d){return "<details><summary>"+d[0]+"</summary><ul>"+d[1].map(function(t){return "<li>"+t+"</li>";}).join("")+"</ul></details>";}).join(""));}
+var DE=[
+["🎂 Cake sank in the middle",["Under-baked: bake until a toothpick comes out clean.","Oven opened early: keep the door shut for the first three quarters of the time.","Too much baking powder or soda: measure level spoons."]],
+["🧱 Cake is hard or heavy",["Over-mixed after adding flour: fold gently, only until combined.","Too much flour: spoon into the cup and level it, or weigh it.","Old baking powder: drop some in hot water, it should bubble."]],
+["🌋 Cake cracked or domed",["Oven too hot: lower by 10-20°C and check with an oven thermometer.","Tin too high: use the middle shelf."]],
+["🍪 Cookies spread too much",["Butter too soft or melted: chill the dough 30 minutes.","Put on a hot tray: use a cool tray.","Too little flour: weigh it."]],
+["🪨 Cookies are hard",["Over-baked: take them out when the edges turn golden; they keep cooking on the tray.","Too much flour: check your measuring."]],
+["🍞 Bread did not rise",["Dead yeast: test in warm (38-43°C) water with a pinch of sugar for 10 minutes; it should foam.","Liquid too hot: it kills the yeast.","Not proofed enough: let it roughly double."]],
+["🧊 Bread is raw inside",["Baked too short: the centre should reach 88-96°C.","Oven too hot: outside browns first. Lower the heat and bake longer."]],
+["🥐 Puff pastry has no layers",["Butter or margarine melted: chill between folds.","Oven too cool: preheat fully to 200°C."]],
+["🥧 Tart or pie bottom is soggy",["Blind bake with weights.","Do not pour in a hot or watery filling."]],
+["🍮 Custard curdled",["Heat too high: use low heat or a water bath.","Add hot milk to eggs a little at a time while whisking."]],
+["☁️ Cream will not whip",["Chill the cream, bowl and beaters.","Too little fat: use whipping cream."]],
+["🍫 Chocolate turned stiff or grainy",["Water or steam got in: keep the bowl completely dry.","Too hot: melt gently over a double boiler."]]];
+function doctor(){open(L("🩺 What went wrong?","🩺 Kya kharab hua?"),"<p>"+L("Pick the problem to see causes and fixes.","Masla chunein, wajah aur hal dekhein.")+"</p>"+L(DE,D).map(function(d){return "<details><summary>"+d[0]+"</summary><ul>"+d[1].map(function(t){return "<li>"+t+"</li>";}).join("")+"</ul></details>";}).join(""));}
 
 /* ---- substitutes ---- */
 var S=[["Buttermilk 1 cup","1 tbsp lemon juice ya sirka + doodh se cup poora karein, 5-10 min rakhein."],
@@ -51,7 +65,15 @@ var S=[["Buttermilk 1 cup","1 tbsp lemon juice ya sirka + doodh se cup poora kar
 ["Icing sugar 1 cup","1 cup sugar + 1 tsp cornflour, bareek grind karein."],
 ["Butter 100 g","Taqreeban 80 g oil (cake mein). Puff pastry aur cookies mein nateeja badal jayega."],
 ["Self-raising flour 1 cup","1 cup maida + 1.5 tsp baking powder + chutki namak."]];
-function subs(){open("🔁 Cheez nahi hai? Badal","<table>"+S.map(function(s){return "<tr><td><b>"+s[0]+"</b></td><td>"+s[1]+"</td></tr>";}).join("")+"</table>");}
+var SE=[["Buttermilk 1 cup","1 tbsp lemon juice or vinegar, top up to 1 cup with milk, rest 5-10 minutes."],
+["1 egg (cake / muffins)","1/4 cup (60 g) yogurt. Not for sponge cake or meringue."],
+["Baking powder 1 tsp","1/4 tsp baking soda + 1/2 tsp cream of tartar."],
+["Cake flour 1 cup","Take 2 tbsp out of 1 cup plain flour, add 2 tbsp cornflour, sift well."],
+["Brown sugar 1 cup","1 cup sugar + 1 tbsp molasses (or jaggery syrup)."],
+["Icing sugar 1 cup","1 cup sugar + 1 tsp cornflour, ground fine."],
+["Butter 100 g","About 80 g oil (in cakes). Puff pastry and cookies will turn out differently."],
+["Self-raising flour 1 cup","1 cup plain flour + 1.5 tsp baking powder + a pinch of salt."]];
+function subs(){open(L("🔁 Substitutes","🔁 Cheez nahi hai? Badal"),"<table>"+L(SE,S).map(function(s){return "<tr><td><b>"+s[0]+"</b></td><td>"+s[1]+"</td></tr>";}).join("")+"</table>");}
 
 /* ---- scaler ---- */
 function num(x){var p=x.split("/");return p.length>1?p[0]/p[1]:+x;}
@@ -65,10 +87,10 @@ function scale(q,f){
 window.RL_scale=scale;
 function scaler(){
   var R=(window.RECIPES||[]).filter(function(r){return r.i;}).slice().sort(function(a,b){return a.n.localeCompare(b.n);});
-  var box=open("⚖️ Recipe scaler","<p>Order ke hisaab se miqdaar badlein.</p><label>Recipe<select id='sr'>"+R.map(function(r,i){return "<option value='"+i+"'>"+esc(r.n)+"</option>";}).join("")+"</select></label><label>Kitne guna? (0.5 = aadhi, 2 = double)<input id='sf' type='number' min='0.25' max='20' step='0.25' value='2' inputmode='decimal'></label><div id='so'></div>");
+  var box=open("⚖️ Recipe scaler","<p>"+L("Change the quantities to match your order.","Order ke hisaab se miqdaar badlein.")+"</p><label>Recipe<select id='sr'>"+R.map(function(r,i){return "<option value='"+i+"'>"+esc(r.n)+"</option>";}).join("")+"</select></label><label>"+L("Multiply by (0.5 = half, 2 = double)","Kitne guna? (0.5 = aadhi, 2 = double)")+"<input id='sf' type='number' min='0.25' max='20' step='0.25' value='2' inputmode='decimal'></label><div id='so'></div>");
   function draw(){var r=R[box.querySelector("#sr").value],f=+box.querySelector("#sf").value,o=box.querySelector("#so");
-    if(!(f>0)){o.innerHTML="<p>0 se bara number likhein.</p>";return;}
-    o.innerHTML="<table>"+r.i.map(function(x){return x[0]==="#"?"<tr><td colspan='2'><b>"+esc(x[1])+"</b></td></tr>":"<tr><td>"+esc(x[0])+"</td><td><b>"+esc(scale(x[1],f))+"</b></td></tr>";}).join("")+"</table><p><small>Oven temperature wahi rahega. Bake time seedha guna nahi hota: tray/tin ke size ke mutabiq check karte rahein. Yeast aur baking powder bari miqdaar mein thora alag ho sakta hai, pehle test batch banayein.</small></p>";}
+    if(!(f>0)){o.innerHTML="<p>"+L("Enter a number above 0.","0 se bara number likhein.")+"</p>";return;}
+    o.innerHTML="<table>"+r.i.map(function(x){return x[0]==="#"?"<tr><td colspan='2'><b>"+esc(x[1])+"</b></td></tr>":"<tr><td>"+esc(x[0])+"</td><td><b>"+esc(scale(x[1],f))+"</b></td></tr>";}).join("")+"</table><p><small>"+L("Oven temperature stays the same. Bake time does not multiply: check by tin size. Yeast and baking powder may behave differently in large batches, so test first.","Oven temperature wahi rahega. Bake time seedha guna nahi hota: tray/tin ke size ke mutabiq check karte rahein. Yeast aur baking powder bari miqdaar mein thora alag ho sakta hai, pehle test batch banayein.")+"</small></p>";}
   box.querySelector("#sr").onchange=draw;box.querySelector("#sf").oninput=draw;draw();
 }
 /* ---- practice diary (saved only on this device) ---- */
@@ -78,29 +100,30 @@ function dsave(a){try{localStorage.setItem(DK,JSON.stringify(a));return true;}ca
 function shrink(file,done){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var f=Math.min(1,520/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*f);c.height=Math.round(im.height*f);c.getContext("2d").drawImage(im,0,0,c.width,c.height);done(c.toDataURL("image/jpeg",.7));};im.onerror=function(){done("");};im.src=r.result;};r.onerror=function(){done("");};r.readAsDataURL(file);}
 function diary(){
   var names=(window.RECIPES||[]).filter(function(r){return r.i;}).map(function(r){return r.n;}).sort();
-  var box=open("📔 Practice diary","<p>Jo banaya woh likhein: kya acha hua, kya agli dafa behtar karna hai. Yeh sirf isi phone/computer mein save hota hai.</p>"+
+  var box=open("📔 Practice diary","<p>"+L("Note what you made, what went well and what to improve. Saved only on this device.","Jo banaya woh likhein: kya acha hua, kya agli dafa behtar karna hai. Yeh sirf isi phone/computer mein save hota hai.")+"</p>"+
     "<label>Recipe<select id='dr'>"+names.map(function(n){return "<option>"+esc(n)+"</option>";}).join("")+"</select></label>"+
-    "<label>Nateeja<select id='ds'><option value='5'>⭐⭐⭐⭐⭐ Behtareen</option><option value='4'>⭐⭐⭐⭐ Acha</option><option value='3' selected>⭐⭐⭐ Theek</option><option value='2'>⭐⭐ Kamzor</option><option value='1'>⭐ Kharab</option></select></label>"+
-    "<label>Notes<input id='dn' type='text' maxlength='300' placeholder='e.g. cake thora sakht tha'></label>"+
-    "<label>Photo (optional)<input id='dp' type='file' accept='image/*'></label><button type='button' class='go' id='dadd'>➕ Diary mein save karein</button><p id='dm' role='status'></p><div id='dl'></div>");
+    "<label>"+L("Result","Nateeja")+"<select id='ds'><option value='5'>⭐⭐⭐⭐⭐ "+L("Excellent","Behtareen")+"</option><option value='4'>⭐⭐⭐⭐ "+L("Good","Acha")+"</option><option value='3' selected>⭐⭐⭐ "+L("Okay","Theek")+"</option><option value='2'>⭐⭐ "+L("Weak","Kamzor")+"</option><option value='1'>⭐ "+L("Poor","Kharab")+"</option></select></label>"+
+    "<label>Notes<input id='dn' type='text' maxlength='300' placeholder='"+L("e.g. cake was a bit hard","e.g. cake thora sakht tha")+"'></label>"+
+    "<label>Photo (optional)<input id='dp' type='file' accept='image/*'></label><button type='button' class='go' id='dadd'>"+L("➕ Save to diary","➕ Diary mein save karein")+"</button><p id='dm' role='status'></p><div id='dl'></div>");
   var q=function(s){return box.querySelector(s);};
   function draw(){var a=dload();q("#dl").innerHTML="<h3>"+a.length+" entries</h3>"+a.map(function(e,i){return "<details"+(i?"":" open")+"><summary>"+esc(e.r)+" · "+"⭐".repeat(Math.max(1,Math.min(5,+e.s||1)))+" · "+esc(e.d)+"</summary>"+(e.n?"<p>"+esc(e.n)+"</p>":"")+(/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(e.p)?"<img alt='' src='"+e.p+"' style='max-width:100%;border-radius:12px'>":"")+"<button type='button' class='go' data-del='"+i+"'>🗑️ Delete</button></details>";}).join("");}
-  q("#dl").onclick=function(ev){var b=ev.target.closest("[data-del]");if(!b||!confirm("Yeh entry delete karein?"))return;var a=dload();a.splice(+b.dataset.del,1);dsave(a);draw();};
+  q("#dl").onclick=function(ev){var b=ev.target.closest("[data-del]");if(!b||!confirm(L("Delete this entry?","Yeh entry delete karein?")))return;var a=dload();a.splice(+b.dataset.del,1);dsave(a);draw();};
   q("#dadd").onclick=function(){var f=q("#dp").files[0],btn=q("#dadd");btn.disabled=true;
     function add(p){var a=dload();a.unshift({r:q("#dr").value,s:q("#ds").value,n:q("#dn").value.trim(),p:p,d:new Date().toLocaleDateString("en-GB")});
-      var ok=dsave(a);q("#dm").textContent=ok?"✅ Save ho gaya.":"Jagah bhar gayi hai: purani photo wali entry delete karein ya bina photo ke save karein.";
+      var ok=dsave(a);q("#dm").textContent=ok?L("✅ Saved.","✅ Save ho gaya."):L("Storage is full: delete an old photo entry or save without a photo.","Jagah bhar gayi hai: purani photo wali entry delete karein ya bina photo ke save karein.");
       if(ok){q("#dn").value="";q("#dp").value="";}btn.disabled=false;draw();}
     if(f)shrink(f,add);else add("");};
   draw();
 }
 window.RL_tools={doctor:doctor,scaler:scaler,subs:subs,diary:diary};
-var T=[["doctor","🩺","Kya kharab hua?","#be185d","#7c3aed",doctor],["scaler","⚖️","Recipe scaler","#0f766e","#2563eb",scaler],["subs","🔁","Cheez ka badal","#c2410c","#b91c1c",subs],["diary","📔","Practice diary","#4338ca","#166534",diary]];
+var T=[["doctor","🩺",["What went wrong?","Kya kharab hua?"],"#be185d","#7c3aed",doctor],["scaler","⚖️",["Recipe scaler","Recipe scaler"],"#0f766e","#2563eb",scaler],["subs","🔁",["Substitutes","Cheez ka badal"],"#c2410c","#b91c1c",subs],["diary","📔",["Practice diary","Practice diary"],"#4338ca","#166534",diary]];
 
 /* ---- badges ---- */
 var COL=[["#b45309","#dc2626"],["#be185d","#7c3aed"],["#a16207","#c2410c"],["#dc2626","#9d174d"],["#1d4ed8","#6d28d9"],["#0f766e","#166534"]];
 var HOW=[["Chef Guru game mein koi ek dish poori banayein.","chef"],["Chef Guru game mein 5 mukhtalif dishes poori karein.","chef"],["Chef Guru game mein 25 dishes poori karein.","chef"],["Lagataar 3 din practice karein.","practice"],["Quiz aur practice se 100 XP jama karein.","practice"],["Quiz aur practice se 1000 XP jama karein.","practice"]];
 function badge(el,i){var name=el.dataset.n,c=el.dataset.c,h=HOW[i];
-  var m=open(el.querySelector("i").textContent+" "+name,"<p>"+h[0]+"</p><p><b>"+c+"</b> "+(el.classList.contains("off")?"— abhi baqi hai.":"— mubarak ho, badge mil gaya! 🎉")+"</p><button type='button' class='go'>"+(h[1]==="chef"?"👨‍🍳 Game kholein":"🎯 Practice shuru karein")+"</button>");
+  var HE=["Finish any one dish in the Chef Guru game.","Finish 5 different dishes in the Chef Guru game.","Finish 25 dishes in the Chef Guru game.","Practise 3 days in a row.","Earn 100 XP from quizzes and practice.","Earn 1000 XP from quizzes and practice."];
+  var m=open(el.querySelector("i").textContent+" "+name,"<p>"+L(HE[i],h[0])+"</p><p><b>"+c+"</b> "+(el.classList.contains("off")?L("— not yet earned.","— abhi baqi hai."):L("— congratulations, badge earned! 🎉","— mubarak ho, badge mil gaya! 🎉"))+"</p><button type='button' class='go'>"+(h[1]==="chef"?L("👨‍🍳 Open the game","👨‍🍳 Game kholein"):L("🎯 Start practice","🎯 Practice shuru karein"))+"</button>");
   m.querySelector(".go").onclick=function(){shut();if(h[1]==="chef")location.href="chef.html";else window.RL.go("practice");};}
 function deco(){
   var RL=window.RL;if(!RL)return;
@@ -118,7 +141,7 @@ function deco(){
   if(ft&&bx&&(ft.compareDocumentPosition(bx)&4))ft.parentNode.insertBefore(bx,ft);
   if(v&&RL.UI.view==="home"&&!v.querySelector(".ctools")){
     var s=document.createElement("section");s.className="ctools";
-    s.innerHTML="<h3>🧰 Chef tools</h3><div class='tg'>"+T.map(function(t){return "<button type='button' data-k='"+t[0]+"' style='background:linear-gradient(145deg,"+t[3]+","+t[4]+")'><i>"+t[1]+"</i>"+t[2]+"</button>";}).join("")+"</div>";
+    s.innerHTML="<h3>🧰 Chef tools</h3><div class='tg'>"+T.map(function(t){return "<button type='button' data-k='"+t[0]+"' style='background:linear-gradient(145deg,"+t[3]+","+t[4]+")'><i>"+t[1]+"</i>"+L(t[2][0],t[2][1])+"</button>";}).join("")+"</div>";
     s.onclick=function(e){var b=e.target.closest("button");if(b)window.RL_tools[b.dataset.k]();};
     var bd=v.querySelector(".badges"),at=bd||ft;if(at)at.parentNode.insertBefore(s,at);else v.appendChild(s);
   }
