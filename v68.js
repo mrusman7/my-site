@@ -6,7 +6,7 @@ var css=document.createElement("style");css.textContent=
 ".badges .bdg small{color:#fff}.badges .bdg.off i{filter:none;opacity:1}.badges .bdg i{font-size:34px;animation:bb 2.6s ease-in-out infinite}"+
 ".bbar{display:block;height:7px;margin:6px 4px 3px;border-radius:9px;background:rgba(0,0,0,.25);overflow:hidden}.bbar b{display:block;height:100%;background:#fff;border-radius:9px}"+
 "@keyframes bb{50%{transform:translateY(-4px) rotate(6deg)}}"+
-".ctools{margin:18px 0}.ctools .tg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}"+
+".ctools{margin:18px 0}.ctools .tg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:700px){.ctools .tg{grid-template-columns:repeat(4,1fr)}}"+
 ".ctools button{align-self:stretch;height:100%;border:0;border-radius:20px;padding:14px 6px;color:#fff;font-weight:700;font-family:inherit;cursor:pointer;text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:0 8px 18px rgba(60,20,80,.18)}.ctools i{display:block;font-size:32px;font-style:normal}"+
 ".tmod{position:fixed;inset:0;z-index:200;background:rgba(20,8,30,.6);display:flex;align-items:flex-end;justify-content:center}"+
 ".tbox{background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom))}"+
@@ -71,8 +71,30 @@ function scaler(){
     o.innerHTML="<table>"+r.i.map(function(x){return x[0]==="#"?"<tr><td colspan='2'><b>"+esc(x[1])+"</b></td></tr>":"<tr><td>"+esc(x[0])+"</td><td><b>"+esc(scale(x[1],f))+"</b></td></tr>";}).join("")+"</table><p><small>Oven temperature wahi rahega. Bake time seedha guna nahi hota: tray/tin ke size ke mutabiq check karte rahein. Yeast aur baking powder bari miqdaar mein thora alag ho sakta hai, pehle test batch banayein.</small></p>";}
   box.querySelector("#sr").onchange=draw;box.querySelector("#sf").oninput=draw;draw();
 }
-window.RL_tools={doctor:doctor,scaler:scaler,subs:subs};
-var T=[["doctor","🩺","Kya kharab hua?","#be185d","#7c3aed",doctor],["scaler","⚖️","Recipe scaler","#0f766e","#2563eb",scaler],["subs","🔁","Cheez ka badal","#c2410c","#b91c1c",subs]];
+/* ---- practice diary (saved only on this device) ---- */
+var DK="rl_diary1";
+function dload(){try{var a=JSON.parse(localStorage.getItem(DK));return Array.isArray(a)?a:[];}catch(e){return [];}}
+function dsave(a){try{localStorage.setItem(DK,JSON.stringify(a));return true;}catch(e){return false;}}
+function shrink(file,done){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var f=Math.min(1,520/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*f);c.height=Math.round(im.height*f);c.getContext("2d").drawImage(im,0,0,c.width,c.height);done(c.toDataURL("image/jpeg",.7));};im.onerror=function(){done("");};im.src=r.result;};r.onerror=function(){done("");};r.readAsDataURL(file);}
+function diary(){
+  var names=(window.RECIPES||[]).filter(function(r){return r.i;}).map(function(r){return r.n;}).sort();
+  var box=open("📔 Practice diary","<p>Jo banaya woh likhein: kya acha hua, kya agli dafa behtar karna hai. Yeh sirf isi phone/computer mein save hota hai.</p>"+
+    "<label>Recipe<select id='dr'>"+names.map(function(n){return "<option>"+esc(n)+"</option>";}).join("")+"</select></label>"+
+    "<label>Nateeja<select id='ds'><option value='5'>⭐⭐⭐⭐⭐ Behtareen</option><option value='4'>⭐⭐⭐⭐ Acha</option><option value='3' selected>⭐⭐⭐ Theek</option><option value='2'>⭐⭐ Kamzor</option><option value='1'>⭐ Kharab</option></select></label>"+
+    "<label>Notes<input id='dn' type='text' maxlength='300' placeholder='e.g. cake thora sakht tha'></label>"+
+    "<label>Photo (optional)<input id='dp' type='file' accept='image/*'></label><button type='button' class='go' id='dadd'>➕ Diary mein save karein</button><p id='dm' role='status'></p><div id='dl'></div>");
+  var q=function(s){return box.querySelector(s);};
+  function draw(){var a=dload();q("#dl").innerHTML="<h3>"+a.length+" entries</h3>"+a.map(function(e,i){return "<details"+(i?"":" open")+"><summary>"+esc(e.r)+" · "+"⭐".repeat(Math.max(1,Math.min(5,+e.s||1)))+" · "+esc(e.d)+"</summary>"+(e.n?"<p>"+esc(e.n)+"</p>":"")+(/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(e.p)?"<img alt='' src='"+e.p+"' style='max-width:100%;border-radius:12px'>":"")+"<button type='button' class='go' data-del='"+i+"'>🗑️ Delete</button></details>";}).join("");}
+  q("#dl").onclick=function(ev){var b=ev.target.closest("[data-del]");if(!b||!confirm("Yeh entry delete karein?"))return;var a=dload();a.splice(+b.dataset.del,1);dsave(a);draw();};
+  q("#dadd").onclick=function(){var f=q("#dp").files[0],btn=q("#dadd");btn.disabled=true;
+    function add(p){var a=dload();a.unshift({r:q("#dr").value,s:q("#ds").value,n:q("#dn").value.trim(),p:p,d:new Date().toLocaleDateString("en-GB")});
+      var ok=dsave(a);q("#dm").textContent=ok?"✅ Save ho gaya.":"Jagah bhar gayi hai: purani photo wali entry delete karein ya bina photo ke save karein.";
+      if(ok){q("#dn").value="";q("#dp").value="";}btn.disabled=false;draw();}
+    if(f)shrink(f,add);else add("");};
+  draw();
+}
+window.RL_tools={doctor:doctor,scaler:scaler,subs:subs,diary:diary};
+var T=[["doctor","🩺","Kya kharab hua?","#be185d","#7c3aed",doctor],["scaler","⚖️","Recipe scaler","#0f766e","#2563eb",scaler],["subs","🔁","Cheez ka badal","#c2410c","#b91c1c",subs],["diary","📔","Practice diary","#4338ca","#166534",diary]];
 
 /* ---- badges ---- */
 var COL=[["#b45309","#dc2626"],["#be185d","#7c3aed"],["#a16207","#c2410c"],["#dc2626","#9d174d"],["#1d4ed8","#6d28d9"],["#0f766e","#166534"]];
