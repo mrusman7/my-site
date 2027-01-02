@@ -1,0 +1,17 @@
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#fdf7ef;color:#14222b}
+header{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;padding:12px 14px;color:#fff;background:linear-gradient(90deg,#6d28d9,#be185d,#1d4ed8,#0f766e,#6d28d9);background-size:400% 100%;animation:d 24s ease-in-out infinite alternate}
+@keyframes d{to{background-position:100% 0}}@media(prefers-reduced-motion:reduce){header{animation:none}}
+header a{color:#fff;text-decoration:none;font-size:22px}header h1{font-size:20px;margin:0}
+main{max-width:600px;margin:0 auto;padding:14px}
+.card{background:#fff;border:1px solid #eadfd2;border-radius:18px;margin-bottom:16px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.pad{padding:12px 14px}.who{display:flex;gap:10px;align-items:center;font-weight:700}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#6d28d9,#be185d)}
+.cap{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0}
+.media{display:block;width:100%;border:0;background:#eee}img.media{height:auto;cursor:zoom-in}iframe.media{aspect-ratio:16/9}video.media{max-height:75vh;background:#000}
+.bar{display:flex;gap:8px;padding:8px 10px}
+button,.btn{font:inherit;border:1px solid #d9cfc3;background:#fff;color:inherit;border-radius:12px;padding:10px 14px;cursor:pointer;text-decoration:none}
+.bar button{flex:1;border:0}.main{background:linear-gradient(120deg,#6d28d9,#be185d);color:#fff;border:0;width:100%;font-weight:700}
+input,textarea{font:inherit;width:100%;padding:10px;border:1px solid #d9cfc3;border-radius:12px;margin:6px 0;background:#fff;color:#14222b}
+.empty{text-align:center;padding:40px 16px}.mut{color:#6b6b6b;font-size:14px}
+#big{position:fixed;inset:0;background:#000e;display:none;z-index:9;place-items:center}#big img{max-width:100%;max-height:100vh}
+.row{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.row img{width:72px;height:72px;object-fit:cover;border-radius:10px}.row div{flex:1;min-width:0}

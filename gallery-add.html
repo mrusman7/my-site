@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; media-src 'self' blob:; connect-src 'self' https://api.github.com"><title>Add to My Journey</title><link rel="stylesheet" href="gallery.css"></head><body>
+<header><a href="gallery.html" aria-label="Back to gallery">←</a><h1>➕ Add post</h1></header>
+<main>
+<section class="card pad" id="login"><b>Owner key (آپ کی چابی)</b><p class="mut">GitHub token for the my-site repository only. It stays on this phone. Never share it.</p><input id="key" type="password" autocomplete="off" placeholder="github_pat_..."><button class="main" id="save">Save key</button><p class="mut"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a key ↗</a></p></section>
+<div id="app" hidden>
+<section class="card pad"><b>Photos / short videos</b><input id="files" type="file" accept="image/*,video/*" multiple><div id="list"></div>
+<b>YouTube video (long videos)</b><input id="yt" placeholder="Paste YouTube link"><input id="ytcap" dir="auto" placeholder="Caption">
+<button class="main" id="pub">Publish</button><p id="msg" role="alert"></p></section>
+<section class="card pad"><b>My posts</b><div id="posts"></div><button id="forget">Remove key from this phone</button></section>
+</div></main>
+<script>
+(function(){
+var API="https://api.github.com/repos/mrusman7/my-site",$=function(i){return document.getElementById(i)},items=[],busy=false;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function key(){try{return localStorage.rl_ghkey||""}catch(e){return ""}}
+function say(t){$("msg").textContent=t;}
+function gh(path,body,method){return fetch(API+path,{method:method||(body?"POST":"GET"),cache:"no-store",headers:{Authorization:"Bearer "+key(),Accept:"application/vnd.github+json"},body:body?JSON.stringify(body):undefined}).then(function(r){if(!r.ok)return r.json().catch(function(){return {}}).then(function(j){throw new Error(r.status===401?"Key is wrong or expired":(r.status===403||r.status===404)?"This key has no write permission for my-site":(j.message||r.status));});return r.json();});}
+function b64(blob){return new Promise(function(ok,no){var f=new FileReader();f.onload=function(){ok(f.result.split(",")[1])};f.onerror=no;f.readAsDataURL(blob);});}
+function decode(s){return new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),function(c){return c.charCodeAt(0)}));}
+async function readPosts(){
+  var ref=await gh("/git/ref/heads/main"),head=ref.object.sha,commit=await gh("/git/commits/"+head);
+  var f=await gh("/contents/gallery/posts.json?ref="+head),c=f.content||(await gh("/git/blobs/"+f.sha)).content;
+  return {head:head,tree:commit.tree.sha,posts:JSON.parse(decode(c)).posts};
+}
+/* one commit per batch, so the site rebuilds once */
+async function commit(change,files,message){
+  for(var tries=0;;tries++){
+    var s=await readPosts(),tree=files.slice(),r=change(s.posts);
+    tree=tree.concat((r.remove||[]).map(function(p){return {path:p,mode:"100644",type:"blob",sha:null}}));
+    tree.push({path:"gallery/posts.json",mode:"100644",type:"blob",content:JSON.stringify({posts:r.posts},null,1)});
+    var t=await gh("/git/trees",{base_tree:s.tree,tree:tree}),c=await gh("/git/commits",{message:message,tree:t.sha,parents:[s.head]});
+    try{await gh("/git/refs/heads/main",{sha:c.sha},"PATCH");return r.posts;}catch(e){if(tries>=2)throw e;}
+  }
+}
+async function shrink(file){
+  var bm=await createImageBitmap(file,{imageOrientation:"from-image"}),k=Math.min(1,1600/Math.max(bm.width,bm.height)),c=el("canvas");
+  c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);bm.close();
+  var blob=await new Promise(function(ok){c.toBlob(ok,"image/jpeg",0.8)});return {blob:blob,w:c.width,h:c.height};
+}
+$("files").onchange=function(){
+  [].forEach.call(this.files,function(f){
+    if(f.type.indexOf("video")===0&&f.size>20*1048576){say(f.name+": video is over 20 MB. Upload it to YouTube and paste the link.");return;}
+    var row=el("div","row"),pic=el(f.type.indexOf("video")===0?"video":"img"),box=el("div"),cap=el("textarea"),x=el("button",0,"✕"),it={file:f,cap:cap,row:row};
+    pic.src=URL.createObjectURL(f);if(pic.tagName==="VIDEO"){pic.width=72;pic.muted=true;}cap.rows=2;cap.dir="auto";cap.placeholder="Caption";box.append(cap);
+    x.setAttribute("aria-label","Remove");x.onclick=function(){if(busy)return;items.splice(items.indexOf(it),1);row.remove();};
+    row.append(pic,box,x);$("list").append(row);items.push(it);
+  });this.value="";
+};
+function ytid(u){var m=u.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([\w-]{11})/);return m&&m[1];}
+function newid(){return "p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+$("pub").onclick=async function(){
+  if(busy)return;var link=$("yt").value.trim(),y=link&&ytid(link);
+  if(link&&!y){say("That is not a YouTube video link.");return;}
+  if(!items.length&&!y){say("Choose a photo or paste a YouTube link first.");return;}
+  busy=true;this.disabled=true;var done=0;
+  try{
+    while(items.length||y){
+      var batch=items.slice(0,20),files=[],posts=[];
+      for(var i=0;i<batch.length;i++){
+        var it=batch[i],id=newid(),p={id:id,cap:it.cap.value.trim(),date:new Date().toISOString()},blob=it.file;
+        say("Uploading "+(done+i+1)+"…");
+        if(it.file.type.indexOf("video")===0){p.type="vid";p.src="gallery/media/"+id+(/quicktime/.test(it.file.type)?".mov":/webm/.test(it.file.type)?".webm":".mp4");}
+        else{var s=await shrink(it.file);blob=s.blob;p.type="img";p.w=s.w;p.h=s.h;p.src="gallery/media/"+id+".jpg";}
+        var bl=await gh("/git/blobs",{content:await b64(blob),encoding:"base64"});
+        files.push({path:p.src,mode:"100644",type:"blob",sha:bl.sha});posts.unshift(p);
+      }
+      if(y){posts.unshift({id:newid(),cap:$("ytcap").value.trim(),date:new Date().toISOString(),type:"yt",src:y});}
+      var now=await commit(function(old){return {posts:posts.concat(old)}},files,"Gallery: add "+posts.length+" post(s)");
+      batch.forEach(function(it){it.row.remove()});items.splice(0,batch.length);done+=posts.length;
+      if(y){y="";$("yt").value="";$("ytcap").value="";}
+      list(now);
+    }
+    say("✅ Published. It shows in the gallery in 1–3 minutes.");
+  }catch(e){say("❌ "+e.message+". Posts still listed above were not published.");}
+  busy=false;this.disabled=false;
+};
+function list(posts){
+  $("posts").textContent="";
+  posts.forEach(function(p){
+    var row=el("div","row"),t=el("div",0,(p.type==="img"?"📷 ":"🎬 ")+(p.cap||"(no caption)")),e=el("button",0,"✏️"),d=el("button",0,"🗑");t.dir="auto";
+    if(p.type==="img"){var im=el("img");im.loading="lazy";im.src=p.src;im.alt="";row.append(im);}
+    e.setAttribute("aria-label","Edit caption");d.setAttribute("aria-label","Delete");
+    function act(fn,msg){if(busy)return;busy=true;say("Saving…");commit(fn,[],msg).then(function(n){list(n);say("✅ Saved.");},function(x){say("❌ "+x.message);}).then(function(){busy=false;});}
+    e.onclick=function(){var v=prompt("Caption",p.cap||"");if(v===null)return;act(function(o){o.forEach(function(q){if(q.id===p.id)q.cap=v.trim()});return {posts:o}},"Gallery: edit caption");};
+    d.onclick=function(){if(!confirm("Delete this post?"))return;act(function(o){var had=o.some(function(q){return q.id===p.id});return {posts:o.filter(function(q){return q.id!==p.id}),remove:had&&p.type!=="yt"?[p.src]:[]}},"Gallery: delete post");};
+    row.append(t,e,d);$("posts").append(row);
+  });
+}
+function show(){var k=key();$("login").hidden=!!k;$("app").hidden=!k;if(k)readPosts().then(function(s){list(s.posts)}).catch(function(e){say("❌ "+e.message);});}
+$("save").onclick=function(){var v=$("key").value.trim();if(!v)return;try{localStorage.rl_ghkey=v}catch(e){}$("key").value="";show();};
+$("forget").onclick=function(){try{localStorage.removeItem("rl_ghkey")}catch(e){}show();};
+show();
+})();
+</script></body></html>

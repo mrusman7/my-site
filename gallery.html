@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Journey · Mr Usman</title><link rel="stylesheet" href="gallery.css"></head><body>
+<header><a href="index.html" aria-label="Back to Recipe Lab">←</a><h1>📸 My Journey</h1></header>
+<main><div id="feed"></div><div id="more"></div><p class="mut" style="text-align:center"><a href="gallery-add.html" class="mut">➕ Add post (owner)</a></p></main>
+<div id="big"><img alt=""></div>
+<script>
+(function(){
+var feed=document.getElementById("feed"),big=document.getElementById("big"),all=[],shown=0;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function likes(){try{return JSON.parse(localStorage.rl_likes1||"{}")}catch(e){return {}}}
+function card(p){
+  var a=el("article","card"),h=el("div","pad"),w=el("div","who");a.id=p.id;
+  w.append(el("div","av","MR"),el("span",0,"Mr Usman"));h.append(w);if(p.cap){var c=el("p","cap",p.cap);c.dir="auto";h.append(c);}a.append(h);
+  var m;
+  if(p.type==="yt"&&/^[\w-]{11}$/.test(p.src)){m=el("iframe","media");m.src="https://www.youtube-nocookie.com/embed/"+p.src;m.allow="fullscreen; encrypted-media; picture-in-picture";m.loading="lazy";m.title=p.cap||"Video";}
+  else if(/^gallery\/media\/[\w.-]+$/.test(p.src)){
+    if(p.type==="vid"){m=el("video","media");m.controls=true;m.preload="metadata";m.playsInline=true;m.src=p.src;}
+    else{m=el("img","media");m.loading="lazy";m.alt=p.cap||"Photo";m.src=p.src;if(p.w){m.width=p.w;m.height=p.h;}m.onclick=function(){big.firstChild.src=p.src;big.style.display="grid";};}
+  }
+  if(m)a.append(m);
+  var b=el("div","bar"),l=el("button"),s=el("button",0,"↗ Share");
+  function paint(){var on=likes()[p.id];l.textContent=(on?"❤️":"🤍")+" Like";l.setAttribute("aria-pressed",!!on);}
+  l.onclick=function(){var k=likes();k[p.id]=!k[p.id];try{localStorage.rl_likes1=JSON.stringify(k)}catch(e){}paint();};paint();
+  s.onclick=function(){var u=location.href.split("#")[0]+"#"+p.id;if(navigator.share)navigator.share({title:"My Journey",text:p.cap||"",url:u}).catch(function(){});else window.open("https://wa.me/?text="+encodeURIComponent((p.cap?p.cap+"\n":"")+u));};
+  b.append(l,s);a.append(b);return a;
+}
+function more(n){all.slice(shown,shown+n).forEach(function(p){feed.append(card(p));});shown=Math.min(all.length,shown+n);}
+big.onclick=function(){big.style.display="none";};
+fetch("gallery/posts.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
+  all=d.posts||[];
+  if(!all.length){var e=el("div","card empty");e.append(el("h2",0,"📸 Coming soon"),el("p",0,"Photos and videos from my chef journey will appear here."));feed.append(e);return;}
+  var i=all.findIndex(function(p){return "#"+p.id===location.hash;});more(Math.max(10,i+1));
+  if(i>=0)document.getElementById(all[i].id).scrollIntoView();
+  new IntersectionObserver(function(x){if(x[0].isIntersecting)more(10);},{rootMargin:"600px"}).observe(document.getElementById("more"));
+}).catch(function(){feed.textContent="Could not load the gallery. Please check your internet and refresh.";});
+})();
+</script></body></html>

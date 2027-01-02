@@ -17,13 +17,15 @@ var css=document.createElement("style");css.textContent=
 "@media(max-width:799px){#app .view>.hq>.btn:last-child{grid-column:1/-1}}"+
 "#app .hero .btn:not(.ghost):not(.alt){background:linear-gradient(120deg,#6d28d9,#be185d);color:#fff;border-color:transparent}"+
 "#app .rodcard,#app .rod{background:linear-gradient(120deg,#be185d,#6d28d9)}"+
-"#app .brandfoot{margin-top:22px}";
+"#app .brandfoot{margin-top:22px}"+
+"#app .view>.myj{display:block;text-align:center;text-decoration:none;margin:0 0 12px;color:#fff;border:0;background:linear-gradient(120deg,#be185d,#6d28d9);font-size:18px}";
 document.head.appendChild(css);
 function arrange(){
   var app=document.getElementById("app"),RL=window.RL;if(!app||!RL||RL.UI.view!=="home")return;
   var view=app.querySelector(":scope>.view");if(!view)return;
   var foot=view.querySelector(":scope>.brandfoot"),brand=app.querySelector(".v6brand"),hq=view.querySelector(":scope>.hq"),tools=view.querySelector(".ctools");
   if(hq&&tools&&hq.nextElementSibling!==tools)view.insertBefore(tools,hq.nextElementSibling);
+  if(hq&&!view.querySelector(".myj")){var j=document.createElement("a");j.className="btn big myj";j.href="gallery.html";j.textContent="📸 My Journey";view.insertBefore(j,hq);}
   if(brand&&foot&&brand.nextElementSibling!==foot)view.insertBefore(brand,foot);
 }
 var q;function later(){clearTimeout(q);q=setTimeout(arrange,60);}
