@@ -4,7 +4,7 @@ var css=document.createElement("style");css.textContent=
 "#app .v6brand .kg{display:none}"+
 /* action grid: one hero button, the rest as quiet cards */
 "#app .view>.hq{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:800px){#app .view>.hq{grid-template-columns:repeat(5,1fr)}}"+
-"#app .view>.hq>.btn{margin:0;min-height:72px;background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-bottom:4px solid #7c3aed!important;border-radius:18px;text-shadow:none;box-shadow:var(--sh)}"+
+"#app .view>.hq>.btn:not(.rk-open){margin:0;min-height:72px;background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-bottom:4px solid #7c3aed!important;border-radius:18px;text-shadow:none;box-shadow:var(--sh)}"+
 "#app .view>.hq>.btn.rk-open{grid-column:1/-1;border:0!important;color:#fff!important;background:linear-gradient(120deg,#6d28d9,#be185d);min-height:80px;font-size:18px}"+
 /* chef tools: soft cards */
 "#app .ctools h3{margin-bottom:10px}#app .ctools button{background:var(--card)!important;color:var(--ink);border:1px solid var(--line);text-shadow:none;box-shadow:var(--sh);min-height:104px}"+
