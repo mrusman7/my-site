@@ -104,7 +104,7 @@ var SWEET=/cak|bis|des|swe/;
 function spin(){
   var C=[["all",TR("Anything","Kuch bhi")],["mine",TR("My notebook","Meri notebook")],["sweet",TR("Sweet","Meetha")],["food",TR("Savoury","Namkeen")]];
   var pool=R.filter(function(r){var sw=SWEET.test(r.g);if(r.g==="sau")return false;return wheel.cat==="mine"?r.src!=="new":wheel.cat==="sweet"?sw:wheel.cat==="food"?!sw:true;});
-  var l=pick(pool,8),n=l.length,step=360/n,col=["#b23a1c","#35592f","#b45309","#5b1e4d"];
+  var l=pick(pool,8),n=l.length,step=360/n,col=["#be185d","#0f766e","#b45309","#6d28d9"];
   show('<h2 class="wc">🎡 '+TR("What should I cook today?","Aaj kya pakayein?")+'</h2><div class="wc">'+C.map(function(c){return '<button class="f-c'+(wheel.cat===c[0]?" on":"")+'" data-cat="'+c[0]+'">'+c[1]+"</button>";}).join("")+'</div><div class="ww"><i>▼</i><div class="wl" style="background:conic-gradient('+l.map(function(r,i){return col[i%4]+" "+i*step+"deg "+(i+1)*step+"deg";}).join(",")+')">'+l.map(function(r,i){return '<span style="transform:rotate('+((i+.5)*step)+'deg) translateY(-98px)">'+r.e+"</span>";}).join("")+'</div><button class="wb" data-spin="1">'+TR("SPIN","Ghumao")+'</button></div><div class="wc"><button class="btn alt" data-mute="1" aria-label="Sound">'+window.RLfun.label()+'</button></div><div id="wr" aria-live="polite" class="wc"></div>');
   wheel.list=l;wheel.busy=false;wheel.deg=0;
 }

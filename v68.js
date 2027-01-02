@@ -14,7 +14,7 @@ var css=document.createElement("style");css.textContent=
 ".tbox .tx{float:right;border:0;background:var(--bg2);color:var(--ink);border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer}"+
 ".tbox details{margin:8px 0;border:1px solid var(--line);border-radius:14px;padding:10px 12px}.tbox summary{font-weight:700;cursor:pointer;min-height:28px}"+
 ".tbox select,.tbox input{width:100%;min-height:44px;margin:6px 0;padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit}"+
-".tbox table{width:100%;border-collapse:collapse}.tbox td{padding:7px 4px;border-bottom:1px solid var(--line)}.tbox .go{display:block;width:100%;min-height:46px;margin-top:12px;border:0;border-radius:14px;background:linear-gradient(135deg,#c4471f,#7a2b66);color:#fff;font-weight:700;cursor:pointer}"+
+".tbox table{width:100%;border-collapse:collapse}.tbox td{padding:7px 4px;border-bottom:1px solid var(--line)}.tbox .go{display:block;width:100%;min-height:46px;margin-top:12px;border:0;border-radius:14px;background:linear-gradient(135deg,#e11d74,#7c3aed);color:#fff;font-weight:700;cursor:pointer}"+
 "@media(prefers-reduced-motion:reduce){.badges .bdg i{animation:none}}";
 document.head.appendChild(css);
 function L(en,ur){return window.RL&&RL.ST&&RL.ST.lang==="en"?en:ur;}
@@ -147,10 +147,10 @@ function shop(){
   draw();
 }
 window.RL_tools={shop:shop,doctor:doctor,scaler:scaler,subs:subs,diary:diary};
-var T=[["doctor","🩺",["What went wrong?","Kya kharab hua?"],"#b23a1c","#7a2b66",doctor],["scaler","⚖️",["Recipe scaler","Recipe scaler"],"#35592f","#2563eb",scaler],["subs","🔁",["Substitutes","Cheez ka badal"],"#c2410c","#b91c1c",subs],["diary","📔",["Practice diary","Practice diary"],"#4338ca","#166534",diary],["shop","🛒",["Shopping list","Kharidari list"],"#b45309","#b23a1c",shop]];
+var T=[["doctor","🩺",["What went wrong?","Kya kharab hua?"],"#be185d","#7c3aed",doctor],["scaler","⚖️",["Recipe scaler","Recipe scaler"],"#0f766e","#2563eb",scaler],["subs","🔁",["Substitutes","Cheez ka badal"],"#c2410c","#b91c1c",subs],["diary","📔",["Practice diary","Practice diary"],"#4338ca","#166534",diary],["shop","🛒",["Shopping list","Kharidari list"],"#0f766e","#be185d",shop]];
 
 /* ---- badges ---- */
-var COL=[["#b45309","#dc2626"],["#b23a1c","#7a2b66"],["#a16207","#c2410c"],["#dc2626","#7f2415"],["#1d4ed8","#5b1e4d"],["#35592f","#166534"]];
+var COL=[["#b45309","#dc2626"],["#be185d","#7c3aed"],["#a16207","#c2410c"],["#dc2626","#9d174d"],["#1d4ed8","#6d28d9"],["#0f766e","#166534"]];
 var HOW=[["Chef Guru game mein koi ek dish poori banayein.","chef"],["Chef Guru game mein 5 mukhtalif dishes poori karein.","chef"],["Chef Guru game mein 25 dishes poori karein.","chef"],["Lagataar 3 din practice karein.","practice"],["Quiz aur practice se 100 XP jama karein.","practice"],["Quiz aur practice se 1000 XP jama karein.","practice"]];
 function badge(el,i){var name=el.dataset.n,c=el.dataset.c,h=HOW[i];
   var HE=["Finish any one dish in the Chef Guru game.","Finish 5 different dishes in the Chef Guru game.","Finish 25 dishes in the Chef Guru game.","Practise 3 days in a row.","Earn 100 XP from quizzes and practice.","Earn 1000 XP from quizzes and practice."];

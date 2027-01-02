@@ -1,7 +1,7 @@
 /* v45: Bartan guide + Bartan game. Code: 1,2,3 = bartan, M = mould/tray, O = oven, P = chulha, F = fridge. Text after | is the step. */
 (function(){
 var RL=window.RL,R=RL.R,E=RL.esc;
-var S={1:["🥣","Bartan 1","#7a2b66"],2:["🥣","Bartan 2","#3f6b3a"],3:["🥣","Bartan 3","#c4471f"],M:["🍪","Mould / Tray","#b45309"],O:["🔥","Oven","#dc2626"],P:["🍳","Pan (chulha)","#475569"],F:["❄️","Fridge","#0369a1"]};
+var S={1:["🥣","Bartan 1","#7c3aed"],2:["🥣","Bartan 2","#0d9488"],3:["🥣","Bartan 3","#db2777"],M:["🍪","Mould / Tray","#b45309"],O:["🔥","Oven","#dc2626"],P:["🍳","Pan (chulha)","#475569"],F:["❄️","Fridge","#0369a1"]};
 var D={
 1:["1|Butter naram + icing sugar + brown sugar. Hand whisk 15-20 min. Side par rakhein.","2|Naya bartan: flour + baking soda + chocolate chips.","2|Bartan 1 wala mixture is mein daalein. 20-25 min thanda karein.","M|40 g ki cookies banayein.","O|170°C, 20 min."],
 2:["1|Icing sugar + ghee, haath se mix.","1|Isi mein flour, baking soda, baking powder.","M|20 g ke nan khatai banayein.","O|Anda brush, badaam, 180°C, 20-25 min."],

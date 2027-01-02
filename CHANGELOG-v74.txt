@@ -1,0 +1,1 @@
+v74: original colours restored (v73 palette removed, shopping list kept); slow colour drift on coloured buttons and bars.
