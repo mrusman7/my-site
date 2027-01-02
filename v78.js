@@ -3,8 +3,11 @@
 var G="linear-gradient(90deg,#6d28d9,#be185d,#1d4ed8,#0f766e,#6d28d9)",P="#modal .sheet.r2";
 var css=document.createElement("style");css.textContent=
 P+" .sh-top{display:block;padding:0;background:var(--bg);color:var(--ink)}"+
-P+" .hero3d{height:min(340px,48vh);overflow:hidden;display:grid;place-items:center;perspective:none;background:linear-gradient(135deg,var(--c),#3b0764)}"+
-P+" .hero3d .himg{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;border-radius:0;margin:0;transform:none;animation:none;box-shadow:none}"+
+P+" .hero3d{position:relative;height:min(420px,56vh);overflow:hidden;display:grid;place-items:center;perspective:none;background:linear-gradient(135deg,var(--c),#3b0764)}"+
+P+" .hero3d .himg{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;position:relative;z-index:1;border-radius:0;margin:0;transform:none;animation:none;box-shadow:none}"+
+/* whole photo on top, a blurred copy of it fills the sides */
+P+" .hero3d .r2blur{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(22px) brightness(.8);pointer-events:none}"+
+P+" .sh-meta{margin-top:10px!important}"+
 P+" .sh-top .x{position:absolute;right:12px;top:12px;z-index:3;background:#0008;color:#fff}"+
 P+" .sh-meta{position:relative;z-index:2;margin:-38px 14px 0;padding:16px;border-radius:22px;background:var(--card);box-shadow:0 10px 30px rgba(0,0,0,.14)}"+
 P+" .sh-meta .rno{color:#fff;background:"+G+";background-size:400% 100%;animation:rlflow 24s ease-in-out infinite alternate}"+
@@ -44,6 +47,8 @@ function enhance(){
   var r=RL.byId(RL.modalId),ing=s.querySelector(".sh-body>.ing"),steps=s.querySelector(".sh-body>ol.steps"),cook=s.querySelector('[data-act="cook"]');
   if(!r||!ing||!steps||!cook)return;
   s.classList.add("r2");
+  var img=s.querySelector(".hero3d .himg");
+  if(img){var back=el("img","r2blur");back.src=img.getAttribute("src");back.alt="";back.setAttribute("aria-hidden","true");img.parentNode.insertBefore(back,img);}
   var tiles=[].slice.call(ing.querySelectorAll(".tile")),qs=tiles.map(function(t){t.setAttribute("role","button");t.tabIndex=0;t.setAttribute("aria-pressed","false");
     function tog(){t.setAttribute("aria-pressed",t.classList.toggle("got"));}
     t.addEventListener("click",tog);t.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tog();}});
